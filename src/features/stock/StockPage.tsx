@@ -146,6 +146,21 @@ export function StockPage() {
     );
   }, [inStockItems, domain]);
 
+  // 統計每個食材出現在幾道食譜裡
+  const recipeCountByItemId = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of recipes) {
+      const seen = new Set<string>();
+      for (const e of r.entries) {
+        if (e.itemId) seen.add(e.itemId);
+      }
+      for (const id of seen) {
+        counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [recipes]);
+
   // 統計快到期與已過期食材數量
   const expiringItemCount = useMemo(
     () => inStockItems.filter((i) => expiringSoon(i, 3, today).length > 0).length,
@@ -285,6 +300,11 @@ export function StockPage() {
     nav(`/loadouts?recipe=${encodeURIComponent(loadoutId)}`);
   };
 
+  const openRecipesByIngredient = (ingredientName: string) => {
+    setCurrent(domain.id);
+    nav(`/loadouts?ingredient=${encodeURIComponent(ingredientName)}`);
+  };
+
   return (
     <>
       <div className="card row spread">
@@ -414,26 +434,36 @@ export function StockPage() {
                       style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}
                       className={itemClass}
                     >
-                      <button
-                        type="button"
-                        className="collapse-btn row spread"
-                        style={{ width: '100%' }}
-                        onClick={() => toggleExpand(item.id)}
-                      >
-                        <span className="row" style={{ gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
-                          <span>{expanded ? '▾' : '▸'}</span>
-                          <ItemIcon src={iconForItem(item, domain.id)} size={24} />
-                          <strong>{item.name}</strong>
-                          {soon.length > 0 && <span className="chip stock-soon-chip">快到期</span>}
-                          {soon.length === 0 && expired.length > 0 && (
-                            <span className="chip stock-expired-chip">已過期</span>
-                          )}
-                        </span>
-                        <span className="row" style={{ gap: 8 }}>
-                          <strong>{fmtQty(total)}{unit ? ` ${unit}` : ''}</strong>
-                          <span className="muted">{activeLots.length} 批</span>
-                        </span>
-                      </button>
+                      <div className="row spread" style={{ gap: 6, flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="collapse-btn row spread"
+                          style={{ flex: 1, minWidth: 160 }}
+                          onClick={() => toggleExpand(item.id)}
+                        >
+                          <span className="row" style={{ gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
+                            <span>{expanded ? '▾' : '▸'}</span>
+                            <ItemIcon src={iconForItem(item, domain.id)} size={24} />
+                            <strong>{item.name}</strong>
+                            {soon.length > 0 && <span className="chip stock-soon-chip">快到期</span>}
+                            {soon.length === 0 && expired.length > 0 && (
+                              <span className="chip stock-expired-chip">已過期</span>
+                            )}
+                          </span>
+                          <span className="row" style={{ gap: 8 }}>
+                            <strong>{fmtQty(total)}{unit ? ` ${unit}` : ''}</strong>
+                            <span className="muted">{activeLots.length} 批</span>
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="chip recipe-chip-link"
+                          style={{ whiteSpace: 'nowrap' }}
+                          onClick={() => openRecipesByIngredient(item.name)}
+                        >
+                          用這個食材的食譜（{recipeCountByItemId.get(item.id) ?? 0}）
+                        </button>
+                      </div>
 
                       {expanded && (
                         <div className="stock-lots-panel">

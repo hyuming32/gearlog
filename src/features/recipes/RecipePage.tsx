@@ -7,6 +7,8 @@ import type { DomainConfig, Item } from '@/db/types';
 import { useDomain } from '@/app/DomainContext';
 import { useItems } from '@/features/locker/useItems';
 import { isShopping, isWishlist } from '@/lib/domainKind';
+import { stockOf } from '@/features/stock/stock';
+import { INGREDIENT_GROUPS, ingredientGroupOf } from './ingredientGroups';
 import { recipeOf } from './recipe';
 import { RecipeView } from './RecipeView';
 import { RecipeEditor } from './RecipeEditor';
@@ -49,16 +51,38 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
   const [activeTab, setActiveTab] = useState<'recipes' | 'craving' | 'weekplan'>('recipes');
   const [search, setSearch] = useState('');
   const [sceneFilter, setSceneFilter] = useState<string>('');
+  const [groupFilter, setGroupFilter] = useState<string>(() => {
+    const qGroup = searchParams.get('group');
+    if (qGroup) return qGroup;
+    const qIng = searchParams.get('ingredient');
+    return qIng ? (ingredientGroupOf(qIng) ?? '') : '';
+  });
+  const [ingredientFilter, setIngredientFilter] = useState<string>(() => searchParams.get('ingredient') ?? '');
   const [showIO, setShowIO] = useState(false);
 
-  // 讀取 URL query ?recipe=<id>，從採買清單點 chip 跳轉時自動開啟該食譜
+  const qRecipe = searchParams.get('recipe');
+  const qGroup = searchParams.get('group');
+  const qIngredient = searchParams.get('ingredient');
+
+  // 讀取 URL query：?recipe=<id> 自動開啟食譜；?ingredient=<name> 或 ?group=<group> 套用食材篩選
   useEffect(() => {
-    const qId = searchParams.get('recipe');
-    if (qId) {
-      setSelectedId(qId);
+    if (qRecipe) {
+      setSelectedId(qRecipe);
       setMode('view');
+      return;
     }
-  }, [searchParams]);
+    if (qIngredient) {
+      setSelectedId(undefined);
+      setActiveTab('recipes');
+      setIngredientFilter(qIngredient);
+      setGroupFilter(ingredientGroupOf(qIngredient) ?? '');
+    } else if (qGroup) {
+      setSelectedId(undefined);
+      setActiveTab('recipes');
+      setGroupFilter(qGroup);
+      setIngredientFilter('');
+    }
+  }, [qRecipe, qGroup, qIngredient]);
 
   const selected = loadouts.find((l) => l.id === selectedId);
 
@@ -70,24 +94,147 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
     return [...s];
   }, [loadouts]);
 
+  // 統計目前食譜庫各主食材群組與群組內具體食材的食譜數（排除 pantry）
+  const groupStats = useMemo(() => {
+    const groupRecipeCounts = new Map<string, number>();
+    const groupItems = new Map<string, Map<string, number>>();
+    for (const g of INGREDIENT_GROUPS) {
+      groupRecipeCounts.set(g.name, 0);
+      groupItems.set(g.name, new Map());
+    }
+
+    for (const l of loadouts) {
+      const seenGroups = new Set<string>();
+      const seenGroupItems = new Map<string, Set<string>>();
+      for (const e of l.entries) {
+        if (!e.itemId || e.pantry) continue;
+        const item = foodMap.get(e.itemId);
+        if (!item) continue;
+        const grp = ingredientGroupOf(item.name, item.category[domain.id]);
+        if (!grp) continue;
+        seenGroups.add(grp);
+        let itemSet = seenGroupItems.get(grp);
+        if (!itemSet) {
+          itemSet = new Set();
+          seenGroupItems.set(grp, itemSet);
+        }
+        itemSet.add(item.name);
+      }
+      for (const grp of seenGroups) {
+        groupRecipeCounts.set(grp, (groupRecipeCounts.get(grp) ?? 0) + 1);
+      }
+      for (const [grp, names] of seenGroupItems.entries()) {
+        const m = groupItems.get(grp);
+        if (!m) continue;
+        for (const name of names) {
+          m.set(name, (m.get(name) ?? 0) + 1);
+        }
+      }
+    }
+
+    const groups = INGREDIENT_GROUPS.map((g) => ({
+      ...g,
+      count: groupRecipeCounts.get(g.name) ?? 0,
+    })).filter((g) => g.count > 0);
+
+    const subItemsByGroup = new Map<string, { name: string; count: number }[]>();
+    for (const [grp, m] of groupItems.entries()) {
+      const list = [...m.entries()]
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-Hant'));
+      subItemsByGroup.set(grp, list);
+    }
+
+    return { groups, subItemsByGroup };
+  }, [loadouts, foodMap, domain.id]);
+
+  const activeSubItems = groupFilter ? (groupStats.subItemsByGroup.get(groupFilter) ?? []) : [];
+  const isIngredientFiltering = Boolean(groupFilter || ingredientFilter);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return loadouts.filter((l) => {
-      if (q && !l.name.toLowerCase().includes(q)) return false;
-      if (sceneFilter && !(recipeOf(l).scenes ?? []).includes(sceneFilter)) return false;
-      return true;
-    });
-  }, [loadouts, search, sceneFilter]);
+    const list: { loadout: typeof loadouts[number]; inStock: boolean }[] = [];
+
+    for (const l of loadouts) {
+      if (sceneFilter && !(recipeOf(l).scenes ?? []).includes(sceneFilter)) continue;
+
+      const resolvedEntries = l.entries
+        .map((e) => (e.itemId ? { entry: e, item: foodMap.get(e.itemId) } : null))
+        .filter((x): x is { entry: typeof l.entries[number]; item: Item } => Boolean(x?.item));
+
+      if (q) {
+        const nameMatch = l.name.toLowerCase().includes(q);
+        const ingMatch = resolvedEntries.some(({ item }) => item.name.toLowerCase().includes(q));
+        if (!nameMatch && !ingMatch) continue;
+      }
+
+      let inStock = false;
+      if (ingredientFilter) {
+        const matched = resolvedEntries.filter(
+          ({ item }) => item.name === ingredientFilter,
+        );
+        if (matched.length === 0) continue;
+        inStock = matched.some(({ item }) => stockOf(item) > 0);
+      } else if (groupFilter) {
+        const matched = resolvedEntries.filter(
+          ({ entry, item }) => !entry.pantry && ingredientGroupOf(item.name, item.category[domain.id]) === groupFilter,
+        );
+        if (matched.length === 0) continue;
+        inStock = matched.some(({ item }) => stockOf(item) > 0);
+      }
+
+      list.push({ loadout: l, inStock });
+    }
+
+    if (isIngredientFiltering) {
+      list.sort((a, b) => {
+        if (a.inStock !== b.inStock) return a.inStock ? -1 : 1;
+        return 0;
+      });
+    }
+
+    return list;
+  }, [loadouts, foodMap, domain.id, search, sceneFilter, groupFilter, ingredientFilter, isIngredientFiltering]);
+
+  const clearIngredientQueryParams = () => {
+    if (searchParams.has('ingredient') || searchParams.has('group')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('ingredient');
+      next.delete('group');
+      setSearchParams(next, { replace: true });
+    }
+  };
+
+  const toggleGroupFilter = (name: string) => {
+    setGroupFilter((prev) => (prev === name ? '' : name));
+    setIngredientFilter('');
+    clearIngredientQueryParams();
+  };
+
+  const toggleIngredientFilter = (name: string) => {
+    setIngredientFilter((prev) => (prev === name ? '' : name));
+    clearIngredientQueryParams();
+  };
+
+  const clearIngredientFilters = () => {
+    setGroupFilter('');
+    setIngredientFilter('');
+    clearIngredientQueryParams();
+  };
 
   const openRecipe = (id: string, nextMode: 'view' | 'edit' = 'view') => {
     setSelectedId(id);
     setMode(nextMode);
-    setSearchParams({ recipe: id }, { replace: true });
+    const next = new URLSearchParams(searchParams);
+    next.set('recipe', id);
+    setSearchParams(next, { replace: true });
   };
 
   const backToList = () => {
     setSelectedId(undefined);
-    setSearchParams({}, { replace: true });
+    const next = new URLSearchParams(searchParams);
+    next.delete('recipe');
+    setSearchParams(next, { replace: true });
   };
 
   const createRecipe = async () => {
@@ -251,17 +398,92 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
             <div className="row">
               <input
                 style={{ flex: 1, minWidth: 160 }}
-                placeholder="搜尋食譜名稱…"
+                placeholder="搜尋食譜或食材…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              {sceneFilter && (
-                <button type="button" onClick={() => setSceneFilter('')}>清除場景</button>
+              {(sceneFilter || isIngredientFiltering) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSceneFilter('');
+                    clearIngredientFilters();
+                  }}
+                >
+                  清除篩選
+                </button>
               )}
             </div>
 
-            {allScenes.length > 0 && (
+            {groupStats.groups.length > 0 && (
+              <div className="form" style={{ gap: 6 }}>
+                <div className="chip-scroll-row" role="group" aria-label="依食材篩選">
+                  <span className="muted" style={{ fontSize: '.8rem', whiteSpace: 'nowrap', alignSelf: 'center' }}>
+                    依食材
+                  </span>
+                  {groupStats.groups.map((g) => {
+                    const active = groupFilter === g.name;
+                    return (
+                      <button
+                        key={g.name}
+                        type="button"
+                        className={`chip ${active ? 'chip-active' : ''}`}
+                        onClick={() => toggleGroupFilter(g.name)}
+                      >
+                        {g.emoji} {g.name} {g.count}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {groupFilter && activeSubItems.length > 0 && (
+                  <div className="chip-scroll-row" role="group" aria-label={`${groupFilter}細項篩選`}>
+                    {activeSubItems.map((sub) => {
+                      const active = ingredientFilter === sub.name;
+                      return (
+                        <button
+                          key={sub.name}
+                          type="button"
+                          className={`chip chip-sub ${active ? 'chip-active' : ''}`}
+                          onClick={() => toggleIngredientFilter(sub.name)}
+                        >
+                          {sub.name} {sub.count}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {ingredientFilter && !groupFilter && (
+                  <div className="row" style={{ gap: 6 }}>
+                    <span className="muted" style={{ fontSize: '.8rem' }}>已選食材：</span>
+                    <button
+                      type="button"
+                      className="chip chip-active chip-sub"
+                      onClick={clearIngredientFilters}
+                    >
+                      {ingredientFilter} ✕
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {groupStats.groups.length === 0 && ingredientFilter && (
               <div className="row" style={{ gap: 6 }}>
+                <span className="muted" style={{ fontSize: '.8rem' }}>已選食材：</span>
+                <button
+                  type="button"
+                  className="chip chip-active chip-sub"
+                  onClick={clearIngredientFilters}
+                >
+                  {ingredientFilter} ✕
+                </button>
+              </div>
+            )}
+
+            {allScenes.length > 0 && (
+              <div className="chip-scroll-row" role="group" aria-label="場景篩選">
                 <button
                   type="button"
                   className={`chip ${sceneFilter === '' ? 'chip-active' : ''}`}
@@ -300,7 +522,7 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
             </div>
           ) : (
             <div className="recipe-grid">
-              {filtered.map((l) => {
+              {filtered.map(({ loadout: l, inStock }) => {
                 const r = recipeOf(l);
                 const ingCount = l.entries.filter((e) => e.itemId).length;
                 return (
@@ -310,7 +532,14 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
                     className="card recipe-card"
                     onClick={() => openRecipe(l.id, 'view')}
                   >
-                    <div className="recipe-card-title">{l.name}</div>
+                    <div className="row spread" style={{ gap: 6, alignItems: 'flex-start' }}>
+                      <div className="recipe-card-title">{l.name}</div>
+                      {isIngredientFiltering && inStock && (
+                        <span className="chip stock-enough-chip" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+                          冰箱有
+                        </span>
+                      )}
+                    </div>
                     <div className="row" style={{ gap: 6, marginTop: 6 }}>
                       <span className="chip">{r.servings} 人份</span>
                       {r.timeMin !== undefined && <span className="chip">約 {r.timeMin} 分鐘</span>}

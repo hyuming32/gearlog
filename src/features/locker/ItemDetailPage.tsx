@@ -38,7 +38,7 @@ function BlobImage({ blob, className, alt }: { blob: Blob; className?: string; a
 export function ItemDetailPage() {
   const { id } = useParams<{ id: string }>();
   const nav = useNavigate();
-  const { domainById } = useDomain();
+  const { domainById, setCurrent } = useDomain();
 
   const item = useLiveQuery(async () => (id ? (await db.items.get(id)) ?? null : null), [id]);
   const photoKey = item?.photoIds.join(',') ?? '';
@@ -345,7 +345,21 @@ export function ItemDetailPage() {
       )}
 
       <div className="card">
-        <strong style={{ display: 'block', marginBottom: 8 }}>出現在{isFood ? '菜單' : '組合包'}</strong>
+        <div className="row spread" style={{ marginBottom: 8 }}>
+          <strong>出現在{isFood ? '菜單' : '組合包'}</strong>
+          {isFood && (
+            <button
+              type="button"
+              className="chip recipe-chip-link"
+              onClick={() => {
+                if (item.domains[0]) setCurrent(item.domains[0]);
+                nav(`/loadouts?ingredient=${encodeURIComponent(item.name)}`);
+              }}
+            >
+              用這個食材的食譜（{loadouts.length}）
+            </button>
+          )}
+        </div>
         {loadouts.length === 0 ? (
           <div className="muted">尚未加入任何{isFood ? '菜單' : '組合包'}</div>
         ) : (
