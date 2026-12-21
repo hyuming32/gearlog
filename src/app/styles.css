@@ -199,13 +199,29 @@ button.cancel-btn:hover { background: #dcd8cb; }
 .craving-hint { font-size: .74rem; color: var(--muted); font-weight: 400; }
 
 /* 一週菜單 */
-.weekplan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-.weekplan-meal { padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #faf9f6; }
-.big3-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: #e8e6de; color: var(--muted); border: 1px solid #d4d1c7; }
+.weekplan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; min-width: 0; }
+.weekplan-grid > * { min-width: 0; max-width: 100%; }
+.weekplan-day { grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; max-width: 100%; margin-bottom: 0; overflow: hidden; }
+.weekplan-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; min-width: 0; }
+.weekplan-day-title { font-size: 1.02rem; white-space: nowrap; flex-shrink: 0; }
+.weekplan-day-gap { font-size: .76rem; color: var(--muted); text-align: right; margin-left: auto; min-width: 0; overflow-wrap: anywhere; }
+.weekplan-meal { padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #faf9f6; min-width: 0; }
+.weekplan-meal-head { display: flex; align-items: center; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; margin-bottom: 6px; min-width: 0; }
+.weekplan-meal-label { font-weight: 600; font-size: .86rem; min-width: 0; }
+.weekplan-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+.weekplan-dish-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.big3-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: #e8e6de; color: var(--muted); border: 1px solid #d4d1c7; flex-shrink: 0; }
 .big3-dot.ok { background: #e3f3e8; color: #1f5c3a; border-color: #93c9a7; }
-.weekplan-dish { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.weekplan-dish { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; background: #fff; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
 .weekplan-dish-name { flex: 1; min-width: 0; border: none; background: transparent; padding: 4px 2px; text-align: left; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.weekplan-action-btn { font-size: .75rem; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+.weekplan-dish-actions { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
+.weekplan-action-btn { font-size: .75rem; padding: 3px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+.form label.weekplan-check { display: flex; align-items: flex-start; gap: 8px; font-size: .86rem; cursor: pointer; line-height: 1.4; min-width: 0; }
+.form label.weekplan-check input[type="checkbox"] { flex-shrink: 0; margin: 3px 0 0; }
+.form label.weekplan-check > span { min-width: 0; }
+@media (max-width: 480px) {
+  .weekplan-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* 星號按鈕（食譜最愛／我的食材） */
 .star-btn { border: none; background: transparent; padding: 2px 6px; font-size: 1.15rem; line-height: 1; color: #b5b2a8; flex-shrink: 0; border-radius: 999px; }

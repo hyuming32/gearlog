@@ -267,24 +267,24 @@ export function WeekPlanPanel({
         </div>
 
         {config.meals.includes('breakfast') && (
-          <label className="row" style={{ gap: 6, fontSize: '.86rem', cursor: 'pointer' }}>
+          <label className="weekplan-check">
             <input
               type="checkbox"
               checked={config.breakfastHotpot === true}
               onChange={(e) => updateConfig({ breakfastHotpot: e.target.checked })}
             />
-            早餐可以排鍋物（例：牛奶燕麥地瓜鍋、味噌鮭魚豆腐鍋，每週最多約 1/3）
+            <span>早餐可以排鍋物（例：牛奶燕麥地瓜鍋、味噌鮭魚豆腐鍋，每週最多約 1/3）</span>
           </label>
         )}
 
         {config.mode === 'advanced' && (
-          <label className="row" style={{ gap: 6, fontSize: '.86rem', cursor: 'pointer' }}>
+          <label className="weekplan-check">
             <input
               type="checkbox"
               checked={config.includeFruitAndMilk}
               onChange={(e) => updateConfig({ includeFruitAndMilk: e.target.checked })}
             />
-            產生採買清單時，把水果、鮮奶一起加進採買清單（按人數 × 天數估量）
+            <span>產生採買清單時，把水果、鮮奶一起加進採買清單（按人數 × 天數估量）</span>
           </label>
         )}
 
@@ -324,11 +324,11 @@ export function WeekPlanPanel({
           {days.map((day) => {
             const extra = config.mode === 'advanced' ? evaluateDayExtras(day, loadouts, loadoutMap) : null;
             return (
-              <div key={day.dayIndex} className="card form" style={{ marginBottom: 0 }}>
-                <div className="row spread">
-                  <strong style={{ fontSize: '1.02rem' }}>第 {day.dayIndex + 1} 天</strong>
+              <div key={day.dayIndex} className="card form weekplan-day">
+                <div className="weekplan-day-head">
+                  <strong className="weekplan-day-title">第 {day.dayIndex + 1} 天</strong>
                   {extra && (extra.fruitGap > 0 || extra.dairyGap > 0) && (
-                    <span className="muted" style={{ fontSize: '.78rem' }}>
+                    <span className="weekplan-day-gap">
                       今天還差 {[
                         extra.fruitGap > 0 ? `水果 ${fmtServingsNum(extra.fruitGap)} 份` : '',
                         extra.dairyGap > 0 ? `乳品 ${fmtServingsNum(extra.dairyGap)} 杯` : '',
@@ -342,8 +342,8 @@ export function WeekPlanPanel({
                   const sortedDishes = sortMealDishes(meal.dishes, loadoutMap);
                   return (
                     <div key={meal.slot} className="weekplan-meal">
-                      <div className="row spread" style={{ marginBottom: 6 }}>
-                        <span className="muted" style={{ fontWeight: 600, fontSize: '.86rem' }}>
+                      <div className="weekplan-meal-head">
+                        <span className="muted weekplan-meal-label">
                           {MEAL_SLOT_LABEL[meal.slot]}
                           {ev.vegHint && (
                             <span style={{ fontWeight: 400, fontSize: '.74rem', marginLeft: 4 }}>
@@ -351,7 +351,7 @@ export function WeekPlanPanel({
                             </span>
                           )}
                         </span>
-                        <div className="row" style={{ gap: 6 }}>
+                        <div className="weekplan-dots">
                           <span className={`big3-dot ${ev.proteinOk ? 'ok' : ''}`} title={`蛋白質 ${fmtServingsNum(ev.nutrition.protein)}`}>
                             蛋
                           </span>
@@ -361,18 +361,7 @@ export function WeekPlanPanel({
                           <span className={`big3-dot ${ev.grainsOk ? 'ok' : ''}`} title={`澱粉 ${fmtServingsNum(ev.nutrition.grains)}`}>
                             飯
                           </span>
-                          {config.meals.includes('breakfast') && (
-          <label className="row" style={{ gap: 6, fontSize: '.86rem', cursor: 'pointer' }}>
-            <input
-              type="checkbox"
-              checked={config.breakfastHotpot === true}
-              onChange={(e) => updateConfig({ breakfastHotpot: e.target.checked })}
-            />
-            早餐可以排鍋物（例：牛奶燕麥地瓜鍋、味噌鮭魚豆腐鍋，每週最多約 1/3）
-          </label>
-        )}
-
-        {config.mode === 'advanced' && (
+                          {config.mode === 'advanced' && (
                             <span
                               className={`big3-dot ${ev.fatOk ? 'ok' : ''}`}
                               title={`油脂 ${fmtServingsNum(ev.nutrition.fat)}`}
@@ -386,15 +375,15 @@ export function WeekPlanPanel({
                       {sortedDishes.length === 0 ? (
                         <div className="muted" style={{ fontSize: '.84rem' }}>沒有符合條件的食譜</div>
                       ) : (
-                        <div className="form" style={{ gap: 6 }}>
+                        <div className="weekplan-dish-list">
                           {sortedDishes.map((dish, idx) => {
                             if (isVirtualRice(dish.loadoutId)) {
                               return (
                                 <div key={`${dish.loadoutId}-${idx}`} className="weekplan-dish" style={{ background: 'var(--bg)' }}>
-                                  <span className="chip" style={{ color: 'var(--muted)', fontSize: '.82rem' }}>
+                                  <span className="chip" style={{ color: 'var(--muted)', fontSize: '.82rem', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {VIRTUAL_RICE_NAME}
                                   </span>
-                                  <span className="muted" style={{ fontSize: '.74rem' }}>補澱粉・不入清單</span>
+                                  <span className="muted" style={{ fontSize: '.74rem', flexShrink: 0, whiteSpace: 'nowrap' }}>補澱粉・不入清單</span>
                                 </div>
                               );
                             }
@@ -411,7 +400,7 @@ export function WeekPlanPanel({
                                   {l?.name ?? '（已刪除的食譜）'}
                                   {r?.course && <span className="muted" style={{ fontSize: '.76rem', marginLeft: 4 }}>· {r.course}</span>}
                                 </button>
-                                <div className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
+                                <div className="weekplan-dish-actions">
                                   <button
                                     type="button"
                                     className="weekplan-action-btn"
