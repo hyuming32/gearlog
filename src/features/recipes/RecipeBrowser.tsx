@@ -6,6 +6,7 @@ import { fmtQty, recipeAdds, recipeOf } from './recipe';
 import { unitOf } from './pack';
 import {
   computeIngredientGroupStats,
+  computeMedStyleCounts,
   computeWesternStyleCounts,
   CUISINE_FILTER_CHIPS,
   displayCuisineLabel,
@@ -18,6 +19,7 @@ import {
   hasActiveBrowseFilter,
   type BrowseCourseKey,
   type CuisineFilter,
+  type MedStyleFilter,
   type WesternStyleFilter,
 } from './recipeBrowse';
 
@@ -94,6 +96,7 @@ export function RecipeBrowser({
   const [search, setSearch] = useState('');
   const [cuisineFilter, setCuisineFilter] = useState<CuisineFilter>('全部');
   const [westernStyleFilter, setWesternStyleFilter] = useState<WesternStyleFilter>('全部西式');
+  const [medStyleFilter, setMedStyleFilter] = useState<MedStyleFilter>('全部地中海');
   const [groupFilter, setGroupFilter] = useState<string>(initialGroupFilter);
   const [ingredientFilter, setIngredientFilter] = useState<string>(initialIngredientFilter);
   const [openCourses, setOpenCourses] = useState<Set<BrowseCourseKey>>(() => readOpenCourses());
@@ -122,6 +125,10 @@ export function RecipeBrowser({
     () => computeWesternStyleCounts(loadouts),
     [loadouts],
   );
+  const medStyleCounts = useMemo(
+    () => computeMedStyleCounts(loadouts),
+    [loadouts],
+  );
 
   const filtered = useMemo(
     () =>
@@ -132,10 +139,11 @@ export function RecipeBrowser({
         search,
         cuisineFilter,
         westernStyleFilter,
+        medStyleFilter,
         groupFilter,
         ingredientFilter,
       }),
-    [loadouts, foodMap, domain.id, search, cuisineFilter, westernStyleFilter, groupFilter, ingredientFilter],
+    [loadouts, foodMap, domain.id, search, cuisineFilter, westernStyleFilter, medStyleFilter, groupFilter, ingredientFilter],
   );
 
   const courseSections = useMemo(() => groupRecipesByCourse(filtered), [filtered]);
@@ -213,6 +221,7 @@ export function RecipeBrowser({
     setSearch('');
     setCuisineFilter('全部');
     setWesternStyleFilter('全部西式');
+    setMedStyleFilter('全部地中海');
     setGroupFilter('');
     setIngredientFilter('');
     onClearExternalFilter?.();
@@ -307,6 +316,7 @@ export function RecipeBrowser({
                 const next: CuisineFilter = cuisineFilter === c && c !== '全部' ? '全部' : c;
                 setCuisineFilter(next);
                 if (next !== '西式') setWesternStyleFilter('全部西式');
+                if (next !== '地中海') setMedStyleFilter('全部地中海');
               }}
             >
               {c}
@@ -331,6 +341,31 @@ export function RecipeBrowser({
                 className={`chip chip-sub ${westernStyleFilter === style ? 'chip-active' : ''}`}
                 onClick={() =>
                   setWesternStyleFilter((prev) => (prev === style ? '全部西式' : style))
+                }
+              >
+                {style} {count}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* 點選「地中海」時顯示第二排細分 chip */}
+        {cuisineFilter === '地中海' && medStyleCounts.length > 0 && (
+          <div className="chip-scroll-row" role="group" aria-label="地中海細分篩選">
+            <button
+              type="button"
+              className={`chip chip-sub ${medStyleFilter === '全部地中海' ? 'chip-active' : ''}`}
+              onClick={() => setMedStyleFilter('全部地中海')}
+            >
+              全部地中海
+            </button>
+            {medStyleCounts.map(({ style, count }) => (
+              <button
+                key={style}
+                type="button"
+                className={`chip chip-sub ${medStyleFilter === style ? 'chip-active' : ''}`}
+                onClick={() =>
+                  setMedStyleFilter((prev) => (prev === style ? '全部地中海' : style))
                 }
               >
                 {style} {count}

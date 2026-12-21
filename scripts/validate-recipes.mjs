@@ -30,6 +30,7 @@ const ALLOWED_CUISINES = new Set([
   '日式',
   '韓式',
   '西式',
+  '地中海',
   '東南亞',
   '其他',
 ]);
@@ -41,6 +42,13 @@ const ALLOWED_WESTERN_STYLES = new Set([
   '義式',
   '法式',
   '西班牙',
+]);
+
+const ALLOWED_MED_STYLES = new Set([
+  '希臘',
+  '中東',
+  '北非',
+  '土耳其',
 ]);
 
 const NUTRITION_KEYS = ['grains', 'veg', 'fruit', 'protein', 'dairy', 'fat'];
@@ -112,8 +120,8 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 303) {
-  errors.push(`recipes.length 必須至少為 303（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 318) {
+  errors.push(`recipes.length 必須至少為 318（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
@@ -126,6 +134,8 @@ const tagCounts = new Map();
 const courseCounts = new Map();
 const cuisineCounts = new Map();
 const westernStyleCounts = new Map();
+const medStyleCounts = new Map();
+let mediterraneanFlagCount = 0;
 
 for (const [idx, r] of data.recipes.entries()) {
   const label = `第 ${idx + 1} 道`;
@@ -206,6 +216,26 @@ for (const [idx, r] of data.recipes.entries()) {
       errors.push(`「${rName}」: westernStyle「${r.westernStyle}」不在允許清單`);
     } else {
       westernStyleCounts.set(r.westernStyle, (westernStyleCounts.get(r.westernStyle) ?? 0) + 1);
+    }
+  }
+
+  // 檢查 medStyle（若存在，僅允許出現在 cuisine='地中海' 且值必須合法）
+  if (r.medStyle !== undefined) {
+    if (r.cuisine !== '地中海') {
+      errors.push(`「${rName}」: medStyle 只允許出現在 cuisine="地中海" 的食譜（目前 cuisine=${r.cuisine}）`);
+    } else if (typeof r.medStyle !== 'string' || !ALLOWED_MED_STYLES.has(r.medStyle)) {
+      errors.push(`「${rName}」: medStyle「${r.medStyle}」不在允許清單`);
+    } else {
+      medStyleCounts.set(r.medStyle, (medStyleCounts.get(r.medStyle) ?? 0) + 1);
+    }
+  }
+
+  // 檢查 mediterranean（若存在必須為 boolean）
+  if (r.mediterranean !== undefined) {
+    if (typeof r.mediterranean !== 'boolean') {
+      errors.push(`「${rName}」: mediterranean 若存在必須為布林值（目前為 ${JSON.stringify(r.mediterranean)}）`);
+    } else if (r.mediterranean === true) {
+      mediterraneanFlagCount += 1;
     }
   }
 
@@ -396,6 +426,11 @@ console.log('各 westernStyle 數量：');
 for (const [ws, count] of [...westernStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${ws}: ${count}`);
 }
+console.log('各 medStyle 數量：');
+for (const [ms, count] of [...medStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${ms}: ${count}`);
+}
+console.log(`mediterranean=true 標記數：${mediterraneanFlagCount}`);
 console.log('各場景數量：');
 for (const [scene, count] of [...sceneCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${scene}: ${count}`);

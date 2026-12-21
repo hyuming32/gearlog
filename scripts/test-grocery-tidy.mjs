@@ -33,6 +33,7 @@ registerHooks({
 
 const { classifyFoods } = await import('../src/features/locker/myFoods.ts');
 const {
+  computeMedStyleCounts,
   computeWesternStyleCounts,
   COURSE_BROWSE_ORDER,
   displayCuisineLabel,
@@ -44,7 +45,7 @@ const {
   groupRecipesByCourse,
   hasActiveBrowseFilter,
 } = await import('../src/features/recipes/recipeBrowse.ts');
-const { sanitizeCuisine, sanitizeWesternStyle } = await import('../src/features/recipes/nutrition.ts');
+const { sanitizeCuisine, sanitizeMedStyle, sanitizeWesternStyle } = await import('../src/features/recipes/nutrition.ts');
 const { recipeOf } = await import('../src/features/recipes/recipe.ts');
 
 // ---------- 1. myFoods 判斷邏輯 ----------
@@ -257,15 +258,66 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
   assert.equal(displayCuisineLabel({ cuisine: '西式' }), '西式');
   assert.equal(displayCuisineLabel({ cuisine: '台式' }), '台式');
 
-  // 2j. 早餐分區依風格排序
-  const bfEntries = wLoadouts
+  // 2j. 早餐分區依風格排序（含地中海在法式之後）
+  const wLoadoutsWithMed = [
+    ...wLoadouts,
+    mk('m1', '希臘沙拉', { course: '配菜', cuisine: '地中海', medStyle: '希臘' }),
+    mk('m2', '鷹嘴豆泥', { course: '配菜', cuisine: '地中海', medStyle: '中東' }),
+    mk('m3', '沙卡蔬卡', { course: '早餐', cuisine: '地中海', medStyle: '北非' }),
+    mk('m4', '土耳其蛋', { course: '早餐', cuisine: '地中海', medStyle: '土耳其' }),
+    mk('m5', '西班牙蒜蝦', { course: '主菜', cuisine: '西式', westernStyle: '西班牙', mediterranean: true }),
+    mk('m6', '義式烘蛋旗標', { course: '早餐', cuisine: '西式', westernStyle: '義式', mediterranean: true }),
+    mk('m7', '普羅旺斯燉菜', { course: '配菜', cuisine: '西式', westernStyle: '法式', mediterranean: true }),
+    mk('m8', '乾煎鮭魚', { course: '主菜', cuisine: '日式', mediterranean: true }),
+  ];
+
+  const bfEntries = wLoadoutsWithMed
     .filter((l) => l.recipe.course === '早餐')
     .map((loadout) => ({ loadout, inStock: false }));
   const bfGroups = groupBreakfastByStyle(bfEntries);
   assert.deepEqual(
     bfGroups.map((g) => g.style),
-    ['台式', '日式', '韓式', '英式', '美式', '德式', '義式', '法式', '其他西式', '其他'],
+    ['台式', '日式', '韓式', '英式', '美式', '德式', '義式', '法式', '地中海', '其他西式', '其他'],
   );
+
+  // 2k. 地中海篩選（含 mediterranean flag 與子 chip）
+  const medAll = filterRecipes({
+    loadouts: wLoadoutsWithMed,
+    foodMap,
+    domainId: 'grocery',
+    cuisineFilter: '地中海',
+  });
+  assert.deepEqual(
+    medAll.map((x) => x.loadout.id).sort(),
+    ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'],
+  );
+
+  const medCounts = computeMedStyleCounts(wLoadoutsWithMed);
+  assert.deepEqual(
+    medCounts.map((x) => [x.style, x.count]),
+    [['希臘', 1], ['中東', 1], ['北非', 1], ['土耳其', 1], ['西班牙', 1], ['義式', 1], ['法式', 1]],
+  );
+
+  const medGreek = filterRecipes({
+    loadouts: wLoadoutsWithMed,
+    foodMap,
+    domainId: 'grocery',
+    cuisineFilter: '地中海',
+    medStyleFilter: '希臘',
+  });
+  assert.deepEqual(medGreek.map((x) => x.loadout.id), ['m1']);
+
+  const medSpanish = filterRecipes({
+    loadouts: wLoadoutsWithMed,
+    foodMap,
+    domainId: 'grocery',
+    cuisineFilter: '地中海',
+    medStyleFilter: '西班牙',
+  });
+  assert.deepEqual(medSpanish.map((x) => x.loadout.id), ['m5']);
+
+  assert.equal(displayCuisineLabel({ cuisine: '地中海', medStyle: '希臘' }), '希臘');
+  assert.equal(displayCuisineLabel({ cuisine: '地中海' }), '地中海');
 
   console.log('OK: recipeBrowse filter/group/pinned tests passed');
 }
@@ -280,6 +332,25 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
   assert.equal(sanitizeWesternStyle('義式'), '義式');
   assert.equal(sanitizeWesternStyle('西班牙'), '西班牙');
   assert.equal(sanitizeWesternStyle('北歐'), undefined);
+
+  assert.equal(sanitizeMedStyle('希臘'), '希臘');
+  assert.equal(sanitizeMedStyle('中東'), '中東');
+  assert.equal(sanitizeMedStyle('北非'), '北非');
+  assert.equal(sanitizeMedStyle('土耳其'), '土耳其');
+  assert.equal(sanitizeMedStyle('火星'), undefined);
+
+  const rMed = recipeOf({
+    recipe: { servings: 2, cuisine: '地中海', medStyle: '希臘', mediterranean: true, steps: [], gearItemIds: [], cookLogs: [] },
+  });
+  assert.equal(rMed.cuisine, '地中海');
+  assert.equal(rMed.medStyle, '希臘');
+  assert.equal(rMed.mediterranean, true);
+
+  const rNonMed = recipeOf({
+    recipe: { servings: 2, cuisine: '台式', medStyle: '希臘', mediterranean: false, steps: [], gearItemIds: [], cookLogs: [] },
+  });
+  assert.equal(rNonMed.medStyle, undefined);
+  assert.equal(rNonMed.mediterranean, undefined);
 
   const r = recipeOf({
     recipe: { servings: 2, cuisine: '韓式', westernStyle: '義式', favorite: true, steps: [], gearItemIds: [], cookLogs: [] },
@@ -336,6 +407,24 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
           ingredients: [{ name: '雞蛋', qty: 2, unit: '顆' }],
           steps: ['煮'],
         },
+        {
+          name: '希臘沙拉',
+          servings: 2,
+          cuisine: '地中海',
+          medStyle: '希臘',
+          ingredients: [{ name: '番茄', qty: 2, unit: '顆' }],
+          steps: ['拌'],
+        },
+        {
+          name: '海鮮燉飯',
+          servings: 2,
+          cuisine: '西式',
+          westernStyle: '西班牙',
+          medStyle: '希臘',
+          mediterranean: true,
+          ingredients: [{ name: '白米', qty: 200, unit: '公克' }],
+          steps: ['燉'],
+        },
       ],
     });
     const parsed = parseRecipeBundle(raw);
@@ -346,6 +435,12 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
     assert.equal(parsed.recipes[2].westernStyle, '義式');
     assert.equal(parsed.recipes[3].cuisine, '西式');
     assert.equal(parsed.recipes[3].westernStyle, undefined);
+    assert.equal(parsed.recipes[4].cuisine, '地中海');
+    assert.equal(parsed.recipes[4].medStyle, '希臘');
+    assert.equal(parsed.recipes[5].cuisine, '西式');
+    assert.equal(parsed.recipes[5].westernStyle, '西班牙');
+    assert.equal(parsed.recipes[5].medStyle, undefined);
+    assert.equal(parsed.recipes[5].mediterranean, true);
 
     const exported = exportRecipesToJSON(
       [
@@ -373,6 +468,30 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
           entries: [{ itemId: 'i2', qty: 4 }],
           recipe: { servings: 2, cuisine: '西式', westernStyle: '義式', steps: ['烘'], gearItemIds: [], cookLogs: [] },
         },
+        {
+          id: 'e3',
+          name: '希臘沙拉',
+          domain: 'grocery',
+          isTemplate: true,
+          space: 'personal',
+          createdAt: '2026-12-01T00:00:00Z',
+          updatedAt: '2026-12-01T00:00:00Z',
+          rev: 1,
+          entries: [{ itemId: 'i2', qty: 2 }],
+          recipe: { servings: 2, cuisine: '地中海', medStyle: '希臘', steps: ['拌'], gearItemIds: [], cookLogs: [] },
+        },
+        {
+          id: 'e4',
+          name: '海鮮燉飯',
+          domain: 'grocery',
+          isTemplate: true,
+          space: 'personal',
+          createdAt: '2026-12-01T00:00:00Z',
+          updatedAt: '2026-12-01T00:00:00Z',
+          rev: 1,
+          entries: [{ itemId: 'i2', qty: 2 }],
+          recipe: { servings: 2, cuisine: '西式', westernStyle: '西班牙', mediterranean: true, steps: ['燉'], gearItemIds: [], cookLogs: [] },
+        },
       ],
       'grocery',
       new Map([
@@ -384,7 +503,10 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
     assert.equal(reParsed.recipes[0].cuisine, '東南亞');
     assert.equal(reParsed.recipes[1].cuisine, '西式');
     assert.equal(reParsed.recipes[1].westernStyle, '義式');
-    console.log('OK: recipeIO cuisine & westernStyle roundtrip tests passed');
+    assert.equal(reParsed.recipes[2].cuisine, '地中海');
+    assert.equal(reParsed.recipes[2].medStyle, '希臘');
+    assert.equal(reParsed.recipes[3].mediterranean, true);
+    console.log('OK: recipeIO cuisine, westernStyle & medStyle/mediterranean roundtrip tests passed');
   } catch (err) {
     console.warn('SKIP: recipeIO direct import in Node requires IndexedDB:', err.message);
   }

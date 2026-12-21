@@ -169,8 +169,9 @@ export interface CookLog {
 
 export type MealTag = '蛋白質增肌' | '膳食纖維' | '碳水補體力' | '好下飯料理' | '清爽無負擔';
 export type Course = '主菜' | '配菜' | '湯品' | '主食' | '一鍋到底' | '早餐' | '點心' | '飲品';
-export type Cuisine = '台式' | '日式' | '韓式' | '西式' | '東南亞' | '其他';
+export type Cuisine = '台式' | '日式' | '韓式' | '西式' | '地中海' | '東南亞' | '其他';
 export type WesternStyle = '英式' | '美式' | '德式' | '義式' | '法式' | '西班牙';
+export type MedStyle = '希臘' | '中東' | '北非' | '土耳其';
 
 /** 每 1 人份含幾「份」（台灣每日飲食指南的份數，可為 0、0.5、1、1.5、2…） */
 export interface NutritionServings {
@@ -191,6 +192,8 @@ export interface RecipeInfo {
   course?: Course; // 菜色類別（一週菜單搭配用）
   cuisine?: Cuisine; // 料理風格
   westernStyle?: WesternStyle; // 西式子風格（僅在 cuisine='西式' 時有意義）
+  medStyle?: MedStyle; // 地中海子風格（僅在 cuisine='地中海' 時有意義）
+  mediterranean?: boolean; // 其他風格但屬地中海飲食的料理（例如西班牙、義式、南法）
   favorite?: boolean; // 使用者收藏為我的最愛
   hotpot?: boolean; // true = 鍋物（一週菜單早餐開關「早餐可以排鍋物」用）
   nutrition?: NutritionServings; // 每 1 人份的六大類營養份數

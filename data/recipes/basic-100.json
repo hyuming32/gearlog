@@ -18497,7 +18497,8 @@
         "平底鍋熱橄欖油，放入蒜片、蘆筍與甜椒中火煎烤約 4–5 分鐘。",
         "烤至邊緣略帶焦香後，撒上鹽與胡椒拌勻即可盛盤。"
       ],
-      "notes": "用烤箱 200 度烤 12 分鐘也一樣簡單好吃。"
+      "notes": "用烤箱 200 度烤 12 分鐘也一樣簡單好吃。",
+      "mediterranean": true
     },
     {
       "name": "蓮藕排骨湯",
@@ -28688,7 +28689,8 @@
         "蓋鍋悶煮約 5 分鐘至雞肉熟透，起鍋淋上檸檬汁即可享用。"
       ],
       "notes": "也可以直接放烤箱 200 度烤 20 分鐘更輕鬆。",
-      "westernStyle": "義式"
+      "westernStyle": "義式",
+      "mediterranean": true
     },
     {
       "name": "香煎牛排",
@@ -29452,7 +29454,8 @@
         "以鹽與胡椒調味，關火靜置 5 分鐘即可整鍋上桌。"
       ],
       "notes": "西班牙平底鍋版燉飯，免烤箱也能做出鮮甜鍋巴香氣。",
-      "westernStyle": "西班牙"
+      "westernStyle": "西班牙",
+      "mediterranean": true
     },
     {
       "name": "番茄蔬菜義大利麵",
@@ -29600,7 +29603,8 @@
         "加入義大利麵翻炒收汁，以鹽與胡椒調味即可盛盤。"
       ],
       "notes": "清爽無肉的義式蔬食，保留一點煮麵水能讓醬汁乳化更滑順。",
-      "westernStyle": "義式"
+      "westernStyle": "義式",
+      "mediterranean": true
     },
     {
       "name": "奶油蘑菇濃湯",
@@ -32242,7 +32246,8 @@
         "起鍋前以鹽與胡椒調味即可享用。"
       ],
       "notes": "完全不加水靠蔬菜自身湯汁悶煮，搭配鄉村麵包超絕配。",
-      "westernStyle": "法式"
+      "westernStyle": "法式",
+      "mediterranean": true
     },
     {
       "name": "荷蘭鍋蘋果派",
@@ -32941,7 +32946,8 @@
         "均勻擺在燒熱的烤網上，中火烤至表面出現焦格紋。",
         "翻面烤熟即可熱熱夾起享用。"
       ],
-      "notes": "杏鮑菇與蘆筍切大段較好翻夾，不易從烤網縫隙掉落。"
+      "notes": "杏鮑菇與蘆筍切大段較好翻夾，不易從烤網縫隙掉落。",
+      "mediterranean": true
     },
     {
       "name": "錫箔奶油馬鈴薯",
@@ -33223,7 +33229,8 @@
         "起鍋擠少許檸檬汁，直接以歐式麵包沾取熱蒜油享用即可。"
       ],
       "notes": "鑄鐵鍋保溫性極佳，端上桌蒜油還會持續滋滋作響。",
-      "westernStyle": "西班牙"
+      "westernStyle": "西班牙",
+      "mediterranean": true
     },
     {
       "name": "鑄鐵鍋鐵板燒肉",
@@ -33604,7 +33611,8 @@
         "平底鍋倒橄欖油，炒軟洋蔥與番茄丁，再下菠菜拌炒到出水收乾。",
         "倒入蛋液並平均鋪上起司片，轉小火蓋鍋蓋烘約 6 到 8 分鐘。",
         "確認中心凝固後切塊即可上桌。"
-      ]
+      ],
+      "mediterranean": true
     },
     {
       "name": "可頌配卡布奇諾",
@@ -33774,6 +33782,1723 @@
         "番茄去籽切小丁，加入切碎九層塔、1 大匙橄欖油、鹽與胡椒拌勻靜置醃 5 分鐘。",
         "歐式麵包切片，表面刷少許橄欖油，用平底鍋乾煎或烘烤至金黃酥脆。",
         "趁熱用蒜頭切面輕抹麵包表面，鋪上醃好的番茄羅勒丁即可享用。"
+      ],
+      "mediterranean": true
+    },
+    {
+      "name": "希臘沙拉",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "tags": [
+        "膳食纖維",
+        "清爽無負擔"
+      ],
+      "course": "配菜",
+      "cuisine": "地中海",
+      "medStyle": "希臘",
+      "nutrition": {
+        "grains": 0,
+        "veg": 2,
+        "fruit": 0,
+        "protein": 0.5,
+        "dairy": 1,
+        "fat": 1.5
+      },
+      "ingredients": [
+        {
+          "name": "番茄",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切大塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "小黃瓜",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "去皮切片",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切薄絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖",
+          "qty": 0.5,
+          "unit": "罐",
+          "category": "蔬菜",
+          "note": "瀝乾去籽",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菲達起司",
+          "qty": 80,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切塊或撥碎",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "番茄切大塊、小黃瓜切片、洋蔥切薄絲後放入大碗。",
+        "加入瀝乾的橄欖與切塊菲達起司。",
+        "淋上橄欖油與檸檬汁，撒上鹽與胡椒輕輕拌勻即可享用。"
+      ]
+    },
+    {
+      "name": "希臘優格黃瓜醬（Tzatziki）配皮塔",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "點心",
+        "露營"
+      ],
+      "tags": [
+        "清爽無負擔",
+        "蛋白質增肌"
+      ],
+      "course": "配菜",
+      "cuisine": "地中海",
+      "medStyle": "希臘",
+      "nutrition": {
+        "grains": 1.5,
+        "veg": 1,
+        "fruit": 0,
+        "protein": 0.5,
+        "dairy": 1,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "希臘優格",
+          "qty": 200,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "瀝乾多餘乳清",
+          "packs": [
+            {
+              "size": 400,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "小黃瓜",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "刨絲擠乾水分",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "皮塔餅",
+          "qty": 2,
+          "unit": "片",
+          "category": "主食",
+          "note": "略烤切三角片",
+          "packs": [
+            {
+              "size": 4,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "1 瓣，磨泥",
+          "pantry": true
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "小黃瓜刨絲後加少許鹽抓醃 5 分鐘，用力擠乾水分。",
+        "大碗放入希臘優格、擠乾的小黃瓜、蒜泥、檸檬汁、鹽與胡椒拌勻。",
+        "表面淋一圈橄欖油，搭配略烤微脆的皮塔餅沾著吃。"
+      ]
+    },
+    {
+      "name": "希臘烤雞肉串（Souvlaki）",
+      "servings": 2,
+      "timeMin": 25,
+      "scenes": [
+        "露營",
+        "午晚餐",
+        "日常"
+      ],
+      "tags": [
+        "蛋白質增肌",
+        "清爽無負擔"
+      ],
+      "course": "主菜",
+      "cuisine": "地中海",
+      "medStyle": "希臘",
+      "nutrition": {
+        "grains": 0,
+        "veg": 0.5,
+        "fruit": 0,
+        "protein": 3,
+        "dairy": 0,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "雞胸肉",
+          "qty": 350,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切 2.5 公分方塊",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "甜椒",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切方塊串烤",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 1,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁並留少許擺盤",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "義大利香料",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞胸肉塊加入橄欖油、檸檬汁、蒜末、義大利香料、鹽與胡椒抓醃 15 分鐘。",
+        "將雞肉塊與甜椒塊交替串在烤串上。",
+        "用烤架或平底鍋中火翻面煎烤約 8 到 10 分鐘至表面金黃熟透即可上桌。"
+      ]
+    },
+    {
+      "name": "鷹嘴豆泥（Hummus）",
+      "servings": 4,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "點心",
+        "露營"
+      ],
+      "tags": [
+        "膳食纖維",
+        "清爽無負擔"
+      ],
+      "course": "配菜",
+      "cuisine": "地中海",
+      "medStyle": "中東",
+      "nutrition": {
+        "grains": 0.5,
+        "veg": 0.5,
+        "fruit": 0,
+        "protein": 1,
+        "dairy": 0,
+        "fat": 1.5
+      },
+      "ingredients": [
+        {
+          "name": "鷹嘴豆",
+          "qty": 1,
+          "unit": "罐",
+          "category": "蛋奶豆製品",
+          "note": "瀝乾保留少許罐汁",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "皮塔餅",
+          "qty": 2,
+          "unit": "片",
+          "category": "主食",
+          "note": "切片搭配",
+          "packs": [
+            {
+              "size": 4,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "中東芝麻醬",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "1 瓣",
+          "pantry": true
+        },
+        {
+          "name": "孜然粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將瀝乾的鷹嘴豆、中東芝麻醬、檸檬汁、蒜頭與孜然粉放入調理機。",
+        "邊打邊慢慢加入橄欖油與少許罐汁，打成滑順細緻的泥狀。",
+        "加鹽與胡椒調味，盛盤後再淋點橄欖油，搭配皮塔餅享用。"
+      ]
+    },
+    {
+      "name": "法拉費",
+      "servings": 2,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "tags": [
+        "膳食纖維",
+        "蛋白質增肌"
+      ],
+      "course": "主菜",
+      "cuisine": "地中海",
+      "medStyle": "中東",
+      "nutrition": {
+        "grains": 1,
+        "veg": 0.5,
+        "fruit": 0,
+        "protein": 1.5,
+        "dairy": 0,
+        "fat": 1.5
+      },
+      "ingredients": [
+        {
+          "name": "鷹嘴豆",
+          "qty": 1,
+          "unit": "罐",
+          "category": "蛋奶豆製品",
+          "note": "瀝乾擦乾",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切碎",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香菜",
+          "qty": 20,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨切碎",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣",
+          "pantry": true
+        },
+        {
+          "name": "孜然粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將鷹嘴豆、洋蔥、香菜、蒜頭、孜然粉、鹽與胡椒放進調理機打成粗顆粒泥狀。",
+        "捏成直徑約 4 公分的扁圓小餅，稍微壓緊定型。",
+        "平底鍋加少許橄欖油以中小火雙面煎至金黃酥脆，或刷油烤 15 分鐘即可。"
+      ]
+    },
+    {
+      "name": "塔布勒沙拉",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "tags": [
+        "膳食纖維",
+        "清爽無負擔"
+      ],
+      "course": "配菜",
+      "cuisine": "地中海",
+      "medStyle": "中東",
+      "nutrition": {
+        "grains": 1,
+        "veg": 1.5,
+        "fruit": 0,
+        "protein": 0,
+        "dairy": 0,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "庫斯庫斯",
+          "qty": 100,
+          "unit": "公克",
+          "category": "主食",
+          "note": "熱水泡熟拌鬆",
+          "packs": [
+            {
+              "size": 500,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "去籽切極小丁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "小黃瓜",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香菜",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "細切",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 1,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "庫斯庫斯加入等量熱水加蓋燜 5 分鐘，開蓋用叉子撥鬆放涼。",
+        "拌入番茄丁、小黃瓜丁與大量切碎的香菜。",
+        "淋上檸檬汁與橄欖油，撒鹽與胡椒調味拌勻即可。"
+      ]
+    },
+    {
+      "name": "沙卡蔬卡",
+      "servings": 2,
+      "timeMin": 20,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "tags": [
+        "蛋白質增肌",
+        "膳食纖維"
+      ],
+      "course": "早餐",
+      "cuisine": "地中海",
+      "medStyle": "北非",
+      "nutrition": {
+        "grains": 0,
+        "veg": 2,
+        "fruit": 0,
+        "protein": 2,
+        "dairy": 0,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 4,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "整顆打入醬汁",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "去皮切丁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "甜椒",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切細條",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "孜然粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋或鑄鐵鍋熱橄欖油，炒軟洋蔥、甜椒與蒜末。",
+        "加入孜然粉與番茄丁拌炒，小火燉煮約 8 分鐘至醬汁微稠。",
+        "用湯匙在醬汁上壓出 4 個凹槽，各打入一顆雞蛋並撒鹽與胡椒。",
+        "蓋鍋蓋小火燜 4 到 5 分鐘至蛋白凝固、蛋黃微半熟即可上桌。"
+      ]
+    },
+    {
+      "name": "摩洛哥雞肉塔吉鍋",
+      "servings": 3,
+      "timeMin": 40,
+      "scenes": [
+        "露營",
+        "午晚餐",
+        "日常"
+      ],
+      "tags": [
+        "蛋白質增肌",
+        "膳食纖維",
+        "好下飯料理"
+      ],
+      "course": "一鍋到底",
+      "cuisine": "地中海",
+      "medStyle": "北非",
+      "hotpot": true,
+      "nutrition": {
+        "grains": 1,
+        "veg": 1.5,
+        "fruit": 0,
+        "protein": 2,
+        "dairy": 0,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "雞腿塊",
+          "qty": 450,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "擦乾表面水分",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "滾刀切塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖",
+          "qty": 0.5,
+          "unit": "罐",
+          "category": "蔬菜",
+          "note": "瀝乾",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "孜然粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "荷蘭鍋或厚底鍋熱橄欖油，將雞腿塊煎至表皮上色後先取出。",
+        "同鍋炒軟洋蔥與蒜末，撒入孜然粉炒出香氣。",
+        "放回雞腿塊、紅蘿蔔與橄欖，倒入淹過一半的水，鋪上檸檬片。",
+        "蓋鍋蓋小火燉煮 25 分鐘至雞肉軟嫩，最後以鹽與胡椒調整鹹度。"
+      ]
+    },
+    {
+      "name": "烤蔬菜庫斯庫斯",
+      "servings": 2,
+      "timeMin": 20,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "tags": [
+        "碳水補體力",
+        "膳食纖維"
+      ],
+      "course": "主食",
+      "cuisine": "地中海",
+      "medStyle": "北非",
+      "nutrition": {
+        "grains": 2,
+        "veg": 1.5,
+        "fruit": 0,
+        "protein": 0.5,
+        "dairy": 0.5,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "庫斯庫斯",
+          "qty": 150,
+          "unit": "公克",
+          "category": "主食",
+          "note": "燜熟撥鬆",
+          "packs": [
+            {
+              "size": 500,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "甜椒",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "茄子",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切小塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菲達起司",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "撥碎點綴",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "孜然粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "甜椒與茄子拌入橄欖油、孜然粉、鹽與胡椒，放上烤盤或平底鍋煎烤至邊緣微焦。",
+        "庫斯庫斯加等量熱水與少許鹽，加蓋燜 5 分鐘後用叉子撥鬆。",
+        "將烤好的蔬菜鋪在庫斯庫斯上，撒上菲達起司即可。"
+      ]
+    },
+    {
+      "name": "扁豆湯",
+      "servings": 3,
+      "timeMin": 30,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "tags": [
+        "膳食纖維",
+        "蛋白質增肌",
+        "清爽無負擔"
+      ],
+      "course": "湯品",
+      "cuisine": "地中海",
+      "medStyle": "中東",
+      "nutrition": {
+        "grains": 1,
+        "veg": 1,
+        "fruit": 0,
+        "protein": 1,
+        "dairy": 0,
+        "fat": 0.5
+      },
+      "ingredients": [
+        {
+          "name": "扁豆",
+          "qty": 200,
+          "unit": "公克",
+          "category": "主食",
+          "note": "洗淨瀝乾",
+          "packs": [
+            {
+              "size": 400,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "孜然粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "起鍋前擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋熱橄欖油，炒軟洋蔥、紅蘿蔔與蒜末，再加孜然粉拌炒。",
+        "倒入扁豆與約 900 毫升清水，煮滾後轉小火加蓋燉 20 分鐘至扁豆軟爛。",
+        "用湯匙壓碎部分扁豆增加濃稠感，加鹽、胡椒與檸檬汁調味即完成。"
+      ]
+    },
+    {
+      "name": "土耳其蛋（Çılbır）",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "早餐",
+        "日常"
+      ],
+      "tags": [
+        "蛋白質增肌",
+        "清爽無負擔"
+      ],
+      "course": "早餐",
+      "cuisine": "地中海",
+      "medStyle": "土耳其",
+      "nutrition": {
+        "grains": 0,
+        "veg": 0,
+        "fruit": 0,
+        "protein": 2,
+        "dairy": 1,
+        "fat": 1.5
+      },
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 4,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "做水波蛋",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "希臘優格",
+          "qty": 200,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "回溫",
+          "packs": [
+            {
+              "size": 400,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "1 瓣，磨泥",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "希臘優格拌入蒜泥與少許鹽，回溫備用。",
+        "煮一鍋微滾的熱水，轉小火輕輕打入雞蛋煮約 3 分鐘成水波蛋。",
+        "碗底鋪上蒜香希臘優格，放上瀝乾的水波蛋，最後淋上溫熱橄欖油與胡椒即可。"
+      ]
+    },
+    {
+      "name": "希臘檸檬雞湯（Avgolemono）",
+      "servings": 3,
+      "timeMin": 30,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "tags": [
+        "蛋白質增肌",
+        "清爽無負擔"
+      ],
+      "course": "湯品",
+      "cuisine": "地中海",
+      "medStyle": "希臘",
+      "nutrition": {
+        "grains": 1,
+        "veg": 0.5,
+        "fruit": 0,
+        "protein": 2,
+        "dairy": 0,
+        "fat": 0.5
+      },
+      "ingredients": [
+        {
+          "name": "雞胸肉",
+          "qty": 300,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "煮熟撕成雞絲",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白米",
+          "qty": 80,
+          "unit": "公克",
+          "category": "主食",
+          "note": "洗淨",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散回溫",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 1,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞胸肉與紅蘿蔔放入 900 毫升水中煮熟，撈起雞肉撕成絲；湯中加入白米小火煮 15 分鐘。",
+        "蛋液與檸檬汁在大碗中攪拌均勻。",
+        "舀 2 大匙熱湯慢慢沖入蛋液中回溫（避免蛋花結塊），再倒回關火的湯鍋裡攪拌至滑順。",
+        "放回雞絲，以鹽與胡椒調味即可盛碗。"
+      ]
+    },
+    {
+      "name": "地中海烤魚佐番茄橄欖",
+      "servings": 2,
+      "timeMin": 20,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "tags": [
+        "蛋白質增肌",
+        "清爽無負擔"
+      ],
+      "course": "主菜",
+      "cuisine": "地中海",
+      "medStyle": "希臘",
+      "nutrition": {
+        "grains": 0,
+        "veg": 1.5,
+        "fruit": 0,
+        "protein": 2.5,
+        "dairy": 0,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "鯛魚片",
+          "qty": 2,
+          "unit": "片",
+          "category": "海鮮",
+          "note": "擦乾表面",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切厚片",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖",
+          "qty": 0.5,
+          "unit": "罐",
+          "category": "蔬菜",
+          "note": "瀝乾對半切",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "義大利香料",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋或烤盤先鋪上番茄片、蒜片與橄欖，淋少許橄欖油。",
+        "放上擦乾的鯛魚片，撒鹽、胡椒與義大利香料，擺上檸檬片。",
+        "加蓋中小火悶烤 10 到 12 分鐘至魚肉熟透入味即可。"
+      ]
+    },
+    {
+      "name": "烤茄子泥（Baba Ganoush）",
+      "servings": 3,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "點心",
+        "露營"
+      ],
+      "tags": [
+        "膳食纖維",
+        "清爽無負擔"
+      ],
+      "course": "配菜",
+      "cuisine": "地中海",
+      "medStyle": "中東",
+      "nutrition": {
+        "grains": 0.5,
+        "veg": 1.5,
+        "fruit": 0,
+        "protein": 0.5,
+        "dairy": 0,
+        "fat": 1.5
+      },
+      "ingredients": [
+        {
+          "name": "茄子",
+          "qty": 2,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "整條烤軟去皮",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "皮塔餅",
+          "qty": 2,
+          "unit": "片",
+          "category": "主食",
+          "note": "切片搭配",
+          "packs": [
+            {
+              "size": 4,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "中東芝麻醬",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "1 瓣，磨泥",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "茄子表皮戳幾個小洞，放在烤架或爐火上方烤約 15 分鐘至外皮微焦、內部軟透。",
+        "稍微放涼後對剖挖出果肉，稍微壓碎瀝掉多餘汁液。",
+        "拌入中東芝麻醬、檸檬汁、蒜泥、橄欖油、鹽與胡椒，搭配皮塔餅享用。"
+      ]
+    },
+    {
+      "name": "希臘菠菜派簡易版",
+      "servings": 4,
+      "timeMin": 30,
+      "scenes": [
+        "日常",
+        "點心",
+        "早餐"
+      ],
+      "tags": [
+        "膳食纖維",
+        "碳水補體力"
+      ],
+      "course": "點心",
+      "cuisine": "地中海",
+      "medStyle": "希臘",
+      "nutrition": {
+        "grains": 1,
+        "veg": 1.5,
+        "fruit": 0,
+        "protein": 0.5,
+        "dairy": 1,
+        "fat": 1
+      },
+      "ingredients": [
+        {
+          "name": "菠菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨切碎擠乾",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菲達起司",
+          "qty": 100,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "撥碎",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "皮塔餅",
+          "qty": 4,
+          "unit": "片",
+          "category": "主食",
+          "note": "當作上下派皮",
+          "packs": [
+            {
+              "size": 4,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切末炒軟",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "熱少許橄欖油炒軟洋蔥，拌入菠菜炒熟後擠乾水分放涼。",
+        "大碗中混合菠菜、撥碎的菲達起司、蛋液、鹽與胡椒成內餡。",
+        "平底鍋抹油鋪 2 片皮塔餅，倒入菠菜起司餡，再蓋上另外 2 片皮塔餅。",
+        "中小火雙面各煎約 6 分鐘至表面金黃酥脆，切塊即可享用。"
       ]
     }
   ]

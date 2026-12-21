@@ -1,7 +1,7 @@
-import type { Course, Cuisine, Item, Loadout, WesternStyle } from '@/db/types';
+import type { Course, Cuisine, Item, Loadout, MedStyle, WesternStyle } from '@/db/types';
 import { recipeCoverage, stockOf } from '@/features/stock/stock';
 import { INGREDIENT_GROUPS, ingredientGroupOf } from './ingredientGroups';
-import { WESTERN_STYLES } from './nutrition';
+import { MED_STYLES, WESTERN_STYLES } from './nutrition';
 import { recipeOf } from './recipe';
 
 /** 料理風格篩選 chip（含「全部」與「露營」） */
@@ -9,6 +9,19 @@ export type CuisineFilter = '全部' | Exclude<Cuisine, '其他'> | '露營';
 
 /** 西式子風格篩選 chip */
 export type WesternStyleFilter = '全部西式' | WesternStyle;
+
+/** 地中海子風格篩選 chip（後三者依 westernStyle 判斷） */
+export type MedSubStyle = MedStyle | '西班牙' | '義式' | '法式';
+export type MedStyleFilter = '全部地中海' | MedSubStyle;
+
+export const MED_SUB_STYLE_ORDER: readonly MedSubStyle[] = [
+  ...MED_STYLES,
+  '西班牙',
+  '義式',
+  '法式',
+] as const;
+
+const MED_DIRECT_STYLE_SET = new Set<string>(MED_STYLES);
 
 /** 早餐分區內的風格排序 */
 export type BreakfastStyleKey =
@@ -20,6 +33,7 @@ export type BreakfastStyleKey =
   | '德式'
   | '義式'
   | '法式'
+  | '地中海'
   | '其他西式'
   | '其他';
 
@@ -32,6 +46,7 @@ export const BREAKFAST_STYLE_ORDER: readonly BreakfastStyleKey[] = [
   '德式',
   '義式',
   '法式',
+  '地中海',
   '其他西式',
   '其他',
 ] as const;
@@ -42,13 +57,19 @@ export const CUISINE_FILTER_CHIPS: readonly CuisineFilter[] = [
   '日式',
   '韓式',
   '西式',
+  '地中海',
   '東南亞',
   '露營',
 ] as const;
 
-/** 卡片上顯示的風格小字：西式有細分時顯示細分（例如「英式」） */
-export function displayCuisineLabel(recipe: { cuisine?: Cuisine; westernStyle?: WesternStyle }): string | undefined {
+/** 卡片上顯示的風格小字：西式／地中海有細分時顯示細分（例如「英式」、「希臘」） */
+export function displayCuisineLabel(recipe: {
+  cuisine?: Cuisine;
+  westernStyle?: WesternStyle;
+  medStyle?: MedStyle;
+}): string | undefined {
   if (recipe.cuisine === '西式' && recipe.westernStyle) return recipe.westernStyle;
+  if (recipe.cuisine === '地中海' && recipe.medStyle) return recipe.medStyle;
   return recipe.cuisine;
 }
 
@@ -68,6 +89,28 @@ export function computeWesternStyleCounts(
     .filter((x) => x.count > 0);
 }
 
+/** 統計地中海子風格食譜數量（只回傳數量 > 0 的） */
+export function computeMedStyleCounts(
+  loadouts: Loadout[],
+): { style: MedSubStyle; count: number }[] {
+  const counts = new Map<MedSubStyle, number>();
+  for (const l of loadouts) {
+    const r = recipeOf(l);
+    if (r.cuisine !== '地中海' && r.mediterranean !== true) continue;
+    if (r.cuisine === '地中海' && r.medStyle) {
+      counts.set(r.medStyle, (counts.get(r.medStyle) ?? 0) + 1);
+    } else if (
+      r.cuisine === '西式' &&
+      (r.westernStyle === '西班牙' || r.westernStyle === '義式' || r.westernStyle === '法式')
+    ) {
+      counts.set(r.westernStyle, (counts.get(r.westernStyle) ?? 0) + 1);
+    }
+  }
+  return MED_SUB_STYLE_ORDER
+    .map((style) => ({ style, count: counts.get(style) ?? 0 }))
+    .filter((x) => x.count > 0);
+}
+
 /** 早餐依風格分組（只回傳有食譜的組別，依 BREAKFAST_STYLE_ORDER 排序） */
 export function groupBreakfastByStyle(
   entries: FilteredRecipeEntry[],
@@ -78,7 +121,7 @@ export function groupBreakfastByStyle(
   for (const entry of entries) {
     const r = recipeOf(entry.loadout);
     let key: BreakfastStyleKey;
-    if (r.cuisine === '台式' || r.cuisine === '日式' || r.cuisine === '韓式') {
+    if (r.cuisine === '台式' || r.cuisine === '日式' || r.cuisine === '韓式' || r.cuisine === '地中海') {
       key = r.cuisine;
     } else if (r.cuisine === '西式') {
       if (
@@ -199,11 +242,12 @@ export interface FilterRecipesParams {
   search?: string;
   cuisineFilter?: CuisineFilter | '';
   westernStyleFilter?: WesternStyleFilter | '';
+  medStyleFilter?: MedStyleFilter | '';
   groupFilter?: string;
   ingredientFilter?: string;
 }
 
-/** 篩選食譜（關鍵字、料理風格／西式細分／露營、主食材群組／細項） */
+/** 篩選食譜（關鍵字、料理風格／西式細分／地中海細分／露營、主食材群組／細項） */
 export function filterRecipes({
   loadouts,
   foodMap,
@@ -211,6 +255,7 @@ export function filterRecipes({
   search = '',
   cuisineFilter = '全部',
   westernStyleFilter = '全部西式',
+  medStyleFilter = '全部地中海',
   groupFilter = '',
   ingredientFilter = '',
 }: FilterRecipesParams): FilteredRecipeEntry[] {
@@ -221,10 +266,19 @@ export function filterRecipes({
   for (const l of loadouts) {
     const r = recipeOf(l);
 
-    // 料理風格篩選（露營＝scenes 含「露營」）
+    // 料理風格篩選（露營＝scenes 含「露營」；地中海＝cuisine='地中海' 或 mediterranean=true）
     if (cuisineFilter && cuisineFilter !== '全部') {
       if (cuisineFilter === '露營') {
         if (!(r.scenes ?? []).includes('露營')) continue;
+      } else if (cuisineFilter === '地中海') {
+        if (r.cuisine !== '地中海' && r.mediterranean !== true) continue;
+        if (medStyleFilter && medStyleFilter !== '全部地中海') {
+          if (MED_DIRECT_STYLE_SET.has(medStyleFilter)) {
+            if (r.cuisine !== '地中海' || r.medStyle !== medStyleFilter) continue;
+          } else {
+            if (r.cuisine !== '西式' || r.westernStyle !== medStyleFilter) continue;
+          }
+        }
       } else if (r.cuisine !== cuisineFilter) {
         continue;
       } else if (

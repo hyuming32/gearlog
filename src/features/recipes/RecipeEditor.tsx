@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { loadoutsRepo } from '@/db/repo';
-import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings, WesternStyle } from '@/db/types';
+import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, MedStyle, NutritionServings, WesternStyle } from '@/db/types';
 import { groupByCategory } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
 import { QuickAddFood } from '@/components/QuickAddFood';
-import { COURSES, CUISINES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, SIX_GROUPS, WESTERN_STYLES } from './nutrition';
+import { COURSES, CUISINES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, MED_STYLES, SIX_GROUPS, WESTERN_STYLES } from './nutrition';
 import { DEFAULT_SCENES, recipeOf } from './recipe';
 
 interface RecipeEditorProps {
@@ -239,6 +239,7 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
                 updateRecipe({
                   cuisine: nextCuisine,
                   ...(nextCuisine !== '西式' ? { westernStyle: undefined } : {}),
+                  ...(nextCuisine !== '地中海' ? { medStyle: undefined } : {}),
                 });
               }}
             >
@@ -264,6 +265,36 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>
+            </label>
+          )}
+          {recipe.cuisine === '地中海' && (
+            <label style={{ flex: 1, minWidth: 120 }}>
+              地中海細分
+              <select
+                value={recipe.medStyle ?? ''}
+                onChange={(e) =>
+                  updateRecipe({
+                    medStyle: e.target.value ? (e.target.value as MedStyle) : undefined,
+                  })
+                }
+              >
+                <option value="">未指定</option>
+                {MED_STYLES.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {recipe.cuisine !== '地中海' && (
+            <label className="row" style={{ gap: 6, paddingBottom: 6, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <input
+                type="checkbox"
+                checked={Boolean(recipe.mediterranean)}
+                onChange={(e) =>
+                  updateRecipe({ mediterranean: e.target.checked ? true : undefined })
+                }
+              />
+              地中海飲食
             </label>
           )}
           <label className="row" style={{ gap: 6, paddingBottom: 6, cursor: 'pointer', whiteSpace: 'nowrap' }}>
