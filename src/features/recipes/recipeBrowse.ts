@@ -1,10 +1,40 @@
-import type { Course, Cuisine, Item, Loadout } from '@/db/types';
+import type { Course, Cuisine, Item, Loadout, WesternStyle } from '@/db/types';
 import { recipeCoverage, stockOf } from '@/features/stock/stock';
 import { INGREDIENT_GROUPS, ingredientGroupOf } from './ingredientGroups';
+import { WESTERN_STYLES } from './nutrition';
 import { recipeOf } from './recipe';
 
 /** 料理風格篩選 chip（含「全部」與「露營」） */
 export type CuisineFilter = '全部' | Exclude<Cuisine, '其他'> | '露營';
+
+/** 西式子風格篩選 chip */
+export type WesternStyleFilter = '全部西式' | WesternStyle;
+
+/** 早餐分區內的風格排序 */
+export type BreakfastStyleKey =
+  | '台式'
+  | '日式'
+  | '韓式'
+  | '英式'
+  | '美式'
+  | '德式'
+  | '義式'
+  | '法式'
+  | '其他西式'
+  | '其他';
+
+export const BREAKFAST_STYLE_ORDER: readonly BreakfastStyleKey[] = [
+  '台式',
+  '日式',
+  '韓式',
+  '英式',
+  '美式',
+  '德式',
+  '義式',
+  '法式',
+  '其他西式',
+  '其他',
+] as const;
 
 export const CUISINE_FILTER_CHIPS: readonly CuisineFilter[] = [
   '全部',
@@ -15,6 +45,63 @@ export const CUISINE_FILTER_CHIPS: readonly CuisineFilter[] = [
   '東南亞',
   '露營',
 ] as const;
+
+/** 卡片上顯示的風格小字：西式有細分時顯示細分（例如「英式」） */
+export function displayCuisineLabel(recipe: { cuisine?: Cuisine; westernStyle?: WesternStyle }): string | undefined {
+  if (recipe.cuisine === '西式' && recipe.westernStyle) return recipe.westernStyle;
+  return recipe.cuisine;
+}
+
+/** 統計西式子風格食譜數量（只回傳數量 > 0 的） */
+export function computeWesternStyleCounts(
+  loadouts: Loadout[],
+): { style: WesternStyle; count: number }[] {
+  const counts = new Map<WesternStyle, number>();
+  for (const l of loadouts) {
+    const r = recipeOf(l);
+    if (r.cuisine === '西式' && r.westernStyle) {
+      counts.set(r.westernStyle, (counts.get(r.westernStyle) ?? 0) + 1);
+    }
+  }
+  return WESTERN_STYLES
+    .map((style) => ({ style, count: counts.get(style) ?? 0 }))
+    .filter((x) => x.count > 0);
+}
+
+/** 早餐依風格分組（只回傳有食譜的組別，依 BREAKFAST_STYLE_ORDER 排序） */
+export function groupBreakfastByStyle(
+  entries: FilteredRecipeEntry[],
+): { style: BreakfastStyleKey; entries: FilteredRecipeEntry[] }[] {
+  const buckets = new Map<BreakfastStyleKey, FilteredRecipeEntry[]>();
+  for (const key of BREAKFAST_STYLE_ORDER) buckets.set(key, []);
+
+  for (const entry of entries) {
+    const r = recipeOf(entry.loadout);
+    let key: BreakfastStyleKey;
+    if (r.cuisine === '台式' || r.cuisine === '日式' || r.cuisine === '韓式') {
+      key = r.cuisine;
+    } else if (r.cuisine === '西式') {
+      if (
+        r.westernStyle === '英式' ||
+        r.westernStyle === '美式' ||
+        r.westernStyle === '德式' ||
+        r.westernStyle === '義式' ||
+        r.westernStyle === '法式'
+      ) {
+        key = r.westernStyle;
+      } else {
+        key = '其他西式';
+      }
+    } else {
+      key = '其他';
+    }
+    buckets.get(key)!.push(entry);
+  }
+
+  return BREAKFAST_STYLE_ORDER
+    .map((style) => ({ style, entries: buckets.get(style) ?? [] }))
+    .filter((g) => g.entries.length > 0);
+}
 
 /** 食譜分區顯示順序（未分類放最後） */
 export type BrowseCourseKey = Course | '未分類';
@@ -111,17 +198,19 @@ export interface FilterRecipesParams {
   domainId: string;
   search?: string;
   cuisineFilter?: CuisineFilter | '';
+  westernStyleFilter?: WesternStyleFilter | '';
   groupFilter?: string;
   ingredientFilter?: string;
 }
 
-/** 篩選食譜（關鍵字、料理風格／露營、主食材群組／細項） */
+/** 篩選食譜（關鍵字、料理風格／西式細分／露營、主食材群組／細項） */
 export function filterRecipes({
   loadouts,
   foodMap,
   domainId,
   search = '',
   cuisineFilter = '全部',
+  westernStyleFilter = '全部西式',
   groupFilter = '',
   ingredientFilter = '',
 }: FilterRecipesParams): FilteredRecipeEntry[] {
@@ -137,6 +226,13 @@ export function filterRecipes({
       if (cuisineFilter === '露營') {
         if (!(r.scenes ?? []).includes('露營')) continue;
       } else if (r.cuisine !== cuisineFilter) {
+        continue;
+      } else if (
+        cuisineFilter === '西式' &&
+        westernStyleFilter &&
+        westernStyleFilter !== '全部西式' &&
+        r.westernStyle !== westernStyleFilter
+      ) {
         continue;
       }
     }

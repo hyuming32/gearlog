@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { loadoutsRepo } from '@/db/repo';
-import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings } from '@/db/types';
+import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings, WesternStyle } from '@/db/types';
 import { groupByCategory } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
 import { QuickAddFood } from '@/components/QuickAddFood';
-import { COURSES, CUISINES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, SIX_GROUPS } from './nutrition';
+import { COURSES, CUISINES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, SIX_GROUPS, WESTERN_STYLES } from './nutrition';
 import { DEFAULT_SCENES, recipeOf } from './recipe';
 
 interface RecipeEditorProps {
@@ -234,9 +234,13 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
             料理風格
             <select
               value={recipe.cuisine ?? ''}
-              onChange={(e) =>
-                updateRecipe({ cuisine: e.target.value ? (e.target.value as Cuisine) : undefined })
-              }
+              onChange={(e) => {
+                const nextCuisine = e.target.value ? (e.target.value as Cuisine) : undefined;
+                updateRecipe({
+                  cuisine: nextCuisine,
+                  ...(nextCuisine !== '西式' ? { westernStyle: undefined } : {}),
+                });
+              }}
             >
               <option value="">未指定</option>
               {CUISINES.map((c) => (
@@ -244,6 +248,24 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
               ))}
             </select>
           </label>
+          {recipe.cuisine === '西式' && (
+            <label style={{ flex: 1, minWidth: 120 }}>
+              西式細分
+              <select
+                value={recipe.westernStyle ?? ''}
+                onChange={(e) =>
+                  updateRecipe({
+                    westernStyle: e.target.value ? (e.target.value as WesternStyle) : undefined,
+                  })
+                }
+              >
+                <option value="">未指定</option>
+                {WESTERN_STYLES.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="row" style={{ gap: 6, paddingBottom: 6, cursor: 'pointer', whiteSpace: 'nowrap' }}>
             <input
               type="checkbox"

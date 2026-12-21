@@ -34,6 +34,15 @@ const ALLOWED_CUISINES = new Set([
   '其他',
 ]);
 
+const ALLOWED_WESTERN_STYLES = new Set([
+  '英式',
+  '美式',
+  '德式',
+  '義式',
+  '法式',
+  '西班牙',
+]);
+
 const NUTRITION_KEYS = ['grains', 'veg', 'fruit', 'protein', 'dairy', 'fat'];
 
 const ALLOWED_CATEGORIES = new Set([
@@ -103,8 +112,8 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 300) {
-  errors.push(`recipes.length 必須至少為 300（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 303) {
+  errors.push(`recipes.length 必須至少為 303（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
@@ -116,6 +125,7 @@ const sceneCounts = new Map();
 const tagCounts = new Map();
 const courseCounts = new Map();
 const cuisineCounts = new Map();
+const westernStyleCounts = new Map();
 
 for (const [idx, r] of data.recipes.entries()) {
   const label = `第 ${idx + 1} 道`;
@@ -186,6 +196,17 @@ for (const [idx, r] of data.recipes.entries()) {
     errors.push(`「${rName}」: cuisine「${r.cuisine}」不在允許清單`);
   } else {
     cuisineCounts.set(r.cuisine, (cuisineCounts.get(r.cuisine) ?? 0) + 1);
+  }
+
+  // 檢查 westernStyle（若存在，僅允許出現在 cuisine='西式' 且值必須合法）
+  if (r.westernStyle !== undefined) {
+    if (r.cuisine !== '西式') {
+      errors.push(`「${rName}」: westernStyle 只允許出現在 cuisine="西式" 的食譜（目前 cuisine=${r.cuisine}）`);
+    } else if (typeof r.westernStyle !== 'string' || !ALLOWED_WESTERN_STYLES.has(r.westernStyle)) {
+      errors.push(`「${rName}」: westernStyle「${r.westernStyle}」不在允許清單`);
+    } else {
+      westernStyleCounts.set(r.westernStyle, (westernStyleCounts.get(r.westernStyle) ?? 0) + 1);
+    }
   }
 
   // 檢查 hotpot（若存在必須為 boolean）
@@ -370,6 +391,10 @@ for (const [course, count] of [...courseCounts.entries()].sort((a, b) => b[1] - 
 console.log('各 cuisine 數量：');
 for (const [cuisine, count] of [...cuisineCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${cuisine}: ${count}`);
+}
+console.log('各 westernStyle 數量：');
+for (const [ws, count] of [...westernStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${ws}: ${count}`);
 }
 console.log('各場景數量：');
 for (const [scene, count] of [...sceneCounts.entries()].sort((a, b) => b[1] - a[1])) {

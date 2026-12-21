@@ -6,15 +6,19 @@ import { fmtQty, recipeAdds, recipeOf } from './recipe';
 import { unitOf } from './pack';
 import {
   computeIngredientGroupStats,
+  computeWesternStyleCounts,
   CUISINE_FILTER_CHIPS,
+  displayCuisineLabel,
   filterRecipes,
   getFavoriteRecipes,
   getReadyInFridgeRecipes,
   getRecentCookedRecipes,
+  groupBreakfastByStyle,
   groupRecipesByCourse,
   hasActiveBrowseFilter,
   type BrowseCourseKey,
   type CuisineFilter,
+  type WesternStyleFilter,
 } from './recipeBrowse';
 
 const COURSE_OPEN_STORAGE_KEY = 'gearlog.recipeBrowse.openCourses';
@@ -89,6 +93,7 @@ export function RecipeBrowser({
 }: RecipeBrowserProps) {
   const [search, setSearch] = useState('');
   const [cuisineFilter, setCuisineFilter] = useState<CuisineFilter>('全部');
+  const [westernStyleFilter, setWesternStyleFilter] = useState<WesternStyleFilter>('全部西式');
   const [groupFilter, setGroupFilter] = useState<string>(initialGroupFilter);
   const [ingredientFilter, setIngredientFilter] = useState<string>(initialIngredientFilter);
   const [openCourses, setOpenCourses] = useState<Set<BrowseCourseKey>>(() => readOpenCourses());
@@ -113,6 +118,11 @@ export function RecipeBrowser({
   );
   const activeSubItems = groupFilter ? (groupStats.subItemsByGroup.get(groupFilter) ?? []) : [];
 
+  const westernStyleCounts = useMemo(
+    () => computeWesternStyleCounts(loadouts),
+    [loadouts],
+  );
+
   const filtered = useMemo(
     () =>
       filterRecipes({
@@ -121,10 +131,11 @@ export function RecipeBrowser({
         domainId: domain.id,
         search,
         cuisineFilter,
+        westernStyleFilter,
         groupFilter,
         ingredientFilter,
       }),
-    [loadouts, foodMap, domain.id, search, cuisineFilter, groupFilter, ingredientFilter],
+    [loadouts, foodMap, domain.id, search, cuisineFilter, westernStyleFilter, groupFilter, ingredientFilter],
   );
 
   const courseSections = useMemo(() => groupRecipesByCourse(filtered), [filtered]);
@@ -201,6 +212,7 @@ export function RecipeBrowser({
   const clearAllFilters = () => {
     setSearch('');
     setCuisineFilter('全部');
+    setWesternStyleFilter('全部西式');
     setGroupFilter('');
     setIngredientFilter('');
     onClearExternalFilter?.();
@@ -212,6 +224,7 @@ export function RecipeBrowser({
     const isPicked = mode === 'pick' && pickedSet.has(l.id);
     const metaParts = [`${r.servings}人`];
     if (r.timeMin !== undefined) metaParts.push(`${r.timeMin}分`);
+    const cuisineLabel = displayCuisineLabel(r);
 
     return (
       <div
@@ -253,7 +266,7 @@ export function RecipeBrowser({
         <div className="row spread" style={{ gap: 6, marginTop: 4 }}>
           <span className="muted" style={{ fontSize: '.8rem' }}>
             {metaParts.join('・')}
-            {r.cuisine ? ` · ${r.cuisine}` : ''}
+            {cuisineLabel ? ` · ${cuisineLabel}` : ''}
           </span>
           {isIngredientFiltering && inStock && (
             <span className="chip stock-enough-chip" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
@@ -290,12 +303,41 @@ export function RecipeBrowser({
               key={c}
               type="button"
               className={`chip ${cuisineFilter === c ? 'chip-active' : ''}`}
-              onClick={() => setCuisineFilter((prev) => (prev === c && c !== '全部' ? '全部' : c))}
+              onClick={() => {
+                const next: CuisineFilter = cuisineFilter === c && c !== '全部' ? '全部' : c;
+                setCuisineFilter(next);
+                if (next !== '西式') setWesternStyleFilter('全部西式');
+              }}
             >
               {c}
             </button>
           ))}
         </div>
+
+        {/* 點選「西式」時顯示第二排細分 chip */}
+        {cuisineFilter === '西式' && westernStyleCounts.length > 0 && (
+          <div className="chip-scroll-row" role="group" aria-label="西式細分篩選">
+            <button
+              type="button"
+              className={`chip chip-sub ${westernStyleFilter === '全部西式' ? 'chip-active' : ''}`}
+              onClick={() => setWesternStyleFilter('全部西式')}
+            >
+              全部西式
+            </button>
+            {westernStyleCounts.map(({ style, count }) => (
+              <button
+                key={style}
+                type="button"
+                className={`chip chip-sub ${westernStyleFilter === style ? 'chip-active' : ''}`}
+                onClick={() =>
+                  setWesternStyleFilter((prev) => (prev === style ? '全部西式' : style))
+                }
+              >
+                {style} {count}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* 第二排：依食材（保留既有群組與細分） */}
         {groupStats.groups.length > 0 && (
@@ -430,9 +472,29 @@ export function RecipeBrowser({
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="recipe-grid" style={{ marginTop: 8, paddingBottom: 4 }}>
-                    {sec.entries.map(({ loadout: l, inStock }) => renderCard(l, inStock))}
-                  </div>
+                  sec.course === '早餐' ? (
+                    <div className="form" style={{ marginTop: 8, paddingBottom: 4, gap: 12 }}>
+                      {groupBreakfastByStyle(sec.entries).map((bg) => (
+                        <div key={bg.style}>
+                          <div className="row spread" style={{ marginBottom: 6 }}>
+                            <strong style={{ fontSize: '.9rem', color: 'var(--muted)' }}>
+                              {bg.style}
+                            </strong>
+                            <span className="muted" style={{ fontSize: '.78rem' }}>
+                              {bg.entries.length} 道
+                            </span>
+                          </div>
+                          <div className="recipe-grid">
+                            {bg.entries.map(({ loadout: l, inStock }) => renderCard(l, inStock))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="recipe-grid" style={{ marginTop: 8, paddingBottom: 4 }}>
+                      {sec.entries.map(({ loadout: l, inStock }) => renderCard(l, inStock))}
+                    </div>
+                  )
                 )}
               </section>
             );

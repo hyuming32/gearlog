@@ -33,15 +33,18 @@ registerHooks({
 
 const { classifyFoods } = await import('../src/features/locker/myFoods.ts');
 const {
+  computeWesternStyleCounts,
   COURSE_BROWSE_ORDER,
+  displayCuisineLabel,
   filterRecipes,
   getFavoriteRecipes,
   getReadyInFridgeRecipes,
   getRecentCookedRecipes,
+  groupBreakfastByStyle,
   groupRecipesByCourse,
   hasActiveBrowseFilter,
 } = await import('../src/features/recipes/recipeBrowse.ts');
-const { sanitizeCuisine } = await import('../src/features/recipes/nutrition.ts');
+const { sanitizeCuisine, sanitizeWesternStyle } = await import('../src/features/recipes/nutrition.ts');
 const { recipeOf } = await import('../src/features/recipes/recipe.ts');
 
 // ---------- 1. myFoods 判斷邏輯 ----------
@@ -220,6 +223,50 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
   assert.equal(ready.some((l) => l.id === 'r5'), false);
   assert.equal(ready.some((l) => l.id === 'r3'), false);
 
+  // 2i. 西式子篩選與風格小字顯示
+  const wLoadouts = [
+    mk('w1', '全套英式早餐', { course: '早餐', cuisine: '西式', westernStyle: '英式' }),
+    mk('w2', '義式烘蛋', { course: '早餐', cuisine: '西式', westernStyle: '義式' }),
+    mk('w3', '法式吐司', { course: '早餐', cuisine: '西式', westernStyle: '法式' }),
+    mk('w4', '美式鬆餅', { course: '早餐', cuisine: '西式', westernStyle: '美式' }),
+    mk('w5', '德式早餐盤', { course: '早餐', cuisine: '西式', westernStyle: '德式' }),
+    mk('w6', '海鮮燉飯', { course: '一鍋到底', cuisine: '西式', westernStyle: '西班牙' }),
+    mk('w7', '鮪魚玉米三明治', { course: '早餐', cuisine: '西式' }),
+    mk('w8', '台式蛋餅', { course: '早餐', cuisine: '台式' }),
+    mk('w9', '日式飯糰', { course: '早餐', cuisine: '日式' }),
+    mk('w10', '韓式吐司', { course: '早餐', cuisine: '韓式' }),
+    mk('w11', '東南亞粥', { course: '早餐', cuisine: '東南亞' }),
+  ];
+
+  const wsCounts = computeWesternStyleCounts(wLoadouts);
+  assert.deepEqual(
+    wsCounts.map((x) => [x.style, x.count]),
+    [['英式', 1], ['美式', 1], ['德式', 1], ['義式', 1], ['法式', 1], ['西班牙', 1]],
+  );
+
+  const itOnly = filterRecipes({
+    loadouts: wLoadouts,
+    foodMap,
+    domainId: 'grocery',
+    cuisineFilter: '西式',
+    westernStyleFilter: '義式',
+  });
+  assert.deepEqual(itOnly.map((x) => x.loadout.id), ['w2']);
+
+  assert.equal(displayCuisineLabel({ cuisine: '西式', westernStyle: '英式' }), '英式');
+  assert.equal(displayCuisineLabel({ cuisine: '西式' }), '西式');
+  assert.equal(displayCuisineLabel({ cuisine: '台式' }), '台式');
+
+  // 2j. 早餐分區依風格排序
+  const bfEntries = wLoadouts
+    .filter((l) => l.recipe.course === '早餐')
+    .map((loadout) => ({ loadout, inStock: false }));
+  const bfGroups = groupBreakfastByStyle(bfEntries);
+  assert.deepEqual(
+    bfGroups.map((g) => g.style),
+    ['台式', '日式', '韓式', '英式', '美式', '德式', '義式', '法式', '其他西式', '其他'],
+  );
+
   console.log('OK: recipeBrowse filter/group/pinned tests passed');
 }
 
@@ -230,11 +277,22 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
   assert.equal(sanitizeCuisine('火星料理'), undefined);
   assert.equal(sanitizeCuisine(null), undefined);
 
+  assert.equal(sanitizeWesternStyle('義式'), '義式');
+  assert.equal(sanitizeWesternStyle('西班牙'), '西班牙');
+  assert.equal(sanitizeWesternStyle('北歐'), undefined);
+
   const r = recipeOf({
-    recipe: { servings: 2, cuisine: '韓式', favorite: true, steps: [], gearItemIds: [], cookLogs: [] },
+    recipe: { servings: 2, cuisine: '韓式', westernStyle: '義式', favorite: true, steps: [], gearItemIds: [], cookLogs: [] },
   });
   assert.equal(r.cuisine, '韓式');
+  assert.equal(r.westernStyle, undefined); // 非西式不保留 westernStyle
   assert.equal(r.favorite, true);
+
+  const rW = recipeOf({
+    recipe: { servings: 2, cuisine: '西式', westernStyle: '法式', steps: [], gearItemIds: [], cookLogs: [] },
+  });
+  assert.equal(rW.cuisine, '西式');
+  assert.equal(rW.westernStyle, '法式');
 
   const r2 = recipeOf({
     recipe: { servings: 2, favorite: false, steps: [], gearItemIds: [], cookLogs: [] },
@@ -251,6 +309,7 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
           name: '椒麻雞',
           servings: 2,
           cuisine: '東南亞',
+          westernStyle: '義式',
           ingredients: [{ name: '雞腿', qty: 2, unit: '支' }],
           steps: ['炸脆'],
         },
@@ -261,11 +320,32 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
           ingredients: [{ name: '高麗菜', qty: 1, unit: '顆' }],
           steps: ['炒'],
         },
+        {
+          name: '義式烘蛋',
+          servings: 2,
+          cuisine: '西式',
+          westernStyle: '義式',
+          ingredients: [{ name: '雞蛋', qty: 4, unit: '顆' }],
+          steps: ['烘'],
+        },
+        {
+          name: '無效子風格菜',
+          servings: 2,
+          cuisine: '西式',
+          westernStyle: '維京風',
+          ingredients: [{ name: '雞蛋', qty: 2, unit: '顆' }],
+          steps: ['煮'],
+        },
       ],
     });
     const parsed = parseRecipeBundle(raw);
     assert.equal(parsed.recipes[0].cuisine, '東南亞');
+    assert.equal(parsed.recipes[0].westernStyle, undefined);
     assert.equal(parsed.recipes[1].cuisine, undefined);
+    assert.equal(parsed.recipes[2].cuisine, '西式');
+    assert.equal(parsed.recipes[2].westernStyle, '義式');
+    assert.equal(parsed.recipes[3].cuisine, '西式');
+    assert.equal(parsed.recipes[3].westernStyle, undefined);
 
     const exported = exportRecipesToJSON(
       [
@@ -281,13 +361,30 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
           entries: [{ itemId: 'i1', qty: 2 }],
           recipe: { servings: 2, cuisine: '東南亞', favorite: true, steps: ['炸脆'], gearItemIds: [], cookLogs: [] },
         },
+        {
+          id: 'e2',
+          name: '義式烘蛋',
+          domain: 'grocery',
+          isTemplate: true,
+          space: 'personal',
+          createdAt: '2026-12-01T00:00:00Z',
+          updatedAt: '2026-12-01T00:00:00Z',
+          rev: 1,
+          entries: [{ itemId: 'i2', qty: 4 }],
+          recipe: { servings: 2, cuisine: '西式', westernStyle: '義式', steps: ['烘'], gearItemIds: [], cookLogs: [] },
+        },
       ],
       'grocery',
-      new Map([['i1', { id: 'i1', name: '雞腿', category: { grocery: '肉類' }, fields: { 'grocery.unit': '支' } }]]),
+      new Map([
+        ['i1', { id: 'i1', name: '雞腿', category: { grocery: '肉類' }, fields: { 'grocery.unit': '支' } }],
+        ['i2', { id: 'i2', name: '雞蛋', category: { grocery: '蛋奶豆製品' }, fields: { 'grocery.unit': '顆' } }],
+      ]),
     );
     const reParsed = parseRecipeBundle(exported);
     assert.equal(reParsed.recipes[0].cuisine, '東南亞');
-    console.log('OK: recipeIO cuisine roundtrip tests passed');
+    assert.equal(reParsed.recipes[1].cuisine, '西式');
+    assert.equal(reParsed.recipes[1].westernStyle, '義式');
+    console.log('OK: recipeIO cuisine & westernStyle roundtrip tests passed');
   } catch (err) {
     console.warn('SKIP: recipeIO direct import in Node requires IndexedDB:', err.message);
   }

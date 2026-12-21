@@ -18,6 +18,7 @@ export function recipeOf(l: Pick<Loadout, 'recipe'>): RecipeInfo {
     ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
     ...(r.course ? { course: r.course } : {}),
     ...(r.cuisine ? { cuisine: r.cuisine } : {}),
+    ...(r.cuisine === '西式' && r.westernStyle ? { westernStyle: r.westernStyle } : {}),
     ...(r.favorite === true ? { favorite: true } : {}),
     ...(r.hotpot === true ? { hotpot: true } : {}),
     ...(r.nutrition ? { nutrition: r.nutrition } : {}),
