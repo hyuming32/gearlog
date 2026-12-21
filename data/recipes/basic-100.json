@@ -1,0 +1,9165 @@
+{
+  "format": "gearlog-recipes",
+  "version": 1,
+  "recipes": [
+    {
+      "name": "三杯雞",
+      "servings": 4,
+      "timeMin": 30,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "雞腿塊",
+          "qty": 600,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "洗淨瀝乾",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "九層塔",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "摘取葉片",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "6 片",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "6 瓣，去皮整顆",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，斜切",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋小火倒入香油，放入薑片煸至邊緣微焦出香。",
+        "加入蒜頭與辣椒略炒後，放入雞腿塊轉中火煎至表面金黃。",
+        "倒入醬油、米酒與糖拌勻，蓋上鍋蓋中小火燜煮約 12 分鐘。",
+        "開蓋轉中大火收汁至醬汁濃稠裹住雞肉。",
+        "關火拌入九層塔，利用餘溫悶出香氣即可起鍋。"
+      ],
+      "notes": "如果喜歡麻油味更重，可在起鍋前再淋半大匙香油。"
+    },
+    {
+      "name": "紅燒肉",
+      "servings": 4,
+      "timeMin": 55,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "五花肉",
+          "qty": 600,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切 3 公分方塊",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切長段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "4 片",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "4 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "五香粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "五花肉冷水下鍋汆燙約 3 分鐘，撈起洗去浮沫瀝乾。",
+        "炒鍋不加油，小火將五花肉煎至四面微金黃逼出油脂。",
+        "放入薑片、蒜頭、蔥段與糖拌炒出焦糖色。",
+        "倒入醬油、米酒、五香粉與蓋過肉的清水，煮滾後轉小火加蓋燉煮 40 分鐘。",
+        "最後開中火收汁約 5 分鐘至表面油亮即可盛盤。"
+      ]
+    },
+    {
+      "name": "糖醋排骨",
+      "servings": 4,
+      "timeMin": 35,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豬排骨",
+          "qty": 500,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切適口小段",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青椒",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切三角塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄醬",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "白醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "太白粉",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "3 大匙，抓醃裹粉用",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "半煎炸適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "排骨以醬油抓醃 10 分鐘後均勻裹上太白粉備用。",
+        "炒鍋熱油，以中小火將排骨半煎炸至表面金黃熟透，撈起瀝油。",
+        "鍋中留少許油，先炒香洋蔥與青椒約 1 分鐘後盛起。",
+        "倒入番茄醬、白醋、糖與 3 大匙水煮滾至微濃稠。",
+        "放回排骨與蔬菜快速翻炒均勻裹上糖醋醬即可起鍋。"
+      ]
+    },
+    {
+      "name": "宮保雞丁",
+      "servings": 3,
+      "timeMin": 20,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "雞胸肉",
+          "qty": 350,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切 2 公分小丁",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切珠段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "3 片，切末",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "2 條，切段",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "烏醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "太白粉",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙，醃肉用",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞丁以半大匙醬油與太白粉抓醃約 10 分鐘。",
+        "炒鍋熱油，下雞丁以中大火快速炒至變色約 8 分熟先盛起。",
+        "原鍋轉小火爆香辣椒、薑末與蒜片。",
+        "倒入醬油、烏醋、糖與 2 大匙水煮滾，放回雞丁翻炒收汁。",
+        "起鍋前拌入蔥段快炒 10 秒即可。"
+      ]
+    },
+    {
+      "name": "蒜泥白肉",
+      "servings": 4,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "五花肉",
+          "qty": 400,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "整條煮熟再切薄片",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "小黃瓜",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "刨薄片墊底",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "2 支煮肉去腥",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "3 片，煮肉去腥",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙，煮肉用",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，切末可省略",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋加水放入五花肉、薑片、青蔥與米酒，煮滾後轉小火煮約 18 分鐘。",
+        "用筷子戳入五花肉無血水即可撈起放涼。",
+        "將蒜末、醬油膏、香油與辣椒末調成蒜泥醬汁。",
+        "小黃瓜切片鋪盤底，放上切薄片的五花肉。",
+        "淋上蒜泥醬汁即可上桌享用。"
+      ]
+    },
+    {
+      "name": "洋蔥炒肉片",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "火鍋肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "豬肉或牛肉皆可",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切粗絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，先下洋蔥絲以中火炒約 3 分鐘至半透明變軟。",
+        "加入蒜末爆香後推到鍋邊。",
+        "放入肉片拌炒至表面變色。",
+        "倒入醬油、米酒與糖大火快炒均勻收汁。",
+        "撒上蔥段拌炒兩下即可起鍋。"
+      ]
+    },
+    {
+      "name": "青椒炒肉絲",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豬里肌",
+          "qty": 250,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "逆紋切細絲",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青椒",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "去籽切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "太白粉",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙，醃肉用",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "肉絲以半大匙醬油、米酒與太白粉抓醃 5 分鐘。",
+        "炒鍋熱油，中火將肉絲滑炒至變色先撈出。",
+        "原鍋爆香蒜末，加入紅蘿蔔絲與青椒絲拌炒約 2 分鐘。",
+        "放回肉絲並加入剩下的醬油與 1 大匙水大火快炒均勻。",
+        "青椒保持脆口即可盛盤。"
+      ]
+    },
+    {
+      "name": "蔥爆牛肉",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "牛五花肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切適口大小",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 100,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切長段，蔥白蔥綠分開",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，斜切",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "蠔油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "牛肉片先以 1 大匙醬油與米酒略醃備用。",
+        "炒鍋燒熱加油，大火快炒牛肉約 20 秒至七分熟立刻撈出。",
+        "原鍋爆香蔥白、蒜片與辣椒至散發香氣。",
+        "放回牛肉與蔥綠，加入剩餘醬油與蠔油大火快速翻炒 30 秒即可起鍋。"
+      ]
+    },
+    {
+      "name": "打拋豬",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豬絞肉",
+          "qty": 350,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "帶點油脂較香",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "九層塔",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "摘葉",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "擠汁提味",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，小火爆香蒜末與辣椒末。",
+        "加入豬絞肉轉中大火炒散至變色且逼出油脂。",
+        "放入番茄丁炒軟，再加入醬油、米酒與糖拌炒約 2 分鐘。",
+        "關火拌入九層塔，擠入檸檬汁提味即可配飯享用。"
+      ]
+    },
+    {
+      "name": "照燒雞腿排",
+      "servings": 2,
+      "timeMin": 20,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "去骨雞腿排",
+          "qty": 2,
+          "unit": "片",
+          "category": "肉類",
+          "note": "肉面劃幾刀較易熟",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "味醂",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "白芝麻",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "少許，起鍋撒上",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將醬油、味醂、米酒與糖預先調成照燒醬汁。",
+        "平底鍋不放油，雞皮朝下以中小火慢煎約 6 分鐘至金黃出油。",
+        "翻面再煎 4 分鐘至肉熟透，用紙巾稍微吸去多餘油脂。",
+        "倒入照燒醬汁轉小火煮滾收濃，邊翻面邊讓雞腿排均勻上色。",
+        "起鍋切塊撒上白芝麻即可。"
+      ]
+    },
+    {
+      "name": "香煎椒鹽雞腿排",
+      "servings": 2,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "去骨雞腿排",
+          "qty": 2,
+          "unit": "片",
+          "category": "肉類",
+          "note": "擦乾水分",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "切角搭配",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，拍扁煎香",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞腿排兩面均勻抹上鹽與胡椒靜置 5 分鐘。",
+        "冷鍋放雞皮朝下，開中小火煎約 7 分鐘至雞皮酥脆金黃。",
+        "放入拍扁的蒜頭一起煎香，翻面再煎約 5 分鐘至熟透。",
+        "起鍋切塊，依喜好擠上檸檬汁享用。"
+      ]
+    },
+    {
+      "name": "瓜仔肉燥",
+      "servings": 4,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豬絞肉",
+          "qty": 400,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "粗絞肉口感較好",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "剝皮辣椒",
+          "qty": 0.5,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "取數根切末，含醬汁 2 大匙",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋熱油，爆香蒜末與剝皮辣椒末。",
+        "倒入豬絞肉炒至鬆散變白。",
+        "加入醬油、米酒、糖、剝皮辣椒醬汁與 300 毫升清水。",
+        "煮滾後轉小火加蓋燉煮約 15 分鐘至入味。",
+        "撒上蔥花拌勻即可淋飯吃。"
+      ]
+    },
+    {
+      "name": "滷肉燥",
+      "servings": 4,
+      "timeMin": 50,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "五花肉",
+          "qty": 500,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切細丁",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "油蔥酥",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "4 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "五香粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋小火乾煸五花肉丁至出油、表面略微金黃。",
+        "加入蒜末與油蔥酥拌炒出香氣。",
+        "倒入醬油、米酒、糖、五香粉與白胡椒粉炒至上色。",
+        "加入蓋過肉丁的清水約 500 毫升，煮滾後轉小火燉煮 35 分鐘。",
+        "試味調整後即可淋在白飯或燙青菜上。"
+      ]
+    },
+    {
+      "name": "馬鈴薯燉肉",
+      "servings": 4,
+      "timeMin": 35,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "鑄鐵鍋",
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "火鍋肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "梅花豬或牛五花皆可",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "馬鈴薯",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "去皮切大塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切大塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "味醂",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "鍋中熱油，先炒洋蔥至微透明，再放馬鈴薯與紅蘿蔔拌炒。",
+        "加入肉片翻炒至變色。",
+        "倒入醬油、味醂、米酒、糖與約 400 毫升清水（略淹過食材）。",
+        "煮滾撈去浮沫後，轉小火加蓋燉煮約 20 分鐘至馬鈴薯鬆軟。",
+        "關火燜 5 分鐘讓湯汁更入味即可享用。"
+      ]
+    },
+    {
+      "name": "香菇燉雞",
+      "servings": 4,
+      "timeMin": 40,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "電鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "雞腿塊",
+          "qty": 600,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "先汆燙備用",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香菇",
+          "qty": 150,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "去蒂切對半或整朵",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "5 片",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞腿塊冷水下鍋煮滾約 2 分鐘，撈起洗去血水。",
+        "湯鍋加入雞腿塊、香菇、薑片與 1200 毫升清水。",
+        "大火煮滾後倒入米酒，轉小火加蓋燉煮約 30 分鐘。",
+        "起鍋前加入鹽與少許白胡椒調味即可。"
+      ]
+    },
+    {
+      "name": "回鍋肉",
+      "servings": 3,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "五花肉",
+          "qty": 300,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "煮熟切薄片",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "高麗菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "手撕成塊",
+          "packs": [
+            {
+              "size": 1200,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切斜段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "豆瓣醬",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋小火將五花肉片煸炒至微卷出油後推至鍋邊。",
+        "加入蒜片與豆瓣醬小火炒出紅油香氣。",
+        "放入高麗菜大火翻炒至邊緣微焦變軟。",
+        "倒入醬油、糖與米酒快炒均勻。",
+        "最後撒入蔥段拌炒兩下即可起鍋。"
+      ]
+    },
+    {
+      "name": "塔香蛤蜊",
+      "servings": 2,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "蛤蜊",
+          "qty": 400,
+          "unit": "公克",
+          "category": "海鮮",
+          "note": "提前吐沙洗淨",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "九層塔",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "摘葉",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "3 片，切絲",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，斜切",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "0.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜末、薑絲與辣椒。",
+        "倒入蛤蜊與米酒，立刻蓋上鍋蓋轉中大火燜煮約 2 分鐘。",
+        "看到蛤蜊陸續開殼時開蓋，淋少許醬油拌勻。",
+        "拌入九層塔快炒 10 秒即可起鍋。"
+      ]
+    },
+    {
+      "name": "蒜蓉鮮蝦",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "白蝦",
+          "qty": 350,
+          "unit": "公克",
+          "category": "海鮮",
+          "note": "剪鬚開背去腸泥",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "6 瓣，切細末",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱香油，小火將蒜末炒至微金黃出香（勿炒焦）。",
+        "放入白蝦轉中火拌炒至一面轉紅後翻面。",
+        "沿鍋邊嗆入米酒與醬油，加蓋燜煮約 2 分鐘至蝦身捲曲全熟。",
+        "撒上蔥花與少許胡椒拌勻即可盛盤。"
+      ]
+    },
+    {
+      "name": "乾煎鮭魚",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "鮭魚片",
+          "qty": 2,
+          "unit": "片",
+          "category": "海鮮",
+          "note": "擦乾表面水分",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "切角擠汁",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "鮭魚片兩面均勻抹上鹽與胡椒，靜置 5 分鐘。",
+        "平底鍋開中小火，不加油或薄抹一層油，放入鮭魚片慢煎約 4 分鐘。",
+        "待底部煎出金黃色澤後翻面，再煎約 3 分鐘至熟透。",
+        "起鍋擺盤，搭配檸檬角享用。"
+      ]
+    },
+    {
+      "name": "烤鯖魚",
+      "servings": 2,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "烤箱",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "鯖魚片",
+          "qty": 2,
+          "unit": "片",
+          "category": "海鮮",
+          "note": "魚皮劃十字刀",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "切角搭配",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "鯖魚片擦乾，若為無鹽鯖魚先抹少許鹽靜置 5 分鐘。",
+        "平底鍋小火魚皮朝下慢煎約 5 分鐘，至魚皮微酥出油。",
+        "翻面再煎 4 分鐘至魚肉熟透呈金黃色。",
+        "起鍋撒少許白胡椒粉，食用前擠上檸檬汁即可。"
+      ]
+    },
+    {
+      "name": "紅燒鯛魚",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "平底鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "鯛魚片",
+          "qty": 2,
+          "unit": "片",
+          "category": "海鮮",
+          "note": "切大塊擦乾",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "4 片",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，將鯛魚片兩面煎至定型微金黃後先推至一旁。",
+        "放入薑片、蒜片與蔥白爆香。",
+        "倒入醬油、米酒、糖與 100 毫升清水煮滾。",
+        "轉小火蓋鍋燉煮約 5 分鐘至入味收汁。",
+        "放上蔥綠略燜一下即可盛盤。"
+      ]
+    },
+    {
+      "name": "蒜炒透抽",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "透抽",
+          "qty": 1,
+          "unit": "條",
+          "category": "海鮮",
+          "note": "洗淨切圈",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "芹菜",
+          "qty": 100,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "3 片，切絲",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，斜切",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜末、薑絲與辣椒。",
+        "倒入透抽大火快炒約 40 秒至捲曲變白。",
+        "加入芹菜段與米酒翻炒均勻。",
+        "以鹽與胡椒調味，再拌炒 20 秒即可起鍋，避免過熟變硬。"
+      ]
+    },
+    {
+      "name": "沙茶牛肉",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "牛五花肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切適口大小",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "空心菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨切段，梗葉分開",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "沙茶醬",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，先下空心菜梗與蒜末大火炒 30 秒，再加菜葉炒至半熟盛出。",
+        "原鍋再放少許油，下牛肉片快炒至變色。",
+        "加入沙茶醬、醬油與米酒炒香。",
+        "倒回空心菜大火快速拌勻即可盛盤。"
+      ]
+    },
+    {
+      "name": "醬燒杏鮑菇牛肉",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "牛五花肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切半",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "杏鮑菇",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切薄片或滾刀塊",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "味醂",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋乾鍋中火將杏鮑菇煎至兩面微焦金黃出香。",
+        "放入牛五花肉片與蒜片同炒至肉片變色出油。",
+        "淋上醬油與味醂拌炒收汁約 1 分鐘。",
+        "撒上蔥花與胡椒即可起鍋。"
+      ]
+    },
+    {
+      "name": "香腸炒洋蔥",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "香腸",
+          "qty": 6,
+          "unit": "條",
+          "category": "肉類",
+          "note": "斜切厚片",
+          "packs": [
+            {
+              "size": 6,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切粗絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋小火放入香腸片慢煎至微焦逼出油脂。",
+        "利用香腸油放入洋蔥絲與蒜片，轉中火炒軟至微透明。",
+        "加入蔥段翻炒均勻，撒少許胡椒提味即可起鍋。"
+      ]
+    },
+    {
+      "name": "滷排骨",
+      "servings": 4,
+      "timeMin": 40,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豬排骨",
+          "qty": 500,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "汆燙洗淨",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白蘿蔔",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切大塊",
+          "packs": [
+            {
+              "size": 600,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "3 片",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "五香粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "排骨冷水下鍋煮滾約 3 分鐘，撈起洗去浮沫。",
+        "湯鍋放入排骨、白蘿蔔、薑片、蒜頭與 700 毫升清水。",
+        "加入醬油、米酒、糖與五香粉，煮滾後轉小火加蓋燉煮 30 分鐘。",
+        "試味調整鹹淡即可上桌。"
+      ]
+    },
+    {
+      "name": "可樂雞翅",
+      "servings": 3,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "雞翅",
+          "qty": 300,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "劃兩刀方便入味",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "3 片",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞翅冷水下鍋略燙 2 分鐘，撈出擦乾備用。",
+        "平底鍋開中小火，將雞翅煎至兩面金黃。",
+        "放入薑片炒香，加入醬油、米酒、糖與 250 毫升清水煮滾。",
+        "蓋鍋中小火燜煮約 12 分鐘，最後開蓋收汁至濃稠光亮。",
+        "撒上蔥花即可享用。"
+      ],
+      "notes": "若家裡有可樂，可用 1 罐可樂取代清水與糖，風味更香甜。"
+    },
+    {
+      "name": "咖哩燉肉",
+      "servings": 4,
+      "timeMin": 40,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "鑄鐵鍋",
+        "湯鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "咖哩塊",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "口味依喜好，半盒至一盒",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "豬肉或牛肉皆可",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "馬鈴薯",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切大丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "鍋中熱油，先將洋蔥炒軟至微焦香。",
+        "加入肉片拌炒至變色，再下馬鈴薯與紅蘿蔔翻炒。",
+        "倒入蓋過食材的清水，煮滾後轉中小火加蓋燉煮約 15 分鐘至蔬菜軟透。",
+        "暫時關火，放入咖哩塊攪拌至完全融化。",
+        "重新開小火慢煮 5 分鐘至濃稠，視口味以鹽與胡椒微調。"
+      ]
+    },
+    {
+      "name": "豆干炒肉絲",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豆干",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切細條",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豬里肌",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "芹菜",
+          "qty": 100,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，先下肉絲炒至變色盛出。",
+        "原鍋爆香蒜末，放入豆干條炒至微香上色。",
+        "加入紅蘿蔔絲與芹菜段拌炒 1 分鐘。",
+        "放回肉絲，倒入醬油與米酒大火快炒均勻即可起鍋。"
+      ]
+    },
+    {
+      "name": "黑胡椒牛肉片",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "牛五花肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切適口大小",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "甜椒",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "多加些黑胡椒",
+          "pantry": true
+        },
+        {
+          "name": "蠔油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 小塊",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋放奶油小火融化，先炒香洋蔥絲與蒜末。",
+        "放入牛五花肉片轉中火拌炒至變色。",
+        "加入甜椒塊翻炒約 1 分鐘。",
+        "淋上蠔油、米酒與足量黑胡椒拌炒均勻即可起鍋。"
+      ]
+    },
+    {
+      "name": "番茄炒蛋",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 4,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散加少許鹽",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄醬",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，倒入蛋液炒至半熟嫩滑後先盛出備用。",
+        "原鍋補少許油，放入番茄塊中火炒軟出汁。",
+        "加入番茄醬、糖、鹽與 2 大匙水煮滾。",
+        "倒回炒蛋拌炒均勻吸飽番茄汁。",
+        "撒上蔥花即可起鍋。"
+      ]
+    },
+    {
+      "name": "蒜炒高麗菜",
+      "servings": 4,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "高麗菜",
+          "qty": 600,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨手撕或切片",
+          "packs": [
+            {
+              "size": 1200,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切薄片配色",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，拍扁切末",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙鹽",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，小火爆香蒜末至散發香氣。",
+        "放入高麗菜與紅蘿蔔轉中大火快速翻炒。",
+        "沿鍋邊嗆入約 3 大匙清水，加蓋燜 1 分鐘。",
+        "開蓋加入鹽拌勻，炒至高麗菜脆甜即可起鍋。"
+      ]
+    },
+    {
+      "name": "麻婆豆腐",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豆腐",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "嫩豆腐切小塊",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豬絞肉",
+          "qty": 150,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "炒香用",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "2 片，切末",
+          "pantry": true
+        },
+        {
+          "name": "豆瓣醬",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "太白粉",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙，對 2 大匙水勾芡",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，先下豬絞肉炒散至微焦出油。",
+        "轉小火放入蒜末、薑末與豆瓣醬炒出紅油。",
+        "倒入約 250 毫升清水與醬油煮滾，輕輕放入豆腐塊。",
+        "中小火煮約 4 分鐘讓豆腐入味，期間輕推鍋底避免弄碎。",
+        "淋入太白粉水勾芡，起鍋撒上蔥花即可。"
+      ]
+    },
+    {
+      "name": "蒜炒空心菜",
+      "servings": 3,
+      "timeMin": 8,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "空心菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨切段",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，拍扁",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "0.5 條，配色可省略",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，中大火爆香蒜頭與辣椒。",
+        "先下菜梗快炒約 20 秒，再倒入菜葉與 2 大匙清水。",
+        "全程大火快速翻炒至葉子轉深綠變軟，加鹽調味立刻起鍋。"
+      ]
+    },
+    {
+      "name": "蒜炒地瓜葉",
+      "servings": 3,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "地瓜葉",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "挑去粗梗洗淨",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "4 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "油蔥酥",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 大匙，可省略",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜末至散發香氣。",
+        "放入地瓜葉轉中大火翻炒，加入約 3 大匙清水加速軟化。",
+        "炒約 2 分鐘至菜葉熟軟，加入鹽與油蔥酥拌勻即可起鍋。"
+      ]
+    },
+    {
+      "name": "清炒青江菜",
+      "servings": 3,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "青江菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨對切",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菇類綜合包",
+          "qty": 130,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "可搭配增加口感",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，小火爆香蒜片。",
+        "放入菇類炒約 1 分鐘出香，再下青江菜轉中大火拌炒。",
+        "加 2 大匙清水與鹽，炒至青江菜翠綠脆口即可盛盤。"
+      ]
+    },
+    {
+      "name": "菠菜炒蛋",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "菠菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "洗淨切段",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散備用",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，倒入蛋液炒至半熟塊狀先盛出。",
+        "原鍋爆香蒜末，放入菠菜大火快炒至軟化。",
+        "倒回雞蛋拌勻，加入鹽與少許胡椒調味即可起鍋。"
+      ]
+    },
+    {
+      "name": "菜脯蛋",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "早餐"
+      ],
+      "gear": [
+        "平底鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 4,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切細蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豆干",
+          "qty": 150,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切細丁增添口感",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將豆干細丁先下鍋乾炒至微香乾爽，盛出放涼。",
+        "蛋液加入蔥花、豆干丁與白胡椒粉拌勻。",
+        "平底鍋熱油，倒入蛋液以中小火慢煎約 3 分鐘至底部金黃定型。",
+        "小心翻面再煎 2 分鐘至兩面蓬鬆金黃即可起鍋。"
+      ],
+      "notes": "家裡若有碎菜脯，直接取代豆干丁並先泡水去鹹即可。"
+    },
+    {
+      "name": "蔥花蛋",
+      "servings": 2,
+      "timeMin": 8,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "早餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切細蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "蛋液加入蔥花、鹽與少許胡椒打勻。",
+        "平底鍋熱油至微冒煙，倒入蛋液後轉中小火。",
+        "待邊緣定型金黃後翻面再煎約 1 分鐘即可盛盤。"
+      ]
+    },
+    {
+      "name": "九層塔煎蛋",
+      "servings": 2,
+      "timeMin": 8,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "九層塔",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切粗碎",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "0.5 大匙，提香",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "蛋液中加入九層塔碎與少許醬油拌勻。",
+        "平底鍋熱油，倒入蛋液以中小火慢煎至底部金黃。",
+        "翻面再煎 1 分鐘至散發塔香即可起鍋。"
+      ]
+    },
+    {
+      "name": "蒸蛋",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "電鍋",
+        "湯鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散過篩",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "少許蔥花點綴",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙鹽",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "少許，起鍋淋上",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "數滴",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "蛋液加入約 2 倍量（約 300 毫升）溫開水與鹽輕輕攪勻。",
+        "用細篩過濾掉氣泡與蛋筋，倒入深碗中。",
+        "電鍋外鍋加 1 杯水，蓋上盤子留小縫蒸約 12 分鐘。",
+        "熟後撒上蔥花、滴少許醬油與香油即可享用。"
+      ]
+    },
+    {
+      "name": "洋蔥炒蛋",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，中火將洋蔥絲炒軟至微金黃帶甜味。",
+        "均勻淋入蛋液，靜置 20 秒讓底部凝固。",
+        "輕輕推炒至蛋液熟透滑嫩，以鹽與胡椒調味即可起鍋。"
+      ]
+    },
+    {
+      "name": "皮蛋豆腐",
+      "servings": 2,
+      "timeMin": 5,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豆腐",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "嫩豆腐瀝乾",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "皮蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "去殼切瓣",
+          "packs": [
+            {
+              "size": 4,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切細蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "柴魚片",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "適量撒上",
+          "pantry": true
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將嫩豆腐倒扣盤中，四周擺上切瓣的皮蛋。",
+        "均勻淋上醬油膏與少許香油。",
+        "撒上蔥花與柴魚片即可冰涼上桌。"
+      ]
+    },
+    {
+      "name": "紅燒豆腐",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "平底鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "板豆腐",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切厚片擦乾",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切片配色",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "蠔油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，放入板豆腐中火煎至兩面金黃定型。",
+        "加入蒜片、紅蘿蔔片與蔥白略炒。",
+        "倒入醬油、蠔油、糖與約 120 毫升清水煮滾。",
+        "轉小火加蓋燜煮約 5 分鐘至入味收汁，放上蔥綠即可盛盤。"
+      ]
+    },
+    {
+      "name": "乾煸四季豆",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "四季豆",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "撕去老絲折段",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豬絞肉",
+          "qty": 100,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "炒香提味",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "四季豆擦乾水分，炒鍋熱油以中小火乾煸約 5 分鐘至表面起皺微焦後盛出。",
+        "原鍋放入豬絞肉炒散出油，加入蒜末與辣椒末爆香。",
+        "放回四季豆轉中火快炒，淋入醬油與少許鹽胡椒拌勻即可。"
+      ]
+    },
+    {
+      "name": "醬燒茄子",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "茄子",
+          "qty": 2,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切長段對剖",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "九層塔",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "摘葉",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，斜切",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，茄子皮朝下放入中火煎約 2 分鐘鎖住紫色。",
+        "翻面再煎 1 分鐘後加入 3 大匙水蓋鍋燜軟。",
+        "開蓋加入蒜末、辣椒、醬油、米酒與糖拌炒均勻。",
+        "關火拌入九層塔提香即可盛盤。"
+      ]
+    },
+    {
+      "name": "蛤蜊絲瓜",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "湯鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "絲瓜",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "削皮切滾刀塊",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蛤蜊",
+          "qty": 300,
+          "unit": "公克",
+          "category": "海鮮",
+          "note": "吐沙洗淨",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "4 片，切絲",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，小火爆香薑絲。",
+        "放入絲瓜拌炒約 1 分鐘，加入約 100 毫升清水加蓋燜軟約 4 分鐘。",
+        "倒入蛤蜊與米酒，再蓋鍋燜至蛤蜊開殼。",
+        "蛤蜊自帶鮮味，試味後以少許鹽微調即可起鍋。"
+      ]
+    },
+    {
+      "name": "蒜炒菇類綜合",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "菇類綜合包",
+          "qty": 250,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "手撕成適口大小",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "九層塔",
+          "qty": 30,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "可省略",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 小塊，或改沙拉油",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋乾鍋中火放入綜合菇類，先炒出水氣至表面微焦香。",
+        "加入奶油與蒜片拌炒出蒜香。",
+        "沿鍋邊嗆入醬油與黑胡椒拌勻。",
+        "依喜好拌入九層塔即可起鍋。"
+      ]
+    },
+    {
+      "name": "涼拌小黃瓜",
+      "servings": 3,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "小黃瓜",
+          "qty": 3,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "拍裂切段",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "辣椒",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "1 條，切末可省略",
+          "pantry": true
+        },
+        {
+          "name": "白醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙鹽殺青",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "小黃瓜用刀背輕拍後切段，加 1 小匙鹽拌勻靜置 10 分鐘。",
+        "倒掉滲出的苦水，稍微用手擠乾。",
+        "加入蒜末、辣椒末、白醋、糖與香油拌勻。",
+        "冷藏約 15 分鐘更入味脆口。"
+      ]
+    },
+    {
+      "name": "炒玉米筍",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "玉米筍",
+          "qty": 120,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "斜切對半",
+          "packs": [
+            {
+              "size": 120,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "甜椒",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切片",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜片。",
+        "先放入紅蘿蔔片與玉米筍拌炒，加 2 大匙水蓋鍋燜 2 分鐘。",
+        "加入甜椒塊轉大火快炒 1 分鐘，加鹽與胡椒調味即可起鍋。"
+      ]
+    },
+    {
+      "name": "蛋花湯",
+      "servings": 3,
+      "timeMin": 10,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "海帶芽",
+          "qty": 10,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "泡開少量",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "數滴",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋倒入約 800 毫升清水大火煮滾。",
+        "放入泡開的海帶芽，轉小火慢慢繞圈淋入蛋液。",
+        "靜置 10 秒讓蛋花自然浮起成片。",
+        "加入鹽、白胡椒粉調味，關火滴香油並撒蔥花即可。"
+      ]
+    },
+    {
+      "name": "番茄蛋花湯",
+      "servings": 3,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "番茄",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "數滴",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋熱油，先下番茄塊中火炒軟炒出茄紅素。",
+        "倒入約 800 毫升清水煮滾約 3 分鐘。",
+        "轉小火繞圈淋入蛋液，靜置片刻再輕輕撥散。",
+        "加鹽與白胡椒調味，滴香油並撒上蔥花即可。"
+      ]
+    },
+    {
+      "name": "貢丸湯",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "貢丸",
+          "qty": 300,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "劃十字易熟",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白蘿蔔",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切薄片",
+          "packs": [
+            {
+              "size": 600,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "芹菜",
+          "qty": 100,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切末",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "數滴",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋加約 900 毫升清水與白蘿蔔片煮滾。",
+        "放入貢丸中小火煮約 6 分鐘至貢丸膨脹浮起。",
+        "加鹽與白胡椒粉調味，起鍋前撒芹菜末並滴數滴香油。"
+      ]
+    },
+    {
+      "name": "味噌豆腐湯",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "豆腐",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "味噌",
+          "qty": 40,
+          "unit": "公克",
+          "category": "調味料",
+          "note": "約 2 至 3 大匙",
+          "packs": [
+            {
+              "size": 500,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "海帶芽",
+          "qty": 10,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "少量泡軟",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "柴魚片",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小把提鮮",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋加約 800 毫升清水與柴魚片煮滾後關火，略泡 2 分鐘撈除柴魚。",
+        "放入豆腐丁與海帶芽煮微滾。",
+        "轉最小火，將味噌置於濾網中拌開融化（避免久煮變酸）。",
+        "起鍋撒上蔥花即可享用。"
+      ]
+    },
+    {
+      "name": "蛤蜊湯",
+      "servings": 3,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "蛤蜊",
+          "qty": 400,
+          "unit": "公克",
+          "category": "海鮮",
+          "note": "吐沙洗淨",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "4 片，切絲",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "數滴",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋加約 700 毫升清水與薑絲煮滾。",
+        "倒入蛤蜊與米酒，保持中火煮至蛤蜊全數開殼。",
+        "撈去表面浮沫，蛤蜊本身有鹹度，視需要補一點鹽。",
+        "關火滴數滴香油並撒蔥花即可享用。"
+      ]
+    },
+    {
+      "name": "玉米濃湯",
+      "servings": 4,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "玉米濃湯粉",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "約 1 包份量",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "玉米",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "削粒備用",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火腿片",
+          "qty": 4,
+          "unit": "片",
+          "category": "肉類",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量黑胡椒",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋加約 900 毫升冷水，先將玉米濃湯粉攪拌溶解。",
+        "放入玉米粒與火腿丁，開中小火邊攪邊煮至滾起濃稠。",
+        "繞圈淋入蛋液形成蛋花，煮約 30 秒即可關火。",
+        "撒上黑胡椒即可上桌。"
+      ]
+    },
+    {
+      "name": "蘿蔔排骨湯",
+      "servings": 4,
+      "timeMin": 45,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "電鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豬排骨",
+          "qty": 500,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "汆燙洗淨",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白蘿蔔",
+          "qty": 600,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "去皮切大塊",
+          "packs": [
+            {
+              "size": 600,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香菜",
+          "qty": 20,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段點綴",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "4 片",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "排骨冷水下鍋煮滾約 3 分鐘，撈起洗淨血水。",
+        "湯鍋加入排骨、白蘿蔔塊、薑片與 1400 毫升清水。",
+        "大火煮滾後加米酒，轉小火加蓋燉煮約 35 分鐘至蘿蔔透軟。",
+        "加鹽與白胡椒調味，撒上香菜即可享用。"
+      ]
+    },
+    {
+      "name": "酸辣湯",
+      "servings": 4,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "豆腐",
+          "qty": 150,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "木耳",
+          "qty": 80,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切細絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "烏醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        },
+        {
+          "name": "太白粉",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "2 大匙，勾芡用",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋加約 1000 毫升清水，放入紅蘿蔔絲、木耳絲與豆腐絲煮滾。",
+        "加入醬油、鹽與白胡椒粉調味，轉小火煮約 3 分鐘。",
+        "淋入太白粉水邊攪邊勾芡至微濃稠。",
+        "繞圈倒入蛋液成蛋花，關火加入白醋與烏醋並撒上蔥花。"
+      ]
+    },
+    {
+      "name": "紫菜蛋花湯",
+      "servings": 3,
+      "timeMin": 8,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "海帶芽",
+          "qty": 20,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "乾紫菜或海帶芽皆可",
+          "packs": [
+            {
+              "size": 50,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "數滴",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋倒入 800 毫升清水煮滾。",
+        "放入海帶芽煮約 1 分鐘。",
+        "轉小火淋入蛋液靜置成漂亮蛋花。",
+        "加入鹽、白胡椒粉與香油，撒上蔥花即可上桌。"
+      ]
+    },
+    {
+      "name": "剝皮辣椒雞湯",
+      "servings": 4,
+      "timeMin": 35,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "雞腿塊",
+          "qty": 600,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "先汆燙備用",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "剝皮辣椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "取半罐含湯汁",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香菇",
+          "qty": 80,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "4 片",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "視鹹度微調",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "雞腿塊冷水下鍋汆燙 2 分鐘，撈起洗淨浮沫。",
+        "湯鍋放入雞腿塊、薑片、香菇與 1200 毫升清水煮滾。",
+        "加入半罐剝皮辣椒湯汁與米酒，轉小火燉煮約 25 分鐘。",
+        "最後加入剝皮辣椒段再煮 5 分鐘，試味微調鹽度即可享用。"
+      ]
+    },
+    {
+      "name": "蛋炒飯",
+      "servings": 2,
+      "timeMin": 12,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "先煮成白飯放涼較鬆散",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，倒入蛋液炒至半熟散開。",
+        "放入放涼的白飯，轉中大火用鍋鏟邊壓邊炒散。",
+        "飯粒跳動鬆散後，沿鍋邊嗆入醬油炒出焦香。",
+        "加入鹽、白胡椒與蔥花快炒均勻即可起鍋。"
+      ]
+    },
+    {
+      "name": "香腸炒飯",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "煮成白飯放涼",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香腸",
+          "qty": 3,
+          "unit": "條",
+          "category": "肉類",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 6,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋小火放入香腸丁煎出油脂與香氣後推到鍋邊。",
+        "倒入蛋液略炒成蛋碎。",
+        "加入白飯轉中大火翻炒鬆散。",
+        "淋上醬油、少許鹽胡椒與蔥花拌炒均勻即可盛盤。"
+      ]
+    },
+    {
+      "name": "肉絲炒麵",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "油麵",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "略沖水瀝乾",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 100,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "高麗菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 1200,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "烏醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜末後下肉絲炒至變色。",
+        "加入高麗菜與紅蘿蔔絲拌炒軟化。",
+        "放入油麵與約 80 毫升清水、醬油加蓋燜煮約 2 分鐘。",
+        "開蓋大火收汁拌勻，起鍋前淋上烏醋提香即可。"
+      ]
+    },
+    {
+      "name": "炒烏龍麵",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "烏龍麵",
+          "qty": 400,
+          "unit": "公克",
+          "category": "主食",
+          "note": "冷凍熟麵免退冰",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 100,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切適口大小",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "高麗菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 1200,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "味醂",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "柴魚片",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "適量撒上",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，先炒軟洋蔥絲與肉片。",
+        "加入高麗菜翻炒約 1 分鐘。",
+        "放入烏龍麵與約 60 毫升清水，蓋鍋中小火燜 2 分鐘將麵撥散。",
+        "倒入醬油與味醂大火翻炒收汁。",
+        "盛盤後撒上柴魚片即可享用。"
+      ]
+    },
+    {
+      "name": "番茄肉醬義大利麵",
+      "servings": 2,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "義大利麵",
+          "qty": 200,
+          "unit": "公克",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豬絞肉",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "炒香用",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "義大利麵番茄醬",
+          "qty": 0.5,
+          "unit": "罐",
+          "category": "調味料",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "橄欖油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋水滾加 1 小匙鹽，放入義大利麵煮約 8 分鐘至喜歡的硬度後撈起。",
+        "平底鍋熱橄欖油，爆香蒜末與洋蔥丁至軟透。",
+        "加入豬絞肉炒散至變色。",
+        "倒入番茄醬與約 50 毫升煮麵水煮滾約 3 分鐘。",
+        "拌入義大利麵裹勻醬汁，以鹽與黑胡椒調味即可盛盤。"
+      ]
+    },
+    {
+      "name": "奶油培根義大利麵",
+      "servings": 2,
+      "timeMin": 20,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "義大利麵",
+          "qty": 200,
+          "unit": "公克",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "培根",
+          "qty": 4,
+          "unit": "片",
+          "category": "肉類",
+          "note": "切條",
+          "packs": [
+            {
+              "size": 8,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮮奶油",
+          "qty": 0.15,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 0.25,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菇類綜合包",
+          "qty": 130,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切片或撕開",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量黑胡椒",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋水滾加鹽，煮義大利麵約 8 分鐘後撈起（保留半碗煮麵水）。",
+        "平底鍋小火將培根煎出油脂微酥，放入蒜末與菇類炒香。",
+        "倒入鮮奶油與少許煮麵水中小火煮至微滾。",
+        "放入義大利麵拌勻收汁，撒上鹽與黑胡椒即可上桌。"
+      ]
+    },
+    {
+      "name": "滷肉飯",
+      "servings": 4,
+      "timeMin": 45,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "電鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 400,
+          "unit": "公克",
+          "category": "主食",
+          "note": "約 2.5 杯米",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "五花肉",
+          "qty": 400,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切細丁",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "油蔥酥",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "4 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "五香粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "0.5 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "白米洗淨加等比例水用電鍋煮熟。",
+        "湯鍋小火乾煸五花肉丁至出油微黃。",
+        "加入蒜末、油蔥酥拌炒出香氣。",
+        "倒入醬油、米酒、糖、五香粉與 450 毫升清水燉煮約 30 分鐘。",
+        "將香噴噴的滷肉燥淋在白飯上即可享用。"
+      ]
+    },
+    {
+      "name": "咖哩飯",
+      "servings": 4,
+      "timeMin": 40,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "電鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 400,
+          "unit": "公克",
+          "category": "主食",
+          "note": "約 2.5 杯米",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "咖哩塊",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "口味依喜好",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "豬肉或雞肉皆可",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "馬鈴薯",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切大丁",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "白米洗淨煮熟備用。",
+        "湯鍋熱油，洋蔥炒軟後加入肉片拌炒變色。",
+        "放入馬鈴薯與紅蘿蔔塊，加水蓋過食材煮滾後轉中小火燉煮 15 分鐘。",
+        "關火放入咖哩塊攪拌至完全融化。",
+        "重新開小火慢煮 5 分鐘至濃稠，淋在白飯上即可開動。"
+      ]
+    },
+    {
+      "name": "親子丼",
+      "servings": 2,
+      "timeMin": 20,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "煮成白飯",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "去骨雞腿排",
+          "qty": 1,
+          "unit": "片",
+          "category": "肉類",
+          "note": "切一口大小",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "略打散保留蛋白蛋黃紋路",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "味醂",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "白米先煮成白飯盛入碗中。",
+        "平底鍋放入洋蔥絲、醬油、味醂、糖與 120 毫升清水煮滾。",
+        "加入雞腿塊中小火煮約 6 分鐘至熟透。",
+        "淋入一半蛋液加蓋燜 30 秒，再倒入另一半蛋液熄火燜 20 秒。",
+        "滑蛋雞肉倒在白飯上，撒上蔥花即可享用。"
+      ]
+    },
+    {
+      "name": "日式牛丼",
+      "servings": 2,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "煮成白飯",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "牛五花肉片",
+          "qty": 200,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切適口大小",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "味醂",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋加入醬油、味醂、米酒、糖與 150 毫升清水煮滾。",
+        "放入洋蔥絲中小火煮約 5 分鐘至軟透上色。",
+        "鋪入牛五花肉片拌散煮約 2 分鐘至變色熟透。",
+        "連同湯汁鋪在熱白飯上，撒上蔥花即可享用。"
+      ]
+    },
+    {
+      "name": "煎鍋貼",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "鍋貼",
+          "qty": 1,
+          "unit": "包",
+          "category": "冷凍食品",
+          "note": "冷凍鍋貼免退冰",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "可搭配沾醬",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "太白粉",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 小匙加水調勻做冰花",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "沾醬用",
+          "pantry": true
+        },
+        {
+          "name": "烏醋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "沾醬用",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "不沾平底鍋熱油，整齊排入冷凍鍋貼，中小火煎約 1 分鐘。",
+        "倒入蓋過鍋貼 1/3 高的清水，立刻蓋上鍋蓋中火燜煮約 6 分鐘。",
+        "開蓋待水分收乾，底部呈現香酥金黃色即可起鍋。",
+        "搭配醬油與烏醋沾醬食用。"
+      ]
+    },
+    {
+      "name": "麻油雞麵線",
+      "servings": 2,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "麵線",
+          "qty": 150,
+          "unit": "公克",
+          "category": "主食",
+          "note": "2 人份",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞腿塊",
+          "qty": 400,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "洗淨瀝乾",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "薑",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "6 片",
+          "pantry": true
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙，或黑麻油",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "150 毫升",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋小火倒入香油，將薑片煸至邊緣捲曲微焦。",
+        "放入雞腿塊轉中火炒至表面變色。",
+        "倒入米酒與約 600 毫升清水，煮滾後轉小火煮約 15 分鐘。",
+        "另起鍋或同鍋放入麵線煮約 1 分鐘，加鹽微調即可熱騰騰享用。"
+      ]
+    },
+    {
+      "name": "金瓜米粉",
+      "servings": 4,
+      "timeMin": 25,
+      "scenes": [
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "炒鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "米粉",
+          "qty": 200,
+          "unit": "公克",
+          "category": "主食",
+          "note": "泡軟剪段",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "南瓜",
+          "qty": 400,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "去皮切薄片",
+          "packs": [
+            {
+              "size": 800,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 100,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香菇",
+          "qty": 80,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜末、香菇絲與肉絲。",
+        "放入南瓜片與紅蘿蔔絲拌炒，加入約 400 毫升清水煮滾至南瓜軟化。",
+        "加入醬油與白胡椒粉調味，倒入泡軟的米粉。",
+        "中小火邊拌炒邊收汁至米粉吸飽南瓜香甜即可起鍋。"
+      ]
+    },
+    {
+      "name": "泡菜炒飯",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "白米",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "煮成白飯放涼",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "泡菜",
+          "qty": 200,
+          "unit": "公克",
+          "category": "調味料",
+          "note": "切小段保留泡菜汁",
+          "packs": [
+            {
+              "size": 400,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 100,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "切小片",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "煎半熟荷包蛋蓋飯",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "0.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，先下肉片炒熟，再放入泡菜拌炒出酸辣香。",
+        "倒入白飯與 2 大匙泡菜汁，中大火翻炒鬆散均勻。",
+        "淋少許醬油與香油提香，撒上蔥花盛盤。",
+        "同鍋另煎半熟荷包蛋鋪在飯上即可開吃。"
+      ]
+    },
+    {
+      "name": "海鮮炒冬粉",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "日常",
+        "午晚餐",
+        "露營"
+      ],
+      "gear": [
+        "炒鍋",
+        "卡式爐",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "冬粉",
+          "qty": 150,
+          "unit": "公克",
+          "category": "主食",
+          "note": "泡軟剪段",
+          "packs": [
+            {
+              "size": 150,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "白蝦",
+          "qty": 200,
+          "unit": "公克",
+          "category": "海鮮",
+          "note": "開背",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "透抽",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "海鮮",
+          "note": "切圈",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "高麗菜",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 1200,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "3 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "炒鍋熱油，爆香蒜末後下高麗菜與紅蘿蔔絲炒軟。",
+        "加入白蝦與透抽炒至變色。",
+        "倒入約 300 毫升清水、醬油與白胡椒粉煮滾。",
+        "放入泡軟的冬粉中小火燜煮約 2 分鐘至湯汁收乾即可起鍋。"
+      ]
+    },
+    {
+      "name": "培根蛋吐司",
+      "servings": 2,
+      "timeMin": 12,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "吐司",
+          "qty": 4,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "培根",
+          "qty": 4,
+          "unit": "片",
+          "category": "肉類",
+          "note": "煎至微酥",
+          "packs": [
+            {
+              "size": 8,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "煎荷包蛋",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "起司片",
+          "qty": 2,
+          "unit": "片",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 12,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "荷包蛋撒少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋小火放入培根煎至微酥出油後取出。",
+        "利用鍋底油脂打入雞蛋煎至喜歡熟度，撒少許鹽與胡椒。",
+        "同鍋將吐司兩面微烤至金黃。",
+        "依序夾入培根、起司片與煎蛋，對半切即可享用。"
+      ]
+    },
+    {
+      "name": "法式吐司",
+      "servings": 2,
+      "timeMin": 15,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營",
+        "點心"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "吐司",
+          "qty": 4,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮮奶",
+          "qty": 0.1,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 小塊",
+          "pantry": true
+        },
+        {
+          "name": "蜂蜜",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "淋醬用",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將雞蛋與鮮奶混合打勻成蛋奶液。",
+        "吐司兩面均勻沾滿蛋奶液靜置約 1 分鐘。",
+        "平底鍋放奶油小火融化，放入吐司慢煎約 2 分鐘至金黃。",
+        "翻面再煎 2 分鐘，盛盤淋上蜂蜜即可享用。"
+      ]
+    },
+    {
+      "name": "火腿起司蛋餅",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "蛋餅皮",
+          "qty": 2,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火腿片",
+          "qty": 2,
+          "unit": "片",
+          "category": "肉類",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "起司片",
+          "qty": 2,
+          "unit": "片",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 12,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "沾醬用",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋薄抹油，小火先煎蛋餅皮至兩面微膨起。",
+        "倒入 1 顆蛋液，立刻蓋上蛋餅皮壓平煎約 1 分鐘。",
+        "翻面放上火腿片與起司片，折捲起來壓緊。",
+        "切段盛盤，淋少許醬油膏即可享用。"
+      ]
+    },
+    {
+      "name": "蔥抓餅加蛋",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "蔥抓餅",
+          "qty": 2,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 5,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "白胡椒粉",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋不加油，直接放入蔥抓餅以中小火兩面煎至金黃。",
+        "用筷子或鍋鏟從兩側往中間輕拍抓鬆餅皮。",
+        "餅皮先推旁，鍋內打入雞蛋再將餅皮蓋上煎熟。",
+        "刷上醬油膏與白胡椒粉即可享用。"
+      ]
+    },
+    {
+      "name": "香蕉燕麥粥",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "燕麥片",
+          "qty": 80,
+          "unit": "公克",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 800,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮮奶",
+          "qty": 0.35,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香蕉",
+          "qty": 1,
+          "unit": "把",
+          "category": "水果",
+          "note": "切片",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蜂蜜",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "適量淋上",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋倒入鮮奶與燕麥片，開小火邊攪拌邊煮約 5 分鐘。",
+        "煮至燕麥軟化、質地濃稠即可關火。",
+        "盛入碗中鋪上香蕉片，淋少許蜂蜜享用。"
+      ]
+    },
+    {
+      "name": "香煎蘿蔔糕",
+      "servings": 2,
+      "timeMin": 12,
+      "scenes": [
+        "早餐",
+        "日常"
+      ],
+      "gear": [
+        "平底鍋",
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "蘿蔔糕",
+          "qty": 300,
+          "unit": "公克",
+          "category": "主食",
+          "note": "切厚片",
+          "packs": [
+            {
+              "size": 600,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "可淋成蛋酥",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "沾醬用",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋熱油，排入蘿蔔糕以中小火慢煎約 3 分鐘（別急著翻面）。",
+        "底部金黃微焦後翻面再煎 3 分鐘。",
+        "依喜好倒入蛋液包裹蘿蔔糕煎至定型。",
+        "盛盤搭配醬油膏享用。"
+      ]
+    },
+    {
+      "name": "鮪魚玉米三明治",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "砧板",
+        "菜刀"
+      ],
+      "ingredients": [
+        {
+          "name": "吐司",
+          "qty": 4,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮪魚罐頭",
+          "qty": 1,
+          "unit": "罐",
+          "category": "海鮮",
+          "note": "瀝乾油水",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "玉米",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "煮熟削粒",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "小黃瓜",
+          "qty": 0.5,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切薄片",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "美乃滋",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "少許黑胡椒",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將瀝乾的鮪魚肉、玉米粒、美乃滋與黑胡椒拌勻成餡料。",
+        "吐司鋪上小黃瓜薄片與鮪魚玉米餡。",
+        "蓋上另一片吐司輕壓，對角切半即可享用。"
+      ]
+    },
+    {
+      "name": "起司歐姆蛋",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "qty": 4,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮮奶",
+          "qty": 0.05,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "note": "約 3 大匙",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "起司片",
+          "qty": 2,
+          "unit": "片",
+          "category": "蛋奶豆製品",
+          "note": "撕碎",
+          "packs": [
+            {
+              "size": 12,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火腿片",
+          "qty": 4,
+          "unit": "片",
+          "category": "肉類",
+          "note": "切小丁",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 小塊",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "蛋液加入鮮奶、鹽與胡椒打勻。",
+        "平底鍋小火融化奶油，倒入蛋液邊畫圈輕攪至半凝固。",
+        "鋪上起司片與火腿丁，趁蛋液濕潤時對折起來。",
+        "滑出盛盤，表面撒少許黑胡椒即可享用。"
+      ]
+    },
+    {
+      "name": "肉鬆蛋餅",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常"
+      ],
+      "gear": [
+        "平底鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "蛋餅皮",
+          "qty": 2,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "打散",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "肉鬆",
+          "qty": 50,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "適量鋪入",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋薄抹油，先煎熱蛋餅皮。",
+        "倒入蛋液後蓋上蛋餅皮煎熟。",
+        "翻面鋪上滿滿肉鬆捲起，切段搭配少許醬油膏享用。"
+      ]
+    },
+    {
+      "name": "饅頭夾蛋",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "早餐",
+        "日常"
+      ],
+      "gear": [
+        "電鍋",
+        "平底鍋"
+      ],
+      "ingredients": [
+        {
+          "name": "饅頭",
+          "qty": 2,
+          "unit": "顆",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 6,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "煎荷包蛋或蔥蛋",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花可省略",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油膏",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "少許",
+          "pantry": true
+        },
+        {
+          "name": "沙拉油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 小匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "電鍋外鍋加半杯水將饅頭蒸熱。",
+        "平底鍋熱油煎蛋至熟透，撒少許蔥花與醬油膏。",
+        "饅頭橫切開（不切斷），夾入熱呼呼的煎蛋即可享用。"
+      ]
+    },
+    {
+      "name": "露營烤肉串",
+      "servings": 4,
+      "timeMin": 30,
+      "scenes": [
+        "露營",
+        "午晚餐"
+      ],
+      "gear": [
+        "焚火台",
+        "烤肉架",
+        "烤網",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "烤肉醃肉片",
+          "qty": 500,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "豬肉或牛肉皆可",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香腸",
+          "qty": 6,
+          "unit": "條",
+          "category": "肉類",
+          "note": "斜劃幾刀易熟",
+          "packs": [
+            {
+              "size": 6,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "玉米",
+          "qty": 2,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切段方便串烤",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菇類綜合包",
+          "qty": 250,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "可捲入肉片",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 100,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段捲入肉片",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "烤肉醬",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "刷醬提味",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "玉米切段、青蔥切段，肉片包入蔥段或菇類捲起用竹籤串好。",
+        "生火待炭火轉為穩定暗紅後放上烤網，預留低溫區。",
+        "先放較難熟的香腸與玉米於邊緣慢烤，再放肉捲於中火區。",
+        "肉片變色出油後薄刷烤肉醬，翻面再烤約 30 秒即可起鍋。"
+      ]
+    },
+    {
+      "name": "鋁箔紙烤魚",
+      "servings": 2,
+      "timeMin": 25,
+      "scenes": [
+        "露營",
+        "午晚餐"
+      ],
+      "gear": [
+        "烤肉架",
+        "烤網",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "鮭魚片",
+          "qty": 2,
+          "unit": "片",
+          "category": "海鮮",
+          "note": "或鯛魚片皆可",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切絲鋪底",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菇類綜合包",
+          "qty": 130,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "鋪於魚旁",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "檸檬",
+          "qty": 0.5,
+          "unit": "顆",
+          "category": "水果",
+          "note": "切片放上",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 小塊",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "取兩張大鋁箔紙，先鋪上洋蔥絲與菇類。",
+        "放上鮭魚片，淋少許米酒並撒上鹽與胡椒，擺上奶油與檸檬片。",
+        "將鋁箔紙四周密合折起成包裹狀。",
+        "放在烤網中火區烤約 15 分鐘，打開確認魚肉熟透即可享用。"
+      ]
+    },
+    {
+      "name": "炭烤奶油玉米",
+      "servings": 4,
+      "timeMin": 25,
+      "scenes": [
+        "露營",
+        "午晚餐",
+        "點心"
+      ],
+      "gear": [
+        "烤肉架",
+        "烤網",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "玉米",
+          "qty": 4,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "帶皮或去皮皆可",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "烤肉醬",
+          "qty": 0.5,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "可刷層提味",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "2 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "玉米表面先均勻抹上奶油，撒少許鹽與胡椒。",
+        "用鋁箔紙完整包覆起來（留少許蒸氣空間）。",
+        "放上烤網邊緣中小火烤約 15 分鐘，期間不時翻面。",
+        "拆開鋁箔紙再刷少許烤肉醬直火微烤 2 分鐘更香。"
+      ]
+    },
+    {
+      "name": "壽喜燒",
+      "servings": 4,
+      "timeMin": 25,
+      "scenes": [
+        "露營",
+        "日常",
+        "午晚餐"
+      ],
+      "gear": [
+        "鑄鐵鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "壽喜燒醬",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "依比例加水稀釋",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "牛五花肉片",
+          "qty": 400,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "火鍋薄片",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "大白菜",
+          "qty": 750,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切大段",
+          "packs": [
+            {
+              "size": 1500,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豆腐",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "板豆腐切塊",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菇類綜合包",
+          "qty": 250,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "去蒂撕開",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 1,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切粗絲",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "雞蛋",
+          "qty": 4,
+          "unit": "顆",
+          "category": "蛋奶豆製品",
+          "note": "每人 1 顆沾肉用",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "鑄鐵鍋熱少許油，先將洋蔥絲與數片牛肉炒香。",
+        "倒入壽喜燒醬與等比例清水煮滾。",
+        "依序排入大白菜、豆腐與菇類中小火煮約 10 分鐘。",
+        "開動時涮入牛肉片，沾著打散的新鮮蛋液一起享用。"
+      ]
+    },
+    {
+      "name": "荷蘭鍋燉牛肉",
+      "servings": 4,
+      "timeMin": 90,
+      "scenes": [
+        "露營",
+        "午晚餐"
+      ],
+      "gear": [
+        "荷蘭鍋",
+        "焚火台",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "牛肉塊",
+          "qty": 600,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "牛腩或牛肋條",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "馬鈴薯",
+          "qty": 3,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切大塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "紅蘿蔔",
+          "qty": 2,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切滾刀塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "洋蔥",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切大塊",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "番茄",
+          "qty": 2,
+          "unit": "顆",
+          "category": "蔬菜",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 3,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "4 大匙",
+          "pantry": true
+        },
+        {
+          "name": "米酒",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "3 大匙",
+          "pantry": true
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "1 大匙",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "荷蘭鍋預熱加油，將牛肉塊四面煎至焦香上色先撈起。",
+        "原鍋炒軟洋蔥與番茄，再放回牛肉、醬油、米酒與糖拌炒。",
+        "加入蓋過食材的清水，蓋上鍋蓋以小火或穩定炭火慢燉約 60 分鐘。",
+        "加入馬鈴薯與紅蘿蔔塊，再燉煮 20 分鐘至軟透。",
+        "試味後以鹽與黑胡椒調整即可享用。"
+      ]
+    },
+    {
+      "name": "露營部隊鍋",
+      "servings": 4,
+      "timeMin": 20,
+      "scenes": [
+        "露營",
+        "午晚餐"
+      ],
+      "gear": [
+        "湯鍋",
+        "鑄鐵鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "火鍋湯底",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "辣味或原味高湯",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "泡菜",
+          "qty": 200,
+          "unit": "公克",
+          "category": "調味料",
+          "note": "切段含湯汁",
+          "packs": [
+            {
+              "size": 400,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "泡麵",
+          "qty": 2,
+          "unit": "包",
+          "category": "主食",
+          "note": "附調味粉可略減",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋料綜合包",
+          "qty": 1,
+          "unit": "包",
+          "category": "冷凍食品",
+          "note": "依喜好加入",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香腸",
+          "qty": 3,
+          "unit": "條",
+          "category": "肉類",
+          "note": "斜切片",
+          "packs": [
+            {
+              "size": 6,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "起司片",
+          "qty": 2,
+          "unit": "片",
+          "category": "蛋奶豆製品",
+          "note": "起鍋前放",
+          "packs": [
+            {
+              "size": 12,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "鍋中倒入火鍋湯底與清水煮滾。",
+        "依序鋪入泡菜、火鍋料與切片香腸，中火煮約 6 分鐘。",
+        "放入泡麵麵體再煮約 3 分鐘至喜歡的軟硬度。",
+        "起鍋前擺上起司片與青蔥，略燜融化即可開動。"
+      ]
+    },
+    {
+      "name": "營火烤香腸",
+      "servings": 4,
+      "timeMin": 20,
+      "scenes": [
+        "露營",
+        "午晚餐",
+        "點心"
+      ],
+      "gear": [
+        "焚火台",
+        "烤肉架",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "香腸",
+          "qty": 12,
+          "unit": "條",
+          "category": "肉類",
+          "note": "表面斜劃幾刀",
+          "packs": [
+            {
+              "size": 6,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "數瓣，切片配香腸吃",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "可撒少許黑胡椒",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "香腸兩面輕劃斜刀，避免烤裂爆汁。",
+        "炭火穩定後放在烤網邊緣中低溫區慢烤約 12 分鐘，勤翻面避免烤焦。",
+        "外皮油亮微焦即可起鍋，搭配生蒜片一起吃最對味。"
+      ]
+    },
+    {
+      "name": "鋁箔紙奶油菇",
+      "servings": 3,
+      "timeMin": 18,
+      "scenes": [
+        "露營",
+        "午晚餐"
+      ],
+      "gear": [
+        "烤肉架",
+        "烤網",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "菇類綜合包",
+          "qty": 250,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "撕成適口大小",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "金針菇",
+          "qty": 200,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "去蒂撥散",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "青蔥",
+          "qty": 50,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "切蔥花",
+          "packs": [
+            {
+              "size": 100,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 大塊",
+          "pantry": true
+        },
+        {
+          "name": "蒜頭",
+          "qty": 1,
+          "unit": "袋",
+          "category": "蔬菜",
+          "note": "2 瓣，切末",
+          "pantry": true
+        },
+        {
+          "name": "鹽與胡椒",
+          "qty": 1,
+          "unit": "罐",
+          "category": "調味料",
+          "note": "適量",
+          "pantry": true
+        },
+        {
+          "name": "醬油",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "調味料",
+          "note": "0.5 大匙",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "取兩張鋁箔紙重疊折成碗狀，放入綜合菇與金針菇。",
+        "撒上蒜末、鹽與黑胡椒，淋少許醬油並放上一塊奶油。",
+        "鋁箔紙封口放烤網上烤約 12 分鐘至菇類軟熟出湯。",
+        "打開撒上蔥花即可直接享用。"
+      ]
+    },
+    {
+      "name": "鑄鐵鍋烤地瓜",
+      "servings": 4,
+      "timeMin": 50,
+      "scenes": [
+        "露營",
+        "點心"
+      ],
+      "gear": [
+        "荷蘭鍋",
+        "鑄鐵鍋",
+        "焚火台",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "地瓜",
+          "qty": 4,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "刷洗乾淨擦乾",
+          "packs": [
+            {
+              "size": 4,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "礦泉水",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "飲品",
+          "note": "底部墊濕紙巾用，可省略",
+          "packs": [
+            {
+              "size": 24,
+              "unit": "箱",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "切開後可抹一點提香",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "將地瓜用鋁箔紙包裹兩層（避免表皮直接焦黑）。",
+        "放入預熱的荷蘭鍋或直接埋入炭火邊緣灰燼中。",
+        "以中小火烤約 40 分鐘，期間翻面兩次受熱更均勻。",
+        "用竹籤能輕鬆刺穿即代表熟透，切開熱騰騰享用。"
+      ]
+    },
+    {
+      "name": "露營火鍋",
+      "servings": 4,
+      "timeMin": 25,
+      "scenes": [
+        "露營",
+        "午晚餐",
+        "日常"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "火鍋湯底",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "依喜好選擇口味",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋肉片",
+          "qty": 400,
+          "unit": "公克",
+          "category": "肉類",
+          "note": "豬肉或牛肉",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "高麗菜",
+          "qty": 600,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "手撕成塊",
+          "packs": [
+            {
+              "size": 1200,
+              "unit": "顆",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "菇類綜合包",
+          "qty": 250,
+          "unit": "公克",
+          "category": "蔬菜",
+          "note": "撕散備用",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "火鍋料綜合包",
+          "qty": 1,
+          "unit": "包",
+          "category": "冷凍食品",
+          "note": "依喜好放入",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "豆腐",
+          "qty": 300,
+          "unit": "公克",
+          "category": "蛋奶豆製品",
+          "note": "切塊",
+          "packs": [
+            {
+              "size": 300,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "玉米",
+          "qty": 1,
+          "unit": "條",
+          "category": "蔬菜",
+          "note": "切段",
+          "packs": [
+            {
+              "size": 2,
+              "unit": "袋",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "烏龍麵",
+          "qty": 400,
+          "unit": "公克",
+          "category": "主食",
+          "note": "最後煮麵收尾",
+          "packs": [
+            {
+              "size": 200,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "湯鍋倒入火鍋湯底並依包裝比例加清水煮滾。",
+        "先下玉米、高麗菜梗與豆腐慢煮出甜味。",
+        "放入火鍋料與菇類煮熟後，依序涮入火鍋肉片。",
+        "最後放入烏龍麵煮滾吸收高湯精華即可。"
+      ]
+    },
+    {
+      "name": "熱可可",
+      "servings": 2,
+      "timeMin": 8,
+      "scenes": [
+        "飲品",
+        "點心",
+        "露營",
+        "日常"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "鮮奶",
+          "qty": 0.4,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "可可粉",
+          "qty": 30,
+          "unit": "公克",
+          "category": "飲品",
+          "note": "約 3 大匙",
+          "packs": [
+            {
+              "size": 250,
+              "unit": "罐",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "棉花糖",
+          "qty": 0.25,
+          "unit": "包",
+          "category": "零食點心",
+          "note": "點綴用",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "依喜好添加",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "先用少許溫熱鮮奶將可可粉攪拌成無結塊的可可糊。",
+        "倒入剩下的鮮奶，開小火邊攪拌邊加熱至鍋邊冒小泡（勿煮沸）。",
+        "依口味加糖調整甜度，倒入杯中。",
+        "表面放上數顆棉花糖融化即可享用。"
+      ]
+    },
+    {
+      "name": "烤棉花糖夾心餅",
+      "servings": 4,
+      "timeMin": 10,
+      "scenes": [
+        "點心",
+        "露營"
+      ],
+      "gear": [
+        "焚火台",
+        "烤肉架",
+        "夾子"
+      ],
+      "ingredients": [
+        {
+          "name": "棉花糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "零食點心",
+          "note": "串在竹籤上",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "蘇打餅乾",
+          "qty": 1,
+          "unit": "包",
+          "category": "零食點心",
+          "note": "每人 2 片",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "巧克力塊",
+          "qty": 1,
+          "unit": "片",
+          "category": "零食點心",
+          "note": "折成小片",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "將棉花糖串在竹籤或長烤叉上，置於炭火上方中距離慢慢旋轉烤至微焦蓬鬆。",
+        "在一片蘇打餅乾上放一片巧克力塊。",
+        "趁熱夾入烤好的棉花糖，蓋上另一片餅乾輕壓抽出竹籤。",
+        "靜置 10 秒讓巧克力微微融化即可大口享用。"
+      ]
+    },
+    {
+      "name": "鮮奶茶",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "飲品",
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "紅茶包",
+          "qty": 2,
+          "unit": "包",
+          "category": "飲品",
+          "packs": [
+            {
+              "size": 25,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮮奶",
+          "qty": 0.3,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "礦泉水",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "飲品",
+          "note": "約 250 毫升",
+          "packs": [
+            {
+              "size": 24,
+              "unit": "箱",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "糖",
+          "qty": 1,
+          "unit": "包",
+          "category": "調味料",
+          "note": "依喜好添加",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "湯鍋倒入礦泉水煮滾，放入紅茶包關火加蓋悶泡約 3 分鐘。",
+        "取出茶包，倒入鮮奶開小火加熱至微熱冒煙（不要煮滾）。",
+        "依個人喜好加入糖攪勻即可倒入杯中享用。"
+      ]
+    },
+    {
+      "name": "香蕉巧克力吐司",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "點心",
+        "早餐",
+        "露營",
+        "日常"
+      ],
+      "gear": [
+        "平底鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "吐司",
+          "qty": 4,
+          "unit": "片",
+          "category": "主食",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "條",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "香蕉",
+          "qty": 1,
+          "unit": "把",
+          "category": "水果",
+          "note": "斜切片",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "把",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "巧克力塊",
+          "qty": 0.5,
+          "unit": "片",
+          "category": "零食點心",
+          "note": "掰碎",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "包",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "奶油",
+          "qty": 1,
+          "unit": "盒",
+          "category": "調味料",
+          "note": "1 小塊",
+          "pantry": true
+        }
+      ],
+      "steps": [
+        "平底鍋小火融化奶油，放入吐司單面烤至微金黃。",
+        "翻面放上香蕉片與巧克力塊，加蓋小火烘約 2 分鐘至巧克力融化。",
+        "對半折起或切塊即可香甜享用。"
+      ]
+    },
+    {
+      "name": "手沖熱拿鐵",
+      "servings": 2,
+      "timeMin": 10,
+      "scenes": [
+        "飲品",
+        "早餐",
+        "日常",
+        "露營"
+      ],
+      "gear": [
+        "湯鍋",
+        "卡式爐"
+      ],
+      "ingredients": [
+        {
+          "name": "濾掛咖啡",
+          "qty": 2,
+          "unit": "包",
+          "category": "飲品",
+          "packs": [
+            {
+              "size": 10,
+              "unit": "盒",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "鮮奶",
+          "qty": 0.25,
+          "unit": "公升",
+          "category": "蛋奶豆製品",
+          "packs": [
+            {
+              "size": 1,
+              "unit": "瓶",
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "礦泉水",
+          "qty": 1,
+          "unit": "瓶",
+          "category": "飲品",
+          "note": "約 300 毫升",
+          "packs": [
+            {
+              "size": 24,
+              "unit": "箱",
+              "default": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "湯鍋燒開礦泉水後放涼約 1 分鐘（約 90°C 最適合沖煮）。",
+        "掛上濾掛咖啡包，先注入少量熱水悶蒸 20 秒，再分次畫圈注水約 150 毫升。",
+        "另一小鍋將鮮奶小火加熱至溫熱不燙口。",
+        "將溫熱鮮奶慢慢倒入咖啡中即可享用。"
+      ]
+    }
+  ]
+}

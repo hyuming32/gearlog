@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "market3d",
+  "name": "3D 列印擺攤",
+  "icon": "🖨",
+  "color": "#c0642f",
+  "description": "文創市集、展覽擺攤的商品庫存、陳列與收銀管理",
+  "categories": ["展示陳列", "商品庫存", "收銀金流", "照明電源", "搬運", "包材", "文宣"],
+  "fields": [
+    { "key": "material", "label": "材質", "type": "select", "options": ["PLA", "PETG", "ABS", "光固化樹脂", "木質/金屬", "壓克力"], "categories": ["商品庫存", "展示陳列"] },
+    { "key": "stockQty", "label": "備貨數量", "type": "number", "unit": "件", "categories": ["商品庫存", "包材", "文宣"] },
+    { "key": "battery", "label": "電量", "type": "level", "categories": ["照明電源", "收銀金流"], "showInChecklist": true },
+    { "key": "tableSize", "label": "佔用桌面", "type": "select", "options": ["小型", "中型", "大型", "桌下/地面"], "categories": ["展示陳列", "搬運"] },
+    { "key": "weatherproof", "label": "防風防雨", "type": "boolean", "categories": ["展示陳列", "照明電源", "文宣"] }
+  ],
+  "suggestedItems": [
+    { "key": "displayRack", "name": "階梯式壓克力展示架", "category": "展示陳列", "qty": 2, "weightG": 850, "fields": { "material": "壓克力", "tableSize": "中型" } },
+    { "key": "tableCloth", "name": "素色防潑水桌巾", "category": "展示陳列", "qty": 1, "weightG": 420, "fields": { "weatherproof": true } },
+    { "key": "pegboard", "name": "桌上型洞洞板立架", "category": "展示陳列", "qty": 1, "weightG": 1400, "fields": { "tableSize": "中型" } },
+    { "key": "miniFigurine", "name": "主力公仔／擺飾庫存箱", "category": "商品庫存", "qty": 1, "weightG": 2200, "fields": { "material": "PLA", "stockQty": 30 } },
+    { "key": "keychainStock", "name": "多色造型鑰匙圈盒", "category": "商品庫存", "qty": 1, "weightG": 900, "fields": { "material": "PETG", "stockQty": 50 } },
+    { "key": "cashBox", "name": "零錢包與備用零錢盒", "category": "收銀金流", "qty": 1, "weightG": 550 },
+    { "key": "qrStand", "name": "行動支付立牌（LINE Pay / 街口）", "category": "收銀金流", "qty": 1, "weightG": 180 },
+    { "key": "clampLight", "name": "USB 充電夾燈", "category": "照明電源", "qty": 2, "weightG": 320, "fields": { "battery": "full", "weatherproof": true } },
+    { "key": "powerBank", "name": "大容量行動電源", "category": "照明電源", "qty": 1, "weightG": 450, "fields": { "battery": "full" } },
+    { "key": "extCord", "name": "市集用 5 米延長線", "category": "照明電源", "qty": 1, "weightG": 620 },
+    { "key": "foldingCart", "name": "折疊四輪推車", "category": "搬運", "qty": 1, "weightG": 4500, "fields": { "tableSize": "桌下/地面" } },
+    { "key": "storageBin", "name": "附蓋摺疊收納箱", "category": "搬運", "qty": 2, "weightG": 1600, "fields": { "tableSize": "桌下/地面" } },
+    { "key": "packagingBags", "name": "牛皮紙提袋與氣泡袋", "category": "包材", "qty": 1, "weightG": 500, "fields": { "stockQty": 60 } },
+    { "key": "zipTiesTape", "name": "束帶、膠帶與美工刀工具盒", "category": "包材", "qty": 1, "weightG": 300 },
+    { "key": "priceSign", "name": "品牌立牌與價目表", "category": "文宣", "qty": 1, "weightG": 280, "fields": { "weatherproof": true } },
+    { "key": "bizCards", "name": "名片與 IG 追蹤小卡", "category": "文宣", "qty": 1, "weightG": 150, "fields": { "stockQty": 100 } }
+  ],
+  "loadouts": [
+    {
+      "name": "市集攤位基本組",
+      "items": [
+        { "key": "displayRack", "qty": 2 },
+        { "key": "tableCloth", "qty": 1 },
+        { "key": "miniFigurine", "qty": 1 },
+        { "key": "keychainStock", "qty": 1 },
+        { "key": "cashBox", "qty": 1 },
+        { "key": "qrStand", "qty": 1 },
+        { "key": "clampLight", "qty": 2 },
+        { "key": "powerBank", "qty": 1 },
+        { "key": "foldingCart", "qty": 1 },
+        { "key": "storageBin", "qty": 2 },
+        { "key": "packagingBags", "qty": 1 },
+        { "key": "zipTiesTape", "qty": 1 },
+        { "key": "priceSign", "qty": 1 },
+        { "key": "bizCards", "qty": 1 }
+      ]
+    }
+  ]
+}

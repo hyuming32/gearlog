@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "camping",
+  "name": "露營",
+  "icon": "⛺",
+  "color": "#2f5d50",
+  "description": "帳篷露營、野炊、過夜裝備與消耗品管理",
+  "categories": ["帳篷天幕", "寢具", "桌椅", "炊具", "燈具", "電子", "衣物", "工具", "消耗品", "其他"],
+  "fields": [
+    { "key": "capacity", "label": "適用人數", "type": "number", "unit": "人", "categories": ["帳篷天幕", "寢具"] },
+    { "key": "season", "label": "季節", "type": "select", "options": ["三季", "四季", "夏季"], "categories": ["帳篷天幕", "寢具"] },
+    { "key": "packedSize", "label": "收納尺寸", "type": "text" },
+    { "key": "fuel", "label": "燃料", "type": "select", "options": ["瓦斯", "高山瓦斯", "酒精", "木柴", "電"], "categories": ["炊具", "燈具"] },
+    { "key": "gasLevel", "label": "瓦斯存量", "type": "level", "categories": ["炊具", "消耗品"], "showInChecklist": true },
+    { "key": "battery", "label": "電量", "type": "level", "categories": ["燈具", "電子"], "showInChecklist": true }
+  ],
+  "suggestedItems": [
+    { "key": "tent", "name": "雙人帳篷", "category": "帳篷天幕", "qty": 1, "weightG": 2400, "fields": { "capacity": 2, "season": "三季" } },
+    { "key": "tarp", "name": "天幕與營柱組", "category": "帳篷天幕", "qty": 1, "weightG": 1800, "fields": { "capacity": 4 } },
+    { "key": "groundSheet", "name": "地布", "category": "帳篷天幕", "qty": 1, "weightG": 450 },
+    { "key": "sleepingBag", "name": "羽絨睡袋", "category": "寢具", "qty": 1, "weightG": 950, "fields": { "capacity": 1, "season": "三季" } },
+    { "key": "sleepingPad", "name": "充氣睡墊", "category": "寢具", "qty": 1, "weightG": 650, "fields": { "capacity": 1 } },
+    { "key": "chair", "name": "折疊露營椅", "category": "桌椅", "qty": 2, "weightG": 1100 },
+    { "key": "table", "name": "折疊鋁捲桌", "category": "桌椅", "qty": 1, "weightG": 2200 },
+    { "key": "stove", "name": "蜘蛛爐", "category": "炊具", "qty": 1, "weightG": 320, "fields": { "fuel": "高山瓦斯" } },
+    { "key": "cookset", "name": "露營套鍋組", "category": "炊具", "qty": 1, "weightG": 680 },
+    { "key": "lantern", "name": "充電營燈", "category": "燈具", "qty": 1, "weightG": 350, "fields": { "fuel": "電", "battery": "full" } },
+    { "key": "headlamp", "name": "頭燈", "category": "燈具", "qty": 1, "weightG": 90, "fields": { "fuel": "電", "battery": "full" } },
+    { "key": "powerBank", "name": "行動電源", "category": "電子", "qty": 1, "weightG": 380, "fields": { "battery": "full" } },
+    { "key": "rainJacket", "name": "防風防水外套", "category": "衣物", "qty": 1, "weightG": 420 },
+    { "key": "hammerPegs", "name": "營槌與營釘袋", "category": "工具", "qty": 1, "weightG": 1200 },
+    { "key": "gasCanister", "name": "高山瓦斯罐 230g", "category": "消耗品", "qty": 2, "weightG": 380, "fields": { "gasLevel": "full" } },
+    { "key": "firstAid", "name": "簡易急救包", "category": "消耗品", "qty": 1, "weightG": 250 }
+  ],
+  "loadouts": [
+    {
+      "name": "週末兩天一夜輕露營",
+      "items": [
+        { "key": "tent", "qty": 1 },
+        { "key": "groundSheet", "qty": 1 },
+        { "key": "sleepingBag", "qty": 1 },
+        { "key": "sleepingPad", "qty": 1 },
+        { "key": "chair", "qty": 1 },
+        { "key": "table", "qty": 1 },
+        { "key": "stove", "qty": 1 },
+        { "key": "cookset", "qty": 1 },
+        { "key": "lantern", "qty": 1 },
+        { "key": "headlamp", "qty": 1 },
+        { "key": "powerBank", "qty": 1 },
+        { "key": "hammerPegs", "qty": 1 },
+        { "key": "gasCanister", "qty": 2 }
+      ]
+    },
+    {
+      "name": "野炊一日輕裝",
+      "items": [
+        { "key": "tarp", "qty": 1 },
+        { "key": "chair", "qty": 2 },
+        { "key": "table", "qty": 1 },
+        { "key": "stove", "qty": 1 },
+        { "key": "cookset", "qty": 1 },
+        { "key": "gasCanister", "qty": 1 }
+      ]
+    }
+  ]
+}

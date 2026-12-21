@@ -1,0 +1,368 @@
+import { useMemo, useState } from 'react';
+import { loadoutsRepo } from '@/db/repo';
+import type { DomainConfig, Item, Loadout, LoadoutEntry } from '@/db/types';
+import { groupByCategory } from '@/lib/grouping';
+import { CategorySection } from '@/components/CategorySection';
+import { QuickAddFood } from '@/components/QuickAddFood';
+import { DEFAULT_SCENES, recipeOf } from './recipe';
+
+interface RecipeEditorProps {
+  loadout: Loadout;
+  domain: DomainConfig;
+  foods: Item[];
+  allGear: Item[];
+  gearMap: Map<string, Item>;
+}
+
+/** 食譜編輯模式：基本資料、場景、食材（含小數數量與用量說明）、器具、做法步驟 */
+export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: RecipeEditorProps) {
+  const recipe = recipeOf(loadout);
+  const [customScene, setCustomScene] = useState('');
+  const [gearQuery, setGearQuery] = useState('');
+  const [stepsText, setStepsText] = useState(() => recipe.steps.join('\n'));
+  const [stepsDirty, setStepsDirty] = useState(false);
+
+  const updateRecipe = (patch: Partial<typeof recipe>) => {
+    loadoutsRepo.update(loadout.id, { recipe: { ...recipe, ...patch } });
+  };
+
+  const entryMap = useMemo(() => {
+    const m = new Map<string, LoadoutEntry>();
+    for (const e of loadout.entries) {
+      if (e.itemId) m.set(e.itemId, e);
+    }
+    return m;
+  }, [loadout.entries]);
+
+  const toggleItem = (itemId: string) => {
+    const has = entryMap.has(itemId);
+    const entries = has
+      ? loadout.entries.filter((e) => e.itemId !== itemId)
+      : [...loadout.entries, { itemId, qty: 1 }];
+    loadoutsRepo.update(loadout.id, { entries });
+  };
+
+  const addItem = (itemId: string) => {
+    if (entryMap.has(itemId)) return;
+    loadoutsRepo.update(loadout.id, { entries: [...loadout.entries, { itemId, qty: 1 }] });
+  };
+
+  const updateEntry = (itemId: string, patch: Partial<LoadoutEntry>) => {
+    const entries = loadout.entries.map((e) => (e.itemId === itemId ? { ...e, ...patch } : e));
+    loadoutsRepo.update(loadout.id, { entries });
+  };
+
+  const toggleScene = (scene: string) => {
+    const cur = recipe.scenes ?? [];
+    const next = cur.includes(scene) ? cur.filter((s) => s !== scene) : [...cur, scene];
+    updateRecipe({ scenes: next.length > 0 ? next : undefined });
+  };
+
+  const addCustomScene = () => {
+    const s = customScene.trim();
+    if (!s) return;
+    const cur = recipe.scenes ?? [];
+    if (!cur.includes(s)) updateRecipe({ scenes: [...cur, s] });
+    setCustomScene('');
+  };
+
+  const sceneOptions = useMemo(() => {
+    const set = new Set<string>(DEFAULT_SCENES);
+    for (const s of recipe.scenes ?? []) set.add(s);
+    return [...set];
+  }, [recipe.scenes]);
+
+  const toggleGear = (gearId: string) => {
+    const cur = recipe.gearItemIds;
+    const next = cur.includes(gearId) ? cur.filter((id) => id !== gearId) : [...cur, gearId];
+    updateRecipe({ gearItemIds: next });
+  };
+
+  const removeGearName = (name: string) => {
+    const next = (recipe.gearNames ?? []).filter((n) => n !== name);
+    updateRecipe({ gearNames: next.length > 0 ? next : undefined });
+  };
+
+  const filteredGear = useMemo(() => {
+    const q = gearQuery.trim().toLowerCase();
+    const list = allGear.filter((g) => !q || g.name.toLowerCase().includes(q));
+    return list.slice(0, 30);
+  }, [allGear, gearQuery]);
+
+  const foodGroups = useMemo(
+    () =>
+      groupByCategory(
+        foods,
+        domain,
+        (i) => i.category[domain.id] || '其他',
+        () => 'normal',
+        (i) => i.name,
+      ),
+    [foods, domain],
+  );
+
+  const commitSteps = (text: string) => {
+    const steps = text
+      .split('\n')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+    updateRecipe({ steps });
+    setStepsDirty(false);
+  };
+
+  return (
+    <div className="recipe-editor">
+      {/* 基本資訊 */}
+      <div className="card form">
+        <strong>基本資料</strong>
+        <label>
+          食譜名稱
+          <input
+            value={loadout.name}
+            onChange={(e) => loadoutsRepo.update(loadout.id, { name: e.target.value })}
+          />
+        </label>
+        <div className="row">
+          <label style={{ flex: 1, minWidth: 110 }}>
+            基準人數
+            <input
+              type="number"
+              min={1}
+              step={1}
+              value={recipe.servings}
+              onChange={(e) => {
+                const n = Number(e.target.value);
+                if (Number.isFinite(n) && n > 0) updateRecipe({ servings: Math.round(n) });
+              }}
+            />
+          </label>
+          <label style={{ flex: 1, minWidth: 110 }}>
+            大約時間（分鐘）
+            <input
+              type="number"
+              min={0}
+              step={5}
+              placeholder="選填"
+              value={recipe.timeMin ?? ''}
+              onChange={(e) => {
+                const v = e.target.value;
+                updateRecipe({ timeMin: v === '' ? undefined : Math.max(0, Math.round(Number(v))) });
+              }}
+            />
+          </label>
+        </div>
+
+        <div>
+          <div className="muted" style={{ marginBottom: 6 }}>適合場景</div>
+          <div className="row" style={{ gap: 6, marginBottom: 8 }}>
+            {sceneOptions.map((scene) => {
+              const active = (recipe.scenes ?? []).includes(scene);
+              return (
+                <button
+                  key={scene}
+                  type="button"
+                  className={`chip ${active ? 'chip-active' : ''}`}
+                  onClick={() => toggleScene(scene)}
+                >
+                  {scene}
+                </button>
+              );
+            })}
+          </div>
+          <div className="row">
+            <input
+              style={{ flex: 1, minWidth: 120 }}
+              placeholder="自訂場景，例如 冬天"
+              value={customScene}
+              onChange={(e) => setCustomScene(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  addCustomScene();
+                }
+              }}
+            />
+            <button type="button" onClick={addCustomScene} disabled={!customScene.trim()}>新增場景</button>
+          </div>
+        </div>
+
+        <label>
+          整體備註（選填）
+          <input
+            placeholder="例如：露營前一天先在家切好料"
+            value={loadout.notes ?? ''}
+            onChange={(e) => loadoutsRepo.update(loadout.id, { notes: e.target.value || undefined })}
+          />
+        </label>
+      </div>
+
+      {/* 快速新增食材 */}
+      <div className="card add-food">
+        <strong>快速新增食材到這份食譜</strong>
+        <QuickAddFood domain={domain} onAdd={(it) => addItem(it.id)} />
+      </div>
+
+      {/* 勾選食材 */}
+      <div className="card">
+        <strong style={{ display: 'block', marginBottom: 6 }}>
+          勾選食材（已選 {entryMap.size} 項，數量可輸入小數）
+        </strong>
+        {foodGroups.map((g) => {
+          const selectedCount = g.rows.filter((i) => entryMap.has(i.id)).length;
+          return (
+            <CategorySection
+              key={g.category}
+              scope="loadout"
+              domainId={domain.id}
+              category={g.category}
+              summary={`已選 ${selectedCount}／${g.rows.length} 項`}
+            >
+              <ul className="list">
+                {g.rows.map((i) => {
+                  const entry = entryMap.get(i.id);
+                  const unit = i.fields[`${domain.id}.unit`];
+                  return (
+                    <li key={i.id} style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6 }}>
+                      <div className="row" style={{ flexWrap: 'nowrap' }}>
+                        <input
+                          type="checkbox"
+                          checked={Boolean(entry)}
+                          onChange={() => toggleItem(i.id)}
+                        />
+                        <span style={{ flex: 1, minWidth: 0 }}>{i.name}</span>
+                        {entry && (
+                          <div className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
+                            <input
+                              type="number"
+                              min={0.1}
+                              step="any"
+                              style={{ width: 68, textAlign: 'right' }}
+                              aria-label={`${i.name} 數量`}
+                              value={entry.qty}
+                              onChange={(e) => {
+                                const n = Number(e.target.value);
+                                if (Number.isFinite(n) && n > 0) updateEntry(i.id, { qty: n });
+                              }}
+                            />
+                            {typeof unit === 'string' && unit && (
+                              <span className="muted" style={{ fontSize: '.85rem' }}>{unit}</span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                      {entry && (
+                        <div className="row" style={{ paddingLeft: 26, gap: 8, flexWrap: 'nowrap' }}>
+                          <input
+                            style={{ flex: 1, minWidth: 0 }}
+                            placeholder="用量說明（選填，例如 2 大匙、適量）"
+                            value={entry.note ?? ''}
+                            onChange={(e) => updateEntry(i.id, { note: e.target.value || undefined })}
+                          />
+                          <label className="row" style={{ gap: 4, flexWrap: 'nowrap', whiteSpace: 'nowrap', fontSize: '.85rem' }}>
+                            <input
+                              type="checkbox"
+                              checked={Boolean(entry.pantry)}
+                              onChange={(e) => updateEntry(i.id, { pantry: e.target.checked ? true : undefined })}
+                            />
+                            常備
+                          </label>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </CategorySection>
+          );
+        })}
+      </div>
+
+      {/* 需要的器具 */}
+      <div className="card form">
+        <strong>需要的器具</strong>
+        {(recipe.gearItemIds.length > 0 || (recipe.gearNames ?? []).length > 0) && (
+          <div className="row" style={{ gap: 6 }}>
+            {recipe.gearItemIds.map((id) => {
+              const g = gearMap.get(id);
+              return (
+                <span key={id} className="chip chip-active" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  {g?.name ?? '（已刪除的裝備）'}
+                  <button
+                    type="button"
+                    className="chip-x"
+                    aria-label="移除器具"
+                    onClick={() => toggleGear(id)}
+                  >
+                    ✕
+                  </button>
+                </span>
+              );
+            })}
+            {(recipe.gearNames ?? []).map((n) => (
+              <span key={n} className="chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                {n}（未對應）
+                <button
+                  type="button"
+                  className="chip-x"
+                  aria-label="移除器具名稱"
+                  onClick={() => removeGearName(n)}
+                >
+                  ✕
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+        <input
+          placeholder="搜尋裝備庫中的器具（排除採買領域與願望清單）"
+          value={gearQuery}
+          onChange={(e) => setGearQuery(e.target.value)}
+        />
+        {allGear.length === 0 ? (
+          <div className="muted">目前其他領域還沒有裝備可以挑選。</div>
+        ) : (
+          <div className="row" style={{ gap: 6, maxHeight: 160, overflowY: 'auto' }}>
+            {filteredGear.map((g) => {
+              const selected = recipe.gearItemIds.includes(g.id);
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  className={`chip ${selected ? 'chip-active' : ''}`}
+                  onClick={() => toggleGear(g.id)}
+                >
+                  {selected ? '✓ ' : '+ '}{g.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* 做法步驟 */}
+      <div className="card form">
+        <div className="row spread">
+          <strong>做法步驟（一行一步）</strong>
+          {stepsDirty && (
+            <button type="button" className="primary" onClick={() => commitSteps(stepsText)}>
+              儲存步驟
+            </button>
+          )}
+        </div>
+        <textarea
+          rows={6}
+          placeholder={'洋蔥切塊炒軟\n加肉炒到變色\n加水煮滾後放咖哩塊'}
+          value={stepsText}
+          onChange={(e) => {
+            setStepsText(e.target.value);
+            setStepsDirty(true);
+          }}
+          onBlur={() => {
+            if (stepsDirty) commitSteps(stepsText);
+          }}
+        />
+        <span className="muted">空白行會自動忽略；離開輸入框或按「儲存步驟」時存檔。</span>
+      </div>
+    </div>
+  );
+}

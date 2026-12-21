@@ -1,0 +1,239 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const RECIPE_FILE = resolve(__dirname, '../public/recipes/basic-100.json');
+
+const ALLOWED_CATEGORIES = new Set([
+  '蔬菜',
+  '水果',
+  '肉類',
+  '海鮮',
+  '蛋奶豆製品',
+  '主食',
+  '調味料',
+  '飲品',
+  '零食點心',
+  '冷凍食品',
+  '日用消耗品',
+  '其他',
+]);
+
+const ALLOWED_UNITS = new Set([
+  '個',
+  '顆',
+  '包',
+  '盒',
+  '袋',
+  '瓶',
+  '罐',
+  '條',
+  '把',
+  '片',
+  '斤',
+  '公斤',
+  '公克',
+  '公升',
+  '打',
+  '箱',
+]);
+
+const errors = [];
+
+let data;
+try {
+  data = JSON.parse(readFileSync(RECIPE_FILE, 'utf8'));
+} catch (err) {
+  console.error(`無法解析 JSON（${err.message}）`);
+  process.exit(1);
+}
+
+if (data.format !== 'gearlog-recipes') {
+  errors.push(`format 必須為 "gearlog-recipes"（目前為 ${JSON.stringify(data.format)}）`);
+}
+if (data.version !== 1) {
+  errors.push(`version 必須為 1（目前為 ${JSON.stringify(data.version)}）`);
+}
+if (!Array.isArray(data.recipes)) {
+  errors.push('recipes 必須為陣列');
+  for (const e of errors) console.error(e);
+  process.exit(1);
+}
+if (data.recipes.length !== 100) {
+  errors.push(`recipes.length 必須為 100（目前為 ${data.recipes.length}）`);
+}
+
+const recipeNames = new Set();
+const ingredientSpec = new Map();
+const sceneCounts = new Map();
+
+for (const [idx, r] of data.recipes.entries()) {
+  const label = `第 ${idx + 1} 道`;
+  if (!r || typeof r !== 'object' || Array.isArray(r)) {
+    errors.push(`${label}: 必須為物件`);
+    continue;
+  }
+  if (typeof r.name !== 'string' || !r.name.trim()) {
+    errors.push(`${label}: 缺少有效的 name`);
+    continue;
+  }
+  const rName = r.name.trim();
+  const normName = rName.toLowerCase();
+  if (recipeNames.has(normName)) {
+    errors.push(`食譜名稱重複：「${rName}」`);
+  }
+  recipeNames.add(normName);
+
+  if (typeof r.servings !== 'number' || !Number.isFinite(r.servings) || r.servings <= 0) {
+    errors.push(`「${rName}」: servings 必須大於 0（目前為 ${r.servings}）`);
+  }
+  if (r.timeMin !== undefined && (typeof r.timeMin !== 'number' || !Number.isFinite(r.timeMin) || r.timeMin < 0)) {
+    errors.push(`「${rName}」: timeMin 必須是非負數字（目前為 ${r.timeMin}）`);
+  }
+
+  if (Array.isArray(r.scenes)) {
+    for (const s of r.scenes) {
+      sceneCounts.set(s, (sceneCounts.get(s) ?? 0) + 1);
+    }
+  }
+
+  if (!Array.isArray(r.steps) || r.steps.length < 3 || r.steps.length > 8) {
+    errors.push(`「${rName}」: steps 數量必須在 3–8 之間（目前為 ${Array.isArray(r.steps) ? r.steps.length : '非陣列'}）`);
+  } else {
+    for (const [sIdx, step] of r.steps.entries()) {
+      if (typeof step !== 'string' || !step.trim()) {
+        errors.push(`「${rName}」: 第 ${sIdx + 1} 步必須為非空字串`);
+      }
+    }
+  }
+
+  if (!Array.isArray(r.ingredients) || r.ingredients.length < 3 || r.ingredients.length > 10) {
+    errors.push(
+      `「${rName}」: ingredients 數量必須在 3–10 之間（目前為 ${Array.isArray(r.ingredients) ? r.ingredients.length : '非陣列'}）`,
+    );
+    continue;
+  }
+
+  const seenInRecipe = new Set();
+  for (const [iIdx, ing] of r.ingredients.entries()) {
+    if (!ing || typeof ing !== 'object' || Array.isArray(ing)) {
+      errors.push(`「${rName}」第 ${iIdx + 1} 項食材必須為物件`);
+      continue;
+    }
+    if (typeof ing.name !== 'string' || !ing.name.trim()) {
+      errors.push(`「${rName}」第 ${iIdx + 1} 項食材缺少 name`);
+      continue;
+    }
+    const iName = ing.name.trim();
+    const normIng = iName.toLowerCase();
+    if (seenInRecipe.has(normIng)) {
+      errors.push(`「${rName}」: 食材「${iName}」在同一道食譜中重複`);
+    }
+    seenInRecipe.add(normIng);
+
+    if (typeof ing.qty !== 'number' || !Number.isFinite(ing.qty) || ing.qty <= 0) {
+      errors.push(`「${rName}」食材「${iName}」: qty 必須大於 0（目前為 ${ing.qty}）`);
+    }
+    if (!ALLOWED_UNITS.has(ing.unit)) {
+      errors.push(`「${rName}」食材「${iName}」: 單位「${ing.unit}」不在允許清單`);
+    }
+    if (!ALLOWED_CATEGORIES.has(ing.category)) {
+      errors.push(`「${rName}」食材「${iName}」: 分類「${ing.category}」不在允許清單`);
+    }
+    const pantry = Boolean(ing.pantry);
+    if (ing.pantry !== undefined && ing.pantry !== true) {
+      errors.push(`「${rName}」食材「${iName}」: pantry 只允許省略或 true`);
+    }
+
+    let packKey = '';
+    if (ing.pack !== undefined) {
+      if (!ing.pack || typeof ing.pack !== 'object' || Array.isArray(ing.pack)) {
+        errors.push(`「${rName}」食材「${iName}」: pack 必須為物件`);
+      } else {
+        const { size, unit: pUnit } = ing.pack;
+        if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) {
+          errors.push(`「${rName}」食材「${iName}」: pack.size 必須大於 0（目前為 ${size}）`);
+        }
+        if (!ALLOWED_UNITS.has(pUnit)) {
+          errors.push(`「${rName}」食材「${iName}」: pack.unit「${pUnit}」不在允許清單`);
+        }
+        packKey = `${size}:${pUnit}`;
+      }
+    }
+    if (ing.packs !== undefined) {
+      if (!Array.isArray(ing.packs)) {
+        errors.push(`「${rName}」食材「${iName}」: packs 必須為陣列`);
+      } else {
+        const parts = [];
+        for (const [pIdx, p] of ing.packs.entries()) {
+          if (!p || typeof p !== 'object' || Array.isArray(p)) {
+            errors.push(`「${rName}」食材「${iName}」: packs[${pIdx}] 必須為物件`);
+            continue;
+          }
+          const { size, unit: pUnit, brand } = p;
+          if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) {
+            errors.push(`「${rName}」食材「${iName}」: packs[${pIdx}].size 必須大於 0（目前為 ${size}）`);
+          }
+          if (!ALLOWED_UNITS.has(pUnit)) {
+            errors.push(`「${rName}」食材「${iName}」: packs[${pIdx}].unit「${pUnit}」不在允許清單`);
+          }
+          if (p.price !== undefined && (typeof p.price !== 'number' || !Number.isFinite(p.price) || p.price < 0)) {
+            errors.push(`「${rName}」食材「${iName}」: packs[${pIdx}].price 必須為非負數字`);
+          }
+          if (p.default !== undefined && typeof p.default !== 'boolean') {
+            errors.push(`「${rName}」食材「${iName}」: packs[${pIdx}].default 必須為布林值`);
+          }
+          parts.push(`${size}:${pUnit}:${(brand ?? '').trim()}`);
+        }
+        packKey = parts.join(',');
+      }
+    }
+
+    const prev = ingredientSpec.get(normIng);
+    if (!prev) {
+      ingredientSpec.set(normIng, {
+        name: iName,
+        unit: ing.unit,
+        category: ing.category,
+        pantry,
+        packKey,
+        firstRecipe: rName,
+      });
+    } else {
+      if (
+        prev.unit !== ing.unit ||
+        prev.category !== ing.category ||
+        prev.pantry !== pantry ||
+        prev.packKey !== packKey
+      ) {
+        errors.push(
+          `食材「${iName}」規格不一致：「${prev.firstRecipe}」為 (${prev.unit}, ${prev.category}, pantry=${prev.pantry}, pack=${prev.packKey || '無'})，但「${rName}」為 (${ing.unit}, ${ing.category}, pantry=${pantry}, pack=${packKey || '無'})`,
+        );
+      }
+    }
+  }
+}
+
+if (errors.length > 0) {
+  for (const e of errors) console.error(e);
+  console.error(`\n共發現 ${errors.length} 個錯誤。`);
+  process.exit(1);
+}
+
+let withPack = 0;
+let withoutPack = 0;
+for (const spec of ingredientSpec.values()) {
+  if (spec.packKey) withPack += 1;
+  else withoutPack += 1;
+}
+
+console.log('OK');
+console.log(`食譜總數：${data.recipes.length}`);
+console.log(`不重複食材數：${ingredientSpec.size}`);
+console.log(`有 pack 的食材數：${withPack}`);
+console.log(`無 pack 的食材數：${withoutPack}`);
+console.log('各場景數量：');
+for (const [scene, count] of [...sceneCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${scene}: ${count}`);
+}

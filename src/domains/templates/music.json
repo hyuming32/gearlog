@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "music",
+  "name": "音樂出勤",
+  "icon": "🎤",
+  "color": "#8a4f9e",
+  "description": "樂團演出、街頭表演、練團與錄音的器材管理",
+  "categories": ["樂器", "效果器", "線材", "PA 音響", "麥克風", "電源", "譜架配件", "備品"],
+  "fields": [
+    { "key": "cableLength", "label": "線長", "type": "number", "unit": "m", "categories": ["線材", "電源"] },
+    { "key": "connector", "label": "接頭", "type": "select", "options": ["TS", "TRS", "XLR", "RCA", "Speakon", "USB-C"], "categories": ["線材"] },
+    { "key": "powerSpec", "label": "供電規格", "type": "select", "options": ["9V DC", "18V DC", "48V 幻象", "AC 110V", "USB 5V", "電池"], "categories": ["效果器", "PA 音響", "麥克風", "電源"] },
+    { "key": "battery", "label": "電量", "type": "level", "categories": ["樂器", "效果器", "麥克風", "電源"], "showInChecklist": true },
+    { "key": "spareReady", "label": "備品檢查", "type": "boolean", "categories": ["備品", "譜架配件"] }
+  ],
+  "suggestedItems": [
+    { "key": "electricGuitar", "name": "電吉他", "category": "樂器", "qty": 1, "weightG": 3600 },
+    { "key": "pedalboard", "name": "效果器盤", "category": "效果器", "qty": 1, "weightG": 3200, "fields": { "powerSpec": "9V DC" } },
+    { "key": "tuner", "name": "調音器", "category": "效果器", "qty": 1, "weightG": 220, "fields": { "powerSpec": "9V DC", "battery": "full" } },
+    { "key": "guitarCable", "name": "樂器導線", "category": "線材", "qty": 3, "weightG": 280, "fields": { "cableLength": 3, "connector": "TS" } },
+    { "key": "xlrCable", "name": "麥克風平衡線 XLR", "category": "線材", "qty": 2, "weightG": 350, "fields": { "cableLength": 5, "connector": "XLR" } },
+    { "key": "diBox", "name": "主動式 DI 盒", "category": "PA 音響", "qty": 1, "weightG": 450, "fields": { "powerSpec": "48V 幻象" } },
+    { "key": "streetAmp", "name": "充電式街頭音箱", "category": "PA 音響", "qty": 1, "weightG": 6800, "fields": { "powerSpec": "電池", "battery": "full" } },
+    { "key": "dynamicMic", "name": "動圈式人聲麥克風", "category": "麥克風", "qty": 1, "weightG": 320 },
+    { "key": "micStand", "name": "折疊麥克風架", "category": "譜架配件", "qty": 1, "weightG": 1900 },
+    { "key": "musicStand", "name": "鋁合金折疊譜架", "category": "譜架配件", "qty": 1, "weightG": 1100 },
+    { "key": "extCord", "name": "防突波延長線", "category": "電源", "qty": 2, "weightG": 480, "fields": { "cableLength": 3, "powerSpec": "AC 110V" } },
+    { "key": "powerSupply", "name": "獨立隔離電供", "category": "電源", "qty": 1, "weightG": 620, "fields": { "powerSpec": "9V DC" } },
+    { "key": "guitarStrings", "name": "備用吉他弦與捲弦器", "category": "備品", "qty": 1, "weightG": 120, "fields": { "spareReady": true } },
+    { "key": "picksCapo", "name": "彈片與移調夾組", "category": "備品", "qty": 1, "weightG": 60, "fields": { "spareReady": true } },
+    { "key": "spareBatteries", "name": "備用 9V / AA 電池組", "category": "備品", "qty": 1, "weightG": 180, "fields": { "battery": "full", "spareReady": true } }
+  ],
+  "loadouts": [
+    {
+      "name": "小型 Live House 演出",
+      "items": [
+        { "key": "electricGuitar", "qty": 1 },
+        { "key": "pedalboard", "qty": 1 },
+        { "key": "tuner", "qty": 1 },
+        { "key": "guitarCable", "qty": 3 },
+        { "key": "diBox", "qty": 1 },
+        { "key": "extCord", "qty": 1 },
+        { "key": "guitarStrings", "qty": 1 },
+        { "key": "picksCapo", "qty": 1 }
+      ]
+    },
+    {
+      "name": "街頭彈唱組",
+      "items": [
+        { "key": "electricGuitar", "qty": 1 },
+        { "key": "streetAmp", "qty": 1 },
+        { "key": "dynamicMic", "qty": 1 },
+        { "key": "micStand", "qty": 1 },
+        { "key": "xlrCable", "qty": 1 },
+        { "key": "guitarCable", "qty": 2 },
+        { "key": "musicStand", "qty": 1 },
+        { "key": "picksCapo", "qty": 1 },
+        { "key": "spareBatteries", "qty": 1 }
+      ]
+    }
+  ]
+}

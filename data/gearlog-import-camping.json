@@ -1,0 +1,1297 @@
+{
+  "app": "gearlog",
+  "version": 1,
+  "exportedAt": "2026-12-20T15:16:45.000Z",
+  "domains": [
+    {
+      "id": "camping",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "露營",
+      "icon": "⛺",
+      "color": "#2f5d50",
+      "description": "帳篷露營、野炊、過夜裝備與消耗品管理",
+      "templateId": "camping",
+      "categories": [
+        "攜帶用",
+        "火源",
+        "電源",
+        "水源",
+        "桌椅",
+        "燈具",
+        "置物架",
+        "鍋具",
+        "廚具",
+        "餐具",
+        "耗材",
+        "居住",
+        "帳篷天幕",
+        "寢具",
+        "炊具",
+        "電子",
+        "衣物",
+        "工具",
+        "消耗品",
+        "其他"
+      ],
+      "fields": [
+        {
+          "key": "camping.capacity",
+          "label": "適用人數",
+          "type": "number",
+          "unit": "人",
+          "categories": [
+            "帳篷天幕",
+            "寢具"
+          ]
+        },
+        {
+          "key": "camping.season",
+          "label": "季節",
+          "type": "select",
+          "options": [
+            "三季",
+            "四季",
+            "夏季"
+          ],
+          "categories": [
+            "帳篷天幕",
+            "寢具"
+          ]
+        },
+        {
+          "key": "camping.packedSize",
+          "label": "收納尺寸",
+          "type": "text"
+        },
+        {
+          "key": "camping.fuel",
+          "label": "燃料",
+          "type": "select",
+          "options": [
+            "瓦斯",
+            "高山瓦斯",
+            "酒精",
+            "木柴",
+            "電"
+          ],
+          "categories": [
+            "炊具",
+            "燈具"
+          ]
+        },
+        {
+          "key": "camping.gasLevel",
+          "label": "瓦斯存量",
+          "type": "level",
+          "categories": [
+            "炊具",
+            "消耗品"
+          ],
+          "showInChecklist": true
+        },
+        {
+          "key": "camping.battery",
+          "label": "電量",
+          "type": "level",
+          "categories": [
+            "燈具",
+            "電子"
+          ],
+          "showInChecklist": true
+        },
+        {
+          "key": "camping.size",
+          "label": "尺寸",
+          "type": "text"
+        },
+        {
+          "key": "camping.spec",
+          "label": "規格",
+          "type": "text"
+        },
+        {
+          "key": "camping.store",
+          "label": "購買地點",
+          "type": "text"
+        }
+      ],
+      "order": 1,
+      "enabled": true
+    }
+  ],
+  "items": [
+    {
+      "id": "mxvzofmk9j3l",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "攜帶箱 50L",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "攜帶用"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "寬60×深39×高37cm",
+        "camping.spec": "50L",
+        "camping.store": "大潤發內湖"
+      },
+      "photoIds": [],
+      "model": "無印良品 耐壓收納箱／大",
+      "price": 799,
+      "notes": "耐重：蓋約 100kg，收納空間約 13.5kg，可堆疊 3 層"
+    },
+    {
+      "id": "mxvzofmldpl0",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "攜帶箱 30L",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "攜帶用"
+      },
+      "quantity": 4,
+      "status": "ok",
+      "fields": {
+        "camping.size": "約寬40×深39×高37cm",
+        "camping.spec": "30L"
+      },
+      "photoIds": [],
+      "model": "無印良品 耐壓收納箱／小",
+      "price": 599,
+      "notes": "聚丙烯 100%；耐重：蓋約 100kg，收納空間約 13.5kg，可堆疊 3 層"
+    },
+    {
+      "id": "mxvzofmmsb1x",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "推車",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "攜帶用"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "展開約 106×53×100(h)cm；收納約 18×40×77(h)cm；裝台約 88×42×31(h)cm",
+        "camping.spec": "耐重 100kg",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "Coleman 橄欖綠色 B07BRNKKLZ",
+      "weightG": 11000,
+      "price": 3765,
+      "notes": "原表重量填 1100g，依規格「約 11kg」改為 11000g"
+    },
+    {
+      "id": "mxvzofmn6cmg",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "攜帶瓦斯爐（卡式罐）",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "火源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "14×11×7cm",
+        "camping.spec": "3.3kW",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "SOTO ST-340",
+      "weightG": 360,
+      "notes": "搭配 11–19cm 鍋具"
+    },
+    {
+      "id": "mxvzofmo6f46",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "攜帶瓦斯爐 小（卡式罐）",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "火源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "15.5×15.5×12.7cm",
+        "camping.spec": "2.2kW",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "Iwatani FW-CS01-JP",
+      "weightG": 274
+    },
+    {
+      "id": "mxvzofmpox3q",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "焚火台",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "火源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "鍋具範圍 16.3×10.8cm；本體 深12.5×寬20×高18cm",
+        "camping.spec": "B6",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "CAPTAIN STAG UG-45",
+      "weightG": 825,
+      "notes": "承重 200g"
+    },
+    {
+      "id": "mxvzofmq63kp",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "防火布 S",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "火源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "46×35cm（銀灰色）",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "weightG": 197,
+      "price": 173
+    },
+    {
+      "id": "mxvzofmrj9h1",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "防燙手套",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "火源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.store": "蝦皮"
+      },
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofms2acr",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "點火棒",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "火源"
+      },
+      "quantity": 10,
+      "status": "ok",
+      "fields": {
+        "camping.store": "內湖露露"
+      },
+      "photoIds": [],
+      "price": 50
+    },
+    {
+      "id": "mxvzofmtwv2w",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "移動電源",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "電源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "220V 快充，256Wh 磷酸鐵鋰電芯，300W／256Wh",
+        "camping.store": "淘寶"
+      },
+      "photoIds": [],
+      "weightG": 4900,
+      "price": 5288,
+      "notes": "聖天轉運"
+    },
+    {
+      "id": "mxvzofmuq93e",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "太陽能板",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "電源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "100W，22% 效率，實際約 48W",
+        "camping.store": "淘寶"
+      },
+      "photoIds": [],
+      "weightG": 3800,
+      "notes": "聖天轉運"
+    },
+    {
+      "id": "mxvzofmv4i4p",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "水箱 12L",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "水源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "12L",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "Wellhike 12L 水桶（含密封蓋＋出水延伸管）",
+      "price": 290
+    },
+    {
+      "id": "mxvzofmw00vj",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "水箱 10L",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "水源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "寬18.5×深30×高29.7cm",
+        "camping.spec": "10L",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "KEYWAY 聯府 儲水桶 10L（MIT 台灣製）",
+      "weightG": 500,
+      "notes": "耐溫 60 度以下；上蓋直徑約 12cm，上蓋出水口內徑約 10.2cm；水龍頭出水口內徑約 3.8cm，外徑約 6cm、內徑約 5cm、出水口徑寬約 1cm"
+    },
+    {
+      "id": "mxvzofmx19ng",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "茶壺",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "水源"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "Ø15.1×h8.4cm",
+        "camping.spec": "0.9L",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "瑞典 Kettle 324 超輕鋁水壺",
+      "weightG": 190,
+      "price": 702
+    },
+    {
+      "id": "mxvzofmyovxw",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "蛋捲桌 地面小 13cm",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "桌椅"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "展開 41×28.5×13cm；收納 40×6×6.5cm",
+        "camping.spec": "耐重 60kg",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "鋁合金迷你桌（日本鹿牌同款）",
+      "weightG": 620,
+      "price": 268,
+      "notes": "鹿牌同款"
+    },
+    {
+      "id": "mxvzofmz7n6n",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "蛋捲桌 小 31cm",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "桌椅"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "長41×寬35×高31cm",
+        "camping.spec": "耐重 15kg；600D 抗撕裂加密牛津布，7075 航空鋁合金支架",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "ShineTrip 山趣 鋁合金折疊置物蛋捲桌 黑色",
+      "weightG": 1010,
+      "price": 299,
+      "notes": "含下方收納袋＋收藏袋（有分隔）；收納袋 86g、桌子 0.8kg"
+    },
+    {
+      "id": "mxvzofn0yudq",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "折疊導演椅",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "桌椅"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "展開 長86×寬49×高95cm；收納 長50×寬45×高14cm",
+        "camping.spec": "耐重 136kg",
+        "camping.store": "Costco"
+      },
+      "photoIds": [],
+      "model": "Timber Ridge 便攜式摺疊導演椅",
+      "weightG": 4000,
+      "price": 1878,
+      "notes": "中型高背"
+    },
+    {
+      "id": "mxvzofn1b227",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "露營椅 中",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "桌椅"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "長33×寬33×高52cm（含椅背），椅面離地 26cm",
+        "camping.spec": "承重 100kg",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "藍色樹葉款 中號",
+      "weightG": 770,
+      "price": 338,
+      "notes": "透氣牛津布、噴塗鋼管"
+    },
+    {
+      "id": "mxvzofn21gcs",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "月亮椅 小",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "桌椅"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "展開 面寬24.5×側寬26×高44.5cm；摺疊 寬21×長27×高21cm；座高約 20.5cm，椅背高 38cm",
+        "camping.spec": "承重 80kg",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "小月亮椅",
+      "weightG": 620,
+      "price": 615,
+      "notes": "25cm 小孩用"
+    },
+    {
+      "id": "mxvzofn3a1ms",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "月亮椅 中",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "桌椅"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "深54×寬54×高66cm",
+        "camping.spec": "承重 150kg",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "MOON LENCE 戶外月亮椅",
+      "weightG": 907,
+      "notes": "輕量化攜帶用"
+    },
+    {
+      "id": "mxvzofn4cpi9",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "露營燈桿",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "燈具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.store": "蝦皮"
+      },
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofn5mtjd",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "露營燈",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "燈具"
+      },
+      "quantity": 3,
+      "status": "ok",
+      "fields": {
+        "camping.store": "Costco"
+      },
+      "photoIds": [],
+      "model": "Costco 露營燈"
+    },
+    {
+      "id": "mxvzofn6w9ye",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "三角置物架",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "置物架"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "展開約 83×54×70cm；收納約 5.5×7.5×43cm",
+        "camping.spec": "7075 航空鋁合金，管徑 15mm",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "ShineTrip 三角置物架（小）＋側邊強化掛勾 ×2",
+      "weightG": 460,
+      "price": 360,
+      "notes": "放在桌邊掛杯子跟雜物；掛勾一組 $80"
+    },
+    {
+      "id": "mxvzofn72s58",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "煮飯神器 大",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "鍋具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "長19.3×寬13.3×高7.5cm",
+        "camping.spec": "1000ml",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "weightG": 280,
+      "price": 350,
+      "notes": "含蒸架"
+    },
+    {
+      "id": "mxvzofn8s2tk",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "煮飯神器 小",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "鍋具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "約16.5×9×6.5cm，厚 0.8mm",
+        "camping.spec": "700ml",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "Trangia Mess Tin 210",
+      "weightG": 192.4,
+      "notes": "含蒸架，搭配 ST-340 使用"
+    },
+    {
+      "id": "mxvzofn9tdjm",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦鍋 750ml",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "鍋具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "750ml 含蓋",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "EVERNEW Ti U.L. Solo set 750 ECA540"
+    },
+    {
+      "id": "mxvzofnaoi7g",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦鍋 540ml",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "鍋具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "540ml",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "EVERNEW Ti U.L. Solo set（540ml）",
+      "notes": "原表與 750ml 同組，拆成獨立一筆"
+    },
+    {
+      "id": "mxvzofnbflyy",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "折疊鍋鏟",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "廚具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "56×198mm",
+        "camping.spec": "304 不鏽鋼，折疊",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "文樑 折疊式鍋鏟 ST-2017",
+      "weightG": 39,
+      "price": 100
+    },
+    {
+      "id": "mxvzofncyxod",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "折疊湯匙",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "廚具"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "56×198mm"
+      },
+      "photoIds": [],
+      "model": "文樑 三折湯匙",
+      "weightG": 39,
+      "price": 200
+    },
+    {
+      "id": "mxvzofndrpx8",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "面紙盒",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "耗材"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "19.6×7cm"
+      },
+      "photoIds": [],
+      "model": "山趣 戰術面紙盒【叢林迷彩】",
+      "weightG": 78,
+      "price": 54,
+      "notes": "1000D 抗撕裂牛津布"
+    },
+    {
+      "id": "mxvzofnehb5r",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "雪拉杯 不鏽鋼",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "120×高45×長172mm",
+        "camping.spec": "330ml，刻度 50–250ml",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "PEAKS&TREES 雪拉杯 不鏽鋼（日本製）",
+      "weightG": 95.4
+    },
+    {
+      "id": "mxvzofnftk9m",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "雪拉杯 鈦（折疊）",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "直徑11×高4.5cm",
+        "camping.spec": "330ml",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "EVERNEW 鈦製雪拉杯 FD EBY152",
+      "weightG": 63
+    },
+    {
+      "id": "mxvzofngob9i",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦杯",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.size": "高79.9mm，上徑74.4mm，下徑70.6mm，含把手最大77.1mm",
+        "camping.spec": "300ml",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "model": "PYKES PEAK 日本製 300ml",
+      "weightG": 57.3
+    },
+    {
+      "id": "mxvzofnhwilj",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦盤",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {},
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofniojb1",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦湯匙叉",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 4,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "湯匙＋叉子",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofnjpyft",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦餐刀",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "CLS",
+      "price": 36
+    },
+    {
+      "id": "mxvzofnkwc89",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "鈦叉子",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "CLS",
+      "price": 38
+    },
+    {
+      "id": "mxvzofnlnonp",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "攜帶一體型鈦餐具（小）",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "餐具"
+      },
+      "quantity": 4,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "極小湯匙＋叉子",
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofnm33tp",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "帳篷",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.store": "Amazon.co.jp"
+      },
+      "photoIds": [],
+      "price": 1625
+    },
+    {
+      "id": "mxvzofnn49q2",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "防水墊",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "2×2.5m",
+        "camping.store": "迪卡儂"
+      },
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofno4e2u",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "充氣床墊 雙人",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "76cm×1.91m×25cm",
+        "camping.spec": "雙人，藍",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "INTEX #64106（2024/3/26 製造）",
+      "price": 478,
+      "notes": "原表規格 136kg、尺寸與單人款可能互換，請確認"
+    },
+    {
+      "id": "mxvzofnp3p72",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "充氣床墊 單人",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.size": "1.37m×1.91m×25cm",
+        "camping.spec": "單人，綠",
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "model": "INTEX #64758（2024/6/4 製造）",
+      "price": 299,
+      "notes": "原表規格 272kg、尺寸與雙人款可能互換，請確認"
+    },
+    {
+      "id": "mxvzofnqyg3u",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "雙向打氣筒",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {
+        "camping.store": "蝦皮"
+      },
+      "photoIds": [],
+      "price": 100
+    },
+    {
+      "id": "mxvzofnra4o4",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "睡袋",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 4,
+      "status": "ok",
+      "fields": {},
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofnsbl5z",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "地墊",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 2,
+      "status": "ok",
+      "fields": {
+        "camping.spec": "蛋殼或自動充氣，5–10cm 薄款方便攜帶"
+      },
+      "photoIds": []
+    },
+    {
+      "id": "mxvzofnthjwa",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "name": "防災攜帶馬桶",
+      "domains": [
+        "camping"
+      ],
+      "category": {
+        "camping": "居住"
+      },
+      "quantity": 1,
+      "status": "ok",
+      "fields": {},
+      "photoIds": []
+    }
+  ],
+  "loadouts": [],
+  "trips": [],
+  "suggestions": [
+    {
+      "id": "mxvzofnuvm6d",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "domain": "camping",
+      "name": "攜帶袋子",
+      "category": "攜帶用",
+      "qty": 1,
+      "status": "pending"
+    },
+    {
+      "id": "mxvzofnvh1k6",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "domain": "camping",
+      "name": "石蠟塊",
+      "category": "火源",
+      "qty": 1,
+      "status": "pending"
+    },
+    {
+      "id": "mxvzofnwpozx",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "domain": "camping",
+      "name": "木炭",
+      "category": "火源",
+      "qty": 1,
+      "status": "pending"
+    },
+    {
+      "id": "mxvzofnx88rg",
+      "space": "personal",
+      "createdAt": "2026-12-20T15:16:45.000Z",
+      "updatedAt": "2026-12-20T15:16:45.000Z",
+      "rev": 1,
+      "dirty": 1,
+      "domain": "camping",
+      "name": "蛋捲桌 中",
+      "category": "桌椅",
+      "qty": 1,
+      "status": "pending"
+    }
+  ]
+}

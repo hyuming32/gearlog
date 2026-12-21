@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "photo",
+  "name": "攝影",
+  "icon": "📷",
+  "color": "#3b5b92",
+  "description": "相機機身、鏡頭、燈光收音與外拍器材管理",
+  "categories": ["機身", "鏡頭", "收音", "燈光", "腳架穩定器", "電池電源", "記憶卡", "濾鏡", "配件", "其他"],
+  "fields": [
+    { "key": "mount", "label": "接環", "type": "select", "options": ["E", "RF", "Z", "X", "L", "MFT", "EF", "其他"], "categories": ["機身", "鏡頭"] },
+    { "key": "serial", "label": "序號", "type": "text", "categories": ["機身", "鏡頭"] },
+    { "key": "shutterCount", "label": "快門數", "type": "number", "categories": ["機身"] },
+    { "key": "focal", "label": "焦段", "type": "text", "unit": "mm", "categories": ["鏡頭"] },
+    { "key": "filterSize", "label": "濾鏡口徑", "type": "number", "unit": "mm", "categories": ["鏡頭", "濾鏡"] },
+    { "key": "capacity", "label": "容量", "type": "text", "categories": ["記憶卡", "電池電源"] },
+    { "key": "battery", "label": "電量", "type": "level", "categories": ["機身", "電池電源", "燈光", "收音"], "showInChecklist": true }
+  ],
+  "suggestedItems": [
+    { "key": "bodyMain", "name": "全片幅無反相機", "category": "機身", "qty": 1, "weightG": 510, "fields": { "mount": "E", "battery": "full" } },
+    { "key": "lens2470", "name": "標準變焦鏡頭 24-70mm", "category": "鏡頭", "qty": 1, "weightG": 695, "fields": { "mount": "E", "focal": "24-70", "filterSize": 82 } },
+    { "key": "lens35", "name": "大光圈定焦鏡 35mm", "category": "鏡頭", "qty": 1, "weightG": 524, "fields": { "mount": "E", "focal": "35", "filterSize": 67 } },
+    { "key": "wirelessMic", "name": "無線領夾式麥克風組", "category": "收音", "qty": 1, "weightG": 180, "fields": { "battery": "full" } },
+    { "key": "shotgunMic", "name": "機頂指向性麥克風", "category": "收音", "qty": 1, "weightG": 95 },
+    { "key": "ledPanel", "name": "攜帶型雙色溫補光燈", "category": "燈光", "qty": 1, "weightG": 260, "fields": { "battery": "full" } },
+    { "key": "tripod", "name": "碳纖維旅行腳架", "category": "腳架穩定器", "qty": 1, "weightG": 1350 },
+    { "key": "gimbal", "name": "三軸手持穩定器", "category": "腳架穩定器", "qty": 1, "weightG": 1050 },
+    { "key": "camBattery", "name": "相機備用電池", "category": "電池電源", "qty": 2, "weightG": 85, "fields": { "capacity": "2280mAh", "battery": "full" } },
+    { "key": "powerBank", "name": "PD 快充行動電源", "category": "電池電源", "qty": 1, "weightG": 340, "fields": { "capacity": "20000mAh", "battery": "full" } },
+    { "key": "sdCard", "name": "高速 SDXC 記憶卡", "category": "記憶卡", "qty": 2, "weightG": 5, "fields": { "capacity": "128GB" } },
+    { "key": "ndFilter", "name": "可調式減光鏡 VND", "category": "濾鏡", "qty": 1, "weightG": 45, "fields": { "filterSize": 82 } },
+    { "key": "blowerCloth", "name": "吹球與拭鏡布組", "category": "配件", "qty": 1, "weightG": 80 },
+    { "key": "cameraStrap", "name": "快拆相機背帶", "category": "配件", "qty": 1, "weightG": 110 }
+  ],
+  "loadouts": [
+    {
+      "name": "外拍輕裝",
+      "items": [
+        { "key": "bodyMain", "qty": 1 },
+        { "key": "lens35", "qty": 1 },
+        { "key": "camBattery", "qty": 2 },
+        { "key": "sdCard", "qty": 2 },
+        { "key": "blowerCloth", "qty": 1 },
+        { "key": "cameraStrap", "qty": 1 }
+      ]
+    },
+    {
+      "name": "訪談錄影出班",
+      "items": [
+        { "key": "bodyMain", "qty": 1 },
+        { "key": "lens2470", "qty": 1 },
+        { "key": "wirelessMic", "qty": 1 },
+        { "key": "ledPanel", "qty": 1 },
+        { "key": "tripod", "qty": 1 },
+        { "key": "camBattery", "qty": 2 },
+        { "key": "powerBank", "qty": 1 },
+        { "key": "sdCard", "qty": 2 },
+        { "key": "ndFilter", "qty": 1 }
+      ]
+    }
+  ]
+}

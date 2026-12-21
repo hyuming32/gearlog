@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "wishlist",
+  "name": "想買還沒買",
+  "icon": "🛍",
+  "color": "#b8326a",
+  "description": "還沒買、正在考慮的東西都丟這裡：電動工具、運動器材、3C、家電…買了再轉成正式裝備",
+  "kind": "wishlist",
+  "categories": [
+    "3C 電子",
+    "電動工具",
+    "運動健身",
+    "戶外露營",
+    "攝影影音",
+    "家電",
+    "居家生活",
+    "交通單車",
+    "其他"
+  ],
+  "fields": [],
+  "suggestedItems": [],
+  "loadouts": []
+}

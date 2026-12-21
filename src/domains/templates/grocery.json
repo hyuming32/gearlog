@@ -1,0 +1,728 @@
+{
+  "format": 1,
+  "id": "grocery",
+  "kind": "shopping",
+  "name": "食材採購",
+  "icon": "🛒",
+  "color": "#c0582b",
+  "description": "露營備料與日常採買：常買食材、可重複使用的菜單、買完勾掉的採買清單",
+  "categories": [
+    "蔬菜",
+    "水果",
+    "肉類",
+    "海鮮",
+    "蛋奶豆製品",
+    "主食",
+    "調味料",
+    "飲品",
+    "零食點心",
+    "冷凍食品",
+    "日用消耗品",
+    "其他"
+  ],
+  "fields": [
+    {
+      "key": "unit",
+      "label": "單位",
+      "type": "select",
+      "options": [
+        "個",
+        "顆",
+        "包",
+        "盒",
+        "袋",
+        "瓶",
+        "罐",
+        "條",
+        "把",
+        "片",
+        "斤",
+        "公斤",
+        "公克",
+        "公升",
+        "打",
+        "箱"
+      ]
+    },
+    {
+      "key": "storage",
+      "label": "保存方式",
+      "type": "select",
+      "options": [
+        "冷藏",
+        "冷凍",
+        "常溫"
+      ]
+    },
+    {
+      "key": "store",
+      "label": "常買地點",
+      "type": "text"
+    }
+  ],
+  "suggestedItems": [
+    {
+      "key": "cabbage",
+      "name": "高麗菜",
+      "category": "蔬菜",
+      "qty": 1200,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 1200,
+          "unit": "顆",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "onion",
+      "name": "洋蔥",
+      "category": "蔬菜",
+      "qty": 2,
+      "fields": {
+        "unit": "顆",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 2,
+          "unit": "袋",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "scallion",
+      "name": "青蔥",
+      "category": "蔬菜",
+      "qty": 100,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 100,
+          "unit": "把",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "corn",
+      "name": "玉米",
+      "category": "蔬菜",
+      "qty": 4,
+      "fields": {
+        "unit": "條",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 2,
+          "unit": "袋",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "mushroom",
+      "name": "菇類綜合包",
+      "category": "蔬菜",
+      "qty": 250,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 250,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "potato",
+      "name": "馬鈴薯",
+      "category": "蔬菜",
+      "qty": 3,
+      "fields": {
+        "unit": "顆",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 3,
+          "unit": "袋",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "carrot",
+      "name": "紅蘿蔔",
+      "category": "蔬菜",
+      "qty": 2,
+      "fields": {
+        "unit": "條",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 2,
+          "unit": "袋",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "banana",
+      "name": "香蕉",
+      "category": "水果",
+      "qty": 1,
+      "fields": {
+        "unit": "把",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "把",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "pork",
+      "name": "火鍋肉片",
+      "category": "肉類",
+      "qty": 400,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷凍"
+      },
+      "packs": [
+        {
+          "size": 200,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "bbqMeat",
+      "name": "烤肉醃肉片",
+      "category": "肉類",
+      "qty": 500,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷凍"
+      },
+      "packs": [
+        {
+          "size": 250,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "sausage",
+      "name": "香腸",
+      "category": "肉類",
+      "qty": 6,
+      "fields": {
+        "unit": "條",
+        "storage": "冷凍"
+      },
+      "packs": [
+        {
+          "size": 6,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "bacon",
+      "name": "培根",
+      "category": "肉類",
+      "qty": 8,
+      "fields": {
+        "unit": "片",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 8,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "shrimp",
+      "name": "白蝦",
+      "category": "海鮮",
+      "qty": 300,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷凍"
+      },
+      "packs": [
+        {
+          "size": 300,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "egg",
+      "name": "雞蛋",
+      "category": "蛋奶豆製品",
+      "qty": 10,
+      "fields": {
+        "unit": "顆",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 10,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "milk",
+      "name": "鮮奶",
+      "category": "蛋奶豆製品",
+      "qty": 1,
+      "fields": {
+        "unit": "公升",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "瓶",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "tofu",
+      "name": "豆腐",
+      "category": "蛋奶豆製品",
+      "qty": 300,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 300,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "toast",
+      "name": "吐司",
+      "category": "主食",
+      "qty": 10,
+      "fields": {
+        "unit": "片",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 10,
+          "unit": "條",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "rice",
+      "name": "白米",
+      "category": "主食",
+      "qty": 1500,
+      "fields": {
+        "unit": "公克",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 1500,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "noodle",
+      "name": "烏龍麵",
+      "category": "主食",
+      "qty": 600,
+      "fields": {
+        "unit": "公克",
+        "storage": "冷藏"
+      },
+      "packs": [
+        {
+          "size": 200,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "bbqSauce",
+      "name": "烤肉醬",
+      "category": "調味料",
+      "qty": 1,
+      "fields": {
+        "unit": "瓶",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "瓶",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "hotpotBase",
+      "name": "火鍋湯底",
+      "category": "調味料",
+      "qty": 1,
+      "fields": {
+        "unit": "包",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "curry",
+      "name": "咖哩塊",
+      "category": "調味料",
+      "qty": 1,
+      "fields": {
+        "unit": "盒",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "saltPepper",
+      "name": "鹽與胡椒",
+      "category": "調味料",
+      "qty": 1,
+      "fields": {
+        "unit": "罐",
+        "storage": "常溫"
+      }
+    },
+    {
+      "key": "coffee",
+      "name": "濾掛咖啡",
+      "category": "飲品",
+      "qty": 10,
+      "fields": {
+        "unit": "包",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 10,
+          "unit": "盒",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "water",
+      "name": "礦泉水",
+      "category": "飲品",
+      "qty": 24,
+      "fields": {
+        "unit": "瓶",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 24,
+          "unit": "箱",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "marshmallow",
+      "name": "棉花糖",
+      "category": "零食點心",
+      "qty": 1,
+      "fields": {
+        "unit": "包",
+        "storage": "常溫"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "dumpling",
+      "name": "火鍋料綜合包",
+      "category": "冷凍食品",
+      "qty": 1,
+      "fields": {
+        "unit": "包",
+        "storage": "冷凍"
+      },
+      "packs": [
+        {
+          "size": 1,
+          "unit": "包",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "ice",
+      "name": "冰塊",
+      "category": "冷凍食品",
+      "qty": 2,
+      "fields": {
+        "unit": "包",
+        "storage": "冷凍"
+      }
+    },
+    {
+      "key": "foil",
+      "name": "鋁箔紙",
+      "category": "日用消耗品",
+      "qty": 1,
+      "fields": {
+        "unit": "盒",
+        "storage": "常溫"
+      }
+    },
+    {
+      "key": "paperTowel",
+      "name": "廚房紙巾",
+      "category": "日用消耗品",
+      "qty": 1,
+      "fields": {
+        "unit": "包",
+        "storage": "常溫"
+      }
+    },
+    {
+      "key": "trashBag",
+      "name": "垃圾袋",
+      "category": "日用消耗品",
+      "qty": 1,
+      "fields": {
+        "unit": "包",
+        "storage": "常溫"
+      }
+    }
+  ],
+  "loadouts": [
+    {
+      "name": "早餐：吐司蛋餅組",
+      "items": [
+        {
+          "key": "toast",
+          "qty": 10
+        },
+        {
+          "key": "egg",
+          "qty": 10
+        },
+        {
+          "key": "bacon",
+          "qty": 8
+        },
+        {
+          "key": "milk",
+          "qty": 1
+        },
+        {
+          "key": "coffee",
+          "qty": 10
+        },
+        {
+          "key": "banana",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "name": "露營烤肉",
+      "items": [
+        {
+          "key": "bbqMeat",
+          "qty": 500
+        },
+        {
+          "key": "sausage",
+          "qty": 6
+        },
+        {
+          "key": "shrimp",
+          "qty": 300
+        },
+        {
+          "key": "corn",
+          "qty": 4
+        },
+        {
+          "key": "mushroom",
+          "qty": 250
+        },
+        {
+          "key": "toast",
+          "qty": 10
+        },
+        {
+          "key": "bbqSauce",
+          "qty": 1
+        },
+        {
+          "key": "foil",
+          "qty": 1
+        },
+        {
+          "key": "marshmallow",
+          "qty": 1
+        },
+        {
+          "key": "ice",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "name": "火鍋",
+      "items": [
+        {
+          "key": "hotpotBase",
+          "qty": 1
+        },
+        {
+          "key": "pork",
+          "qty": 400
+        },
+        {
+          "key": "cabbage",
+          "qty": 1200
+        },
+        {
+          "key": "tofu",
+          "qty": 300
+        },
+        {
+          "key": "mushroom",
+          "qty": 250
+        },
+        {
+          "key": "dumpling",
+          "qty": 1
+        },
+        {
+          "key": "noodle",
+          "qty": 600
+        },
+        {
+          "key": "egg",
+          "qty": 10
+        }
+      ]
+    },
+    {
+      "name": "咖哩飯",
+      "items": [
+        {
+          "key": "curry",
+          "qty": 1
+        },
+        {
+          "key": "pork",
+          "qty": 200
+        },
+        {
+          "key": "potato",
+          "qty": 3
+        },
+        {
+          "key": "carrot",
+          "qty": 2
+        },
+        {
+          "key": "onion",
+          "qty": 2
+        },
+        {
+          "key": "rice",
+          "qty": 1500
+        }
+      ]
+    },
+    {
+      "name": "日常補貨",
+      "items": [
+        {
+          "key": "egg",
+          "qty": 10
+        },
+        {
+          "key": "milk",
+          "qty": 1
+        },
+        {
+          "key": "toast",
+          "qty": 10
+        },
+        {
+          "key": "water",
+          "qty": 24
+        },
+        {
+          "key": "paperTowel",
+          "qty": 1
+        },
+        {
+          "key": "trashBag",
+          "qty": 1
+        }
+      ]
+    }
+  ]
+}
