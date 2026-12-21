@@ -114,6 +114,8 @@ export interface Item extends SyncMeta {
   stockLots?: StockLot[];
   /** 冰箱庫存進出紀錄（食材用） */
   stockMoves?: StockMove[];
+  /** 食材加星號＝我的食材 */
+  starred?: boolean;
   notes?: string;
   /** 照片 ID，順序即顯示順序，第一張為封面 */
   photoIds: ID[];
@@ -167,6 +169,7 @@ export interface CookLog {
 
 export type MealTag = '蛋白質增肌' | '膳食纖維' | '碳水補體力' | '好下飯料理' | '清爽無負擔';
 export type Course = '主菜' | '配菜' | '湯品' | '主食' | '一鍋到底' | '早餐' | '點心' | '飲品';
+export type Cuisine = '台式' | '日式' | '韓式' | '西式' | '東南亞' | '其他';
 
 /** 每 1 人份含幾「份」（台灣每日飲食指南的份數，可為 0、0.5、1、1.5、2…） */
 export interface NutritionServings {
@@ -185,6 +188,8 @@ export interface RecipeInfo {
   scenes?: string[]; // 適合場景，例如 ['露營','日常']
   tags?: MealTag[]; // 類型標籤（今天想吃篩選用）
   course?: Course; // 菜色類別（一週菜單搭配用）
+  cuisine?: Cuisine; // 料理風格
+  favorite?: boolean; // 使用者收藏為我的最愛
   hotpot?: boolean; // true = 鍋物（一週菜單早餐開關「早餐可以排鍋物」用）
   nutrition?: NutritionServings; // 每 1 人份的六大類營養份數
   steps: string[]; // 做法，一步一行

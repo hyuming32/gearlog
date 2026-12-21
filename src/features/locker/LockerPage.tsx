@@ -1,7 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useDomain } from '@/app/DomainContext';
 import { ALL_DOMAINS } from '@/domains';
+import groceryTemplate from '@/domains/templates/grocery.json';
+import { db } from '@/db/db';
 import { itemsRepo } from '@/db/repo';
 import type { DomainConfig, Item, ItemStatus, Priority } from '@/db/types';
 import { fmtMoney, fmtWeight } from '@/lib/format';
@@ -12,11 +15,14 @@ import { PhotoThumb } from '@/components/PhotoThumb';
 import { PriorityBadge } from '@/components/PriorityBadge';
 import { iconForCategory, iconForItem } from '@/lib/itemIcon';
 import { ItemForm, STATUS_LABEL } from './ItemForm';
+import { classifyFoods } from './myFoods';
 import { SuggestionList } from './SuggestionList';
 import { useItems } from './useItems';
 import { WishlistSection, safeUrl } from './WishlistSection';
 import { isShopping, isWishlistDomain } from '@/lib/domainKind';
 import { defaultPackOf, fmtPackLabel, packsOf, unitOf } from '@/features/recipes/pack';
+
+const GROCERY_TEMPLATE_NAMES = groceryTemplate.suggestedItems.map((i) => i.name);
 
 function sectionSummary(rows: Item[], shopping = false): string {
   if (shopping) return `${rows.length} 種`;
@@ -36,12 +42,36 @@ export function LockerPage() {
   const [converting, setConverting] = useState<Item | null>(null);
   const [status, setStatus] = useState<ItemStatus | ''>('');
   const [q, setQ] = useState('');
+  const [catFilter, setCatFilter] = useState('');
+  const [showRecipeOnlyFoods, setShowRecipeOnlyFoods] = useState(false);
+
+  useEffect(() => {
+    setCatFilter('');
+  }, [current]);
 
   const domain = current === ALL_DOMAINS ? undefined : domainById(current);
   const shopping = isShopping(domain);
   const wishlistMode = isWishlistDomain(domain);
   const shoppingIds = useMemo(() => new Set(domains.filter((d) => isShopping(d)).map((d) => d.id)), [domains]);
   const isFoodOnly = (i: Item) => i.domains.length > 0 && i.domains.every((d) => shoppingIds.has(d));
+
+  // 僅食材採購領域需要讀取該領域食譜與採買清單來判斷「我的食材」
+  const domainLoadouts =
+    useLiveQuery(
+      () =>
+        shopping && domain
+          ? db.loadouts.where('domain').equals(domain.id).filter((l) => !l.deleted).toArray()
+          : [],
+      [shopping, domain?.id],
+    ) ?? [];
+  const domainTrips =
+    useLiveQuery(
+      () =>
+        shopping && domain
+          ? db.trips.where('domain').equals(domain.id).filter((t) => !t.deleted).toArray()
+          : [],
+      [shopping, domain?.id],
+    ) ?? [];
 
   const filtered = useMemo(
     () =>
@@ -112,6 +142,80 @@ export function LockerPage() {
     );
   }, [filtered, domain]);
 
+  // 食材採購領域：區分「我的食材」與「只在食譜出現的食材」
+  const classifiedFoods = useMemo(() => {
+    if (!shopping || !domain) {
+      return { myFoods: filtered, recipeOnlyFoods: [] as Item[], myFoodIds: new Set<string>() };
+    }
+    return classifyFoods({
+      items,
+      loadouts: domainLoadouts,
+      trips: domainTrips,
+      templateNames: GROCERY_TEMPLATE_NAMES,
+    });
+  }, [shopping, domain, items, domainLoadouts, domainTrips]);
+
+  // 食材採購領域：所有出現過的分類（我的食材＋食譜用到的食材），維持範本順序
+  const allFoodCategories = useMemo(() => {
+    if (!shopping || !domain) return [];
+    const present = new Set<string>();
+    for (const i of items) {
+      present.add(i.category[domain.id] || '其他');
+    }
+    const ordered = domain.categories.filter((c) => present.has(c));
+    const extras = [...present]
+      .filter((c) => !domain.categories.includes(c))
+      .sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    return [...ordered, ...extras];
+  }, [shopping, domain, items]);
+
+  const isFoodSearching = shopping && q.trim().length > 0;
+  const isFoodFiltering = shopping && (isFoodSearching || Boolean(catFilter));
+  const myFoodFiltered = useMemo(() => {
+    if (!shopping || !domain) return filtered;
+    return filtered.filter(
+      (i) =>
+        classifiedFoods.myFoodIds.has(i.id) &&
+        (!catFilter || (i.category[domain.id] || '其他') === catFilter),
+    );
+  }, [shopping, domain, filtered, classifiedFoods.myFoodIds, catFilter]);
+
+  const recipeOnlyFiltered = useMemo(() => {
+    if (!shopping || !domain) return [] as Item[];
+    return filtered.filter(
+      (i) =>
+        !classifiedFoods.myFoodIds.has(i.id) &&
+        (!catFilter || (i.category[domain.id] || '其他') === catFilter),
+    );
+  }, [shopping, domain, filtered, classifiedFoods.myFoodIds, catFilter]);
+
+  const myFoodGroups = useMemo(() => {
+    if (!domain || !shopping) return [];
+    return groupByCategory(
+      myFoodFiltered,
+      domain,
+      (i) => i.category[domain.id] || '其他',
+      () => 'normal',
+      (i) => i.name,
+    );
+  }, [myFoodFiltered, domain, shopping]);
+
+  const recipeOnlyGroups = useMemo(() => {
+    if (!domain || !shopping) return [];
+    return groupByCategory(
+      recipeOnlyFiltered,
+      domain,
+      (i) => i.category[domain.id] || '其他',
+      () => 'normal',
+      (i) => i.name,
+    );
+  }, [recipeOnlyFiltered, domain, shopping]);
+
+  const toggleStar = (e: React.MouseEvent, item: Item) => {
+    e.stopPropagation();
+    void itemsRepo.update(item.id, { starred: item.starred === true ? false : true });
+  };
+
   const allDomainGroups = useMemo(() => {
     if (domain) return [];
     return domains
@@ -135,69 +239,93 @@ export function LockerPage() {
     });
   };
 
-  const renderGroupList = (rows: Item[], domainId: string) => (
-    <ul className="list">
-      {rows.map((i) => (
-        <li
-          key={`${domainId}-${i.id}`}
-          className="clickable"
-          role="button"
-          tabIndex={0}
-          onClick={() => nav(`/locker/item/${i.id}`)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              nav(`/locker/item/${i.id}`);
-            }
-          }}
-        >
-          {/* 重要性放在最前面，跟點進詳細頁的區域分開，避免誤按 */}
-          <span className="row-priority" onKeyDown={(e) => e.stopPropagation()}>
-            <PriorityBadge
-              priority={priorityOf(i, domainId)}
-              onChange={(next) => updatePriority(i, domainId, next)}
-            />
-          </span>
-          {i.photoIds[0] ? (
-            <PhotoThumb photoId={i.photoIds[0]} />
-          ) : (
-            <div className="thumb item-icon-thumb">
-              <ItemIcon src={iconForItem(i, domainId)} size={28} />
-            </div>
-          )}
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div>
-              {i.name} {i.quantity > 1 && <span className="muted">×{i.quantity}</span>}
-            </div>
-            {(() => {
-              if (!isShopping(domainById(domainId))) return null;
-              const packs = packsOf(i);
-              const def = defaultPackOf(i);
-              if (!def) return null;
-              const label = fmtPackLabel(def, unitOf(i, domainId));
-              const extra = packs.length > 1 ? ` · 另 ${packs.length - 1} 種包裝` : '';
-              return (
-                <div className="muted" style={{ fontSize: '.8rem', marginTop: 2 }}>
-                  {label}{extra}
-                </div>
-              );
-            })()}
-            <div className="row" style={{ gap: 4, marginTop: 2 }}>
-              {i.domains
-                .filter((d) => d !== domainId)
-                .map((d) => (
-                  <span key={d} className="chip">
-                    {domainById(d)?.icon} {i.category[d]}
+  const renderGroupList = (rows: Item[], domainId: string, sourceLabel?: string) => {
+    const rowShopping = isShopping(domainById(domainId));
+    return (
+      <ul className="list">
+        {rows.map((i) => (
+          <li
+            key={`${domainId}-${i.id}`}
+            className="clickable"
+            role="button"
+            tabIndex={0}
+            onClick={() => nav(`/locker/item/${i.id}`)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nav(`/locker/item/${i.id}`);
+              }
+            }}
+          >
+            {/* 設備類領域顯示重要性；食材採購領域不顯示優先度標籤 */}
+            {!rowShopping && (
+              <span className="row-priority" onKeyDown={(e) => e.stopPropagation()}>
+                <PriorityBadge
+                  priority={priorityOf(i, domainId)}
+                  onChange={(next) => updatePriority(i, domainId, next)}
+                />
+              </span>
+            )}
+            {i.photoIds[0] ? (
+              <PhotoThumb photoId={i.photoIds[0]} />
+            ) : (
+              <div className="thumb item-icon-thumb">
+                <ItemIcon src={iconForItem(i, domainId)} size={28} />
+              </div>
+            )}
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {i.name} {i.quantity > 1 && <span className="muted">×{i.quantity}</span>}
+                </span>
+                {sourceLabel && (
+                  <span className="chip" style={{ fontSize: '.7rem', flexShrink: 0 }}>
+                    {sourceLabel}
                   </span>
-                ))}
-              {i.status !== 'ok' && <span className="chip">{STATUS_LABEL[i.status]}</span>}
+                )}
+              </div>
+              {(() => {
+                if (!rowShopping) return null;
+                const packs = packsOf(i);
+                const def = defaultPackOf(i);
+                if (!def) return null;
+                const label = fmtPackLabel(def, unitOf(i, domainId));
+                const extra = packs.length > 1 ? ` · 另 ${packs.length - 1} 種包裝` : '';
+                return (
+                  <div className="muted" style={{ fontSize: '.8rem', marginTop: 2 }}>
+                    {label}{extra}
+                  </div>
+                );
+              })()}
+              <div className="row" style={{ gap: 4, marginTop: 2 }}>
+                {i.domains
+                  .filter((d) => d !== domainId)
+                  .map((d) => (
+                    <span key={d} className="chip">
+                      {domainById(d)?.icon} {i.category[d]}
+                    </span>
+                  ))}
+                {i.status !== 'ok' && <span className="chip">{STATUS_LABEL[i.status]}</span>}
+              </div>
             </div>
-          </div>
-          <div className="muted">{i.weightG ? fmtWeight(i.weightG) : ''}</div>
-        </li>
-      ))}
-    </ul>
-  );
+            {rowShopping ? (
+              <button
+                type="button"
+                className={`star-btn ${i.starred ? 'starred' : ''}`}
+                aria-label={i.starred ? `取消星號 ${i.name}` : `加星號 ${i.name}`}
+                aria-pressed={Boolean(i.starred)}
+                onClick={(e) => toggleStar(e, i)}
+              >
+                {i.starred ? '★' : '☆'}
+              </button>
+            ) : (
+              <div className="muted">{i.weightG ? fmtWeight(i.weightG) : ''}</div>
+            )}
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   const renderWishGroupList = (rows: Item[], domainId: string) => (
     <ul className="list">
@@ -260,10 +388,15 @@ export function LockerPage() {
     </ul>
   );
 
-  const renderDomainGroups = (d: DomainConfig, groups: { category: string; rows: Item[] }[], withJumpIds: boolean) =>
+  const renderDomainGroups = (
+    d: DomainConfig,
+    groups: { category: string; rows: Item[] }[],
+    withJumpIds: boolean,
+    sourceLabel?: string,
+  ) =>
     groups.map((g) => (
       <CategorySection
-        key={`${d.id}-${g.category}`}
+        key={`${d.id}-${sourceLabel ?? 'main'}-${g.category}`}
         id={withJumpIds ? `locker-cat-${d.id}-${g.category}` : undefined}
         scope="locker"
         domainId={d.id}
@@ -271,7 +404,7 @@ export function LockerPage() {
         iconSrc={iconForCategory(g.category)}
         summary={sectionSummary(g.rows, isShopping(d))}
       >
-        {renderGroupList(g.rows, d.id)}
+        {renderGroupList(g.rows, d.id, sourceLabel)}
       </CategorySection>
     ));
 
@@ -285,8 +418,16 @@ export function LockerPage() {
         </div>
       ) : shopping ? (
         <div className="stats">
-          <div className="stat"><span className="muted">常買食材</span><b>{filtered.length} 種</b></div>
-          <div className="stat"><span className="muted">分類</span><b>{singleGroups.length}</b></div>
+          <div className="stat">
+            <span className="muted">常買食材</span>
+            <b>{classifiedFoods.myFoods.length} 種</b>
+            {classifiedFoods.recipeOnlyFoods.length > 0 && (
+              <span className="muted" style={{ fontSize: '.78rem' }}>
+                ＋ 食譜用到 {classifiedFoods.recipeOnlyFoods.length} 種
+              </span>
+            )}
+          </div>
+          <div className="stat"><span className="muted">分類</span><b>{myFoodGroups.length}</b></div>
         </div>
       ) : (
         <div className="stats">
@@ -330,7 +471,29 @@ export function LockerPage() {
           )}
         </div>
 
-        {domain && (wishlistMode ? wishGroups : singleGroups).length > 0 && (
+        {domain && shopping && allFoodCategories.length > 0 && (
+          <div className="cat-jump-bar" role="group" aria-label="分類篩選">
+            <button
+              type="button"
+              className={`chip cat-jump-chip ${catFilter === '' ? 'chip-active' : ''}`}
+              onClick={() => setCatFilter('')}
+            >
+              全部
+            </button>
+            {allFoodCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`chip cat-jump-chip ${catFilter === cat ? 'chip-active' : ''}`}
+                onClick={() => setCatFilter((prev) => (prev === cat ? '' : cat))}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {domain && !shopping && (wishlistMode ? wishGroups : singleGroups).length > 0 && (
           <div className="cat-jump-bar" aria-label="分類快速跳轉">
             {(wishlistMode ? wishGroups : singleGroups).map((g) => (
               <button
@@ -394,9 +557,75 @@ export function LockerPage() {
         <>
           {!shopping && <WishlistSection items={filteredWish} />}
 
-          {filtered.length === 0 ? (
+          {shopping && domain ? (
+            <>
+              {myFoodFiltered.length === 0 && !isFoodFiltering ? (
+                <div className="card">
+                  <p className="muted">
+                    目前沒有「我的食材」。可按上方「新增食材」，或在下方「食譜用到的食材」加星號加入。
+                  </p>
+                </div>
+              ) : isFoodFiltering && myFoodFiltered.length === 0 && recipeOnlyFiltered.length === 0 ? (
+                <div className="card">
+                  <p className="muted">
+                    {isFoodSearching
+                      ? `找不到符合「${q.trim()}」的食材。`
+                      : `「${catFilter}」分類目前沒有食材。`}
+                  </p>
+                </div>
+              ) : myFoodFiltered.length === 0 ? (
+                <div className="card">
+                  <p className="muted">
+                    {catFilter
+                      ? `「${catFilter}」目前沒有「我的食材」，可從下方「食譜用到的食材」加星號加入。`
+                      : '目前沒有符合條件的「我的食材」。'}
+                  </p>
+                </div>
+              ) : (
+                myFoodGroups.length > 0 && (
+                  <div className="card">
+                    {renderDomainGroups(
+                      domain,
+                      myFoodGroups,
+                      true,
+                      isFoodSearching ? '我的食材' : undefined,
+                    )}
+                  </div>
+                )
+              )}
+
+              {recipeOnlyFiltered.length > 0 && (
+                <div className="card">
+                  <button
+                    type="button"
+                    className="collapse-btn recipe-course-toggle"
+                    aria-expanded={isFoodFiltering || showRecipeOnlyFoods}
+                    onClick={() => {
+                      if (!isFoodFiltering) setShowRecipeOnlyFoods((v) => !v);
+                    }}
+                  >
+                    <span aria-hidden="true">{isFoodFiltering || showRecipeOnlyFoods ? '▾' : '▸'}</span>
+                    <strong>食譜用到的食材（{recipeOnlyFiltered.length}）</strong>
+                    <span className="muted" style={{ fontSize: '.8rem', marginLeft: 'auto' }}>
+                      加星號可移到我的食材
+                    </span>
+                  </button>
+                  {(isFoodFiltering || showRecipeOnlyFoods) && (
+                    <div style={{ marginTop: 8 }}>
+                      {renderDomainGroups(
+                        domain,
+                        recipeOnlyGroups,
+                        false,
+                        isFoodSearching ? '食譜用到' : undefined,
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          ) : filtered.length === 0 ? (
             <div className="card">
-              <p className="muted">{shopping ? '還沒有食材，按「新增食材」開始。' : '還沒有裝備，按「新增裝備」開始。'}</p>
+              <p className="muted">還沒有裝備，按「新增裝備」開始。</p>
             </div>
           ) : domain ? (
             <div className="card">

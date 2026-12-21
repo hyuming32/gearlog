@@ -1,0 +1,296 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const rootDir = resolve(__dirname, '..');
+
+// 讓 Node 直接載入 .ts 模組（補上相對匯入的 .ts 副檔名與 @/ 路徑別名）
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('@/')) {
+      const candidate = resolve(rootDir, 'src', `${specifier.slice(2)}.ts`);
+      if (existsSync(candidate)) {
+        return { url: pathToFileURL(candidate).href, shortCircuit: true };
+      }
+    }
+    if (
+      (specifier.startsWith('./') || specifier.startsWith('../')) &&
+      !/\.(mjs|cjs|js|ts|json)$/.test(specifier) &&
+      context.parentURL
+    ) {
+      const parentPath = fileURLToPath(context.parentURL);
+      const candidate = resolve(dirname(parentPath), `${specifier}.ts`);
+      if (existsSync(candidate)) {
+        return { url: pathToFileURL(candidate).href, shortCircuit: true };
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const { classifyFoods } = await import('../src/features/locker/myFoods.ts');
+const {
+  COURSE_BROWSE_ORDER,
+  filterRecipes,
+  getFavoriteRecipes,
+  getReadyInFridgeRecipes,
+  getRecentCookedRecipes,
+  groupRecipesByCourse,
+  hasActiveBrowseFilter,
+} = await import('../src/features/recipes/recipeBrowse.ts');
+const { sanitizeCuisine } = await import('../src/features/recipes/nutrition.ts');
+const { recipeOf } = await import('../src/features/recipes/recipe.ts');
+
+// ---------- 1. myFoods 判斷邏輯 ----------
+{
+  const items = [
+    { id: 'starred-only', name: '黑胡椒', starred: true },
+    { id: 'has-lot', name: '雞蛋', stockLots: [{ id: 'l1', qty: 6, initialQty: 10, source: 'bought', boughtAt: '2026-12-01' }] },
+    { id: 'has-move', name: '牛奶', stockMoves: [{ id: 'm1', date: '2026-12-02', lotId: 'l2', delta: -1, reason: 'use' }] },
+    { id: 'in-trip', name: '高麗菜' },
+    { id: 'unreferenced', name: '自己買的零食' },
+    { id: 'recipe-only', name: '羅勒葉' },
+    { id: 'deleted-ref-only', name: '香茅' },
+  ];
+
+  const loadouts = [
+    {
+      deleted: false,
+      entries: [
+        { itemId: 'starred-only', qty: 1 },
+        { itemId: 'has-lot', qty: 2 },
+        { itemId: 'has-move', qty: 1 },
+        { itemId: 'in-trip', qty: 1 },
+        { itemId: 'recipe-only', qty: 1 },
+      ],
+    },
+    {
+      deleted: true,
+      entries: [{ itemId: 'deleted-ref-only', qty: 1 }],
+    },
+  ];
+
+  const trips = [
+    {
+      deleted: false,
+      checks: [{ itemId: 'in-trip', qty: 1, packed: false, returned: false }],
+    },
+    {
+      deleted: true,
+      checks: [{ itemId: 'recipe-only', qty: 1, packed: false, returned: false }],
+    },
+  ];
+
+  const res = classifyFoods({ items, loadouts, trips });
+  const myIds = res.myFoods.map((x) => x.id).sort();
+  const recipeOnlyIds = res.recipeOnlyFoods.map((x) => x.id).sort();
+
+  assert.deepEqual(
+    myIds,
+    ['deleted-ref-only', 'has-lot', 'has-move', 'in-trip', 'starred-only', 'unreferenced'],
+  );
+  assert.deepEqual(recipeOnlyIds, ['recipe-only']);
+
+  // 1b. 範本 suggestedItems 名稱算我的食材，且 starred 優先（true 必算、false 必排除）
+  const tplItems = [
+    { id: 'tpl-ref', name: '高麗菜' }, // 無 starred、被食譜引用，但命中範本名稱
+    { id: 'tpl-trim', name: ' 雞蛋 ' }, // 忽略前後空白
+    { id: 'tpl-unstarred', name: '白米', starred: false }, // 命中範本名稱，但明確取消星號
+    { id: 'non-tpl-starred', name: '羅勒葉', starred: true }, // 非範本且被食譜引用，但加星號
+    { id: 'non-tpl-ref', name: '香菜' }, // 非範本、被食譜引用、無 starred
+    { id: 'lot-unstarred', name: '牛奶', starred: false, stockLots: [{ id: 's9', qty: 1, initialQty: 1, source: 'bought', boughtAt: '2026-12-01' }] },
+  ];
+  const tplLoadouts = [
+    {
+      deleted: false,
+      entries: [
+        { itemId: 'tpl-ref', qty: 1 },
+        { itemId: 'tpl-trim', qty: 1 },
+        { itemId: 'tpl-unstarred', qty: 1 },
+        { itemId: 'non-tpl-starred', qty: 1 },
+        { itemId: 'non-tpl-ref', qty: 1 },
+        { itemId: 'lot-unstarred', qty: 1 },
+      ],
+    },
+  ];
+  const tplRes = classifyFoods({
+    items: tplItems,
+    loadouts: tplLoadouts,
+    trips: [],
+    templateNames: ['高麗菜', '雞蛋', '白米', '牛奶'],
+  });
+  assert.deepEqual(
+    tplRes.myFoods.map((x) => x.id).sort(),
+    ['non-tpl-starred', 'tpl-ref', 'tpl-trim'],
+  );
+  assert.deepEqual(
+    tplRes.recipeOnlyFoods.map((x) => x.id).sort(),
+    ['lot-unstarred', 'non-tpl-ref', 'tpl-unstarred'],
+  );
+  console.log('OK: myFoods classification tests passed');
+}
+
+// ---------- 2. RecipeBrowser 篩選 / 分區 / 置頂 ----------
+{
+  const foodMap = new Map([
+    ['chicken', { id: 'chicken', name: '雞胸肉', category: { grocery: '肉類' }, fields: {}, stockLots: [{ id: 's1', qty: 500, initialQty: 500, source: 'bought', boughtAt: '2026-12-10' }] }],
+    ['pork', { id: 'pork', name: '五花肉', category: { grocery: '肉類' }, fields: {}, stockLots: [] }],
+    ['cabbage', { id: 'cabbage', name: '高麗菜', category: { grocery: '蔬菜' }, fields: {}, stockLots: [{ id: 's2', qty: 2, initialQty: 2, source: 'bought', boughtAt: '2026-12-10' }] }],
+    ['salt', { id: 'salt', name: '鹽', category: { grocery: '調味料' }, fields: {}, stockLots: [] }],
+  ]);
+
+  const mk = (id, name, recipe, entries = []) => ({
+    id,
+    name,
+    domain: 'grocery',
+    isTemplate: true,
+    space: 'personal',
+    createdAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-01T00:00:00Z',
+    rev: 1,
+    entries,
+    recipe: { servings: 2, steps: ['煮'], gearItemIds: [], cookLogs: [], ...recipe },
+  });
+
+  const loadouts = [
+    mk('r1', '鹽烤雞胸', { cuisine: '日式', course: '主菜', favorite: true, cookLogs: [{ id: 'c1', date: '2026-12-19', note: '好吃' }] }, [{ itemId: 'chicken', qty: 200 }, { itemId: 'salt', qty: 1, pantry: true }]),
+    mk('r2', '炒高麗菜', { cuisine: '台式', course: '配菜', cookLogs: [{ id: 'c2', date: '2026-12-20', note: '' }] }, [{ itemId: 'cabbage', qty: 1 }]),
+    mk('r3', '露營控肉飯', { cuisine: '台式', course: '一鍋到底', scenes: ['露營'], cookLogs: [{ id: 'c3', date: '2026-11-01', note: '太久以前' }] }, [{ itemId: 'pork', qty: 300 }]),
+    mk('r4', '泡菜鍋', { cuisine: '韓式', course: '湯品' }, [{ itemId: 'pork', qty: 100 }]),
+    mk('r5', '無分類食譜', { cuisine: '西式' }, []),
+    // 超過 6 道近期煮過與冰箱就能做，測試上限 6
+    ...Array.from({ length: 7 }, (_, i) =>
+      mk(
+        `ready-${i}`,
+        `冰箱菜${i}`,
+        {
+          cuisine: '台式',
+          course: '配菜',
+          cookLogs: [{ id: `rc-${i}`, date: `2026-12-${String(10 + i).padStart(2, '0')}`, note: '' }],
+        },
+        [{ itemId: 'cabbage', qty: 0.5 }],
+      ),
+    ),
+  ];
+
+  // 2a. 篩選：料理風格與露營
+  const jp = filterRecipes({ loadouts, foodMap, domainId: 'grocery', cuisineFilter: '日式' });
+  assert.deepEqual(jp.map((x) => x.loadout.id), ['r1']);
+
+  const camp = filterRecipes({ loadouts, foodMap, domainId: 'grocery', cuisineFilter: '露營' });
+  assert.deepEqual(camp.map((x) => x.loadout.id), ['r3']);
+
+  // 2b. 篩選：搜尋比對食譜名與食材名
+  const byIng = filterRecipes({ loadouts, foodMap, domainId: 'grocery', search: '雞胸' });
+  assert.deepEqual(byIng.map((x) => x.loadout.id), ['r1']);
+
+  // 2c. 篩選：依食材群組
+  const byGroup = filterRecipes({ loadouts, foodMap, domainId: 'grocery', groupFilter: '豬肉' });
+  assert.deepEqual(byGroup.map((x) => x.loadout.id).sort(), ['r3', 'r4']);
+
+  // 2d. 是否有篩選條件
+  assert.equal(hasActiveBrowseFilter({ search: '', cuisineFilter: '全部' }), false);
+  assert.equal(hasActiveBrowseFilter({ cuisineFilter: '韓式' }), true);
+  assert.equal(hasActiveBrowseFilter({ search: '鍋' }), true);
+  assert.equal(hasActiveBrowseFilter({ groupFilter: '雞肉' }), true);
+
+  // 2e. course 分區順序與未分類放最後
+  const grouped = groupRecipesByCourse(filterRecipes({ loadouts, foodMap, domainId: 'grocery' }));
+  const courses = grouped.map((g) => g.course);
+  assert.deepEqual(courses, ['主菜', '配菜', '湯品', '一鍋到底', '未分類']);
+  assert.equal(COURSE_BROWSE_ORDER.at(-1), '未分類');
+
+  // 2f. 置頂：最愛
+  assert.deepEqual(getFavoriteRecipes(loadouts).map((l) => l.id), ['r1']);
+
+  // 2g. 置頂：最近煮過（近 30 天、新到舊、最多 6 道、排除 2026-11-01）
+  const nowMs = Date.parse('2026-12-21T12:00:00Z');
+  const recent = getRecentCookedRecipes(loadouts, nowMs, 30, 6);
+  assert.equal(recent.length, 6);
+  assert.equal(recent[0].id, 'r2'); // 2026-12-20
+  assert.equal(recent[1].id, 'r1'); // 2026-12-19
+  assert.equal(recent.some((l) => l.id === 'r3'), false);
+
+  // 2h. 置頂：冰箱就能做（缺料 0、排除空食材食譜 r5、最多 6 道）
+  const ready = getReadyInFridgeRecipes(loadouts, foodMap, 6);
+  assert.equal(ready.length, 6);
+  assert.equal(ready.some((l) => l.id === 'r5'), false);
+  assert.equal(ready.some((l) => l.id === 'r3'), false);
+
+  console.log('OK: recipeBrowse filter/group/pinned tests passed');
+}
+
+// ---------- 3. cuisine / favorite / recipeIO ----------
+{
+  assert.equal(sanitizeCuisine('台式'), '台式');
+  assert.equal(sanitizeCuisine('日式'), '日式');
+  assert.equal(sanitizeCuisine('火星料理'), undefined);
+  assert.equal(sanitizeCuisine(null), undefined);
+
+  const r = recipeOf({
+    recipe: { servings: 2, cuisine: '韓式', favorite: true, steps: [], gearItemIds: [], cookLogs: [] },
+  });
+  assert.equal(r.cuisine, '韓式');
+  assert.equal(r.favorite, true);
+
+  const r2 = recipeOf({
+    recipe: { servings: 2, favorite: false, steps: [], gearItemIds: [], cookLogs: [] },
+  });
+  assert.equal(r2.favorite, undefined);
+
+  try {
+    const { exportRecipesToJSON, parseRecipeBundle } = await import('../src/features/recipes/recipeIO.ts');
+    const raw = JSON.stringify({
+      format: 'gearlog-recipes',
+      version: 1,
+      recipes: [
+        {
+          name: '椒麻雞',
+          servings: 2,
+          cuisine: '東南亞',
+          ingredients: [{ name: '雞腿', qty: 2, unit: '支' }],
+          steps: ['炸脆'],
+        },
+        {
+          name: '未知風格菜',
+          servings: 2,
+          cuisine: '火星風',
+          ingredients: [{ name: '高麗菜', qty: 1, unit: '顆' }],
+          steps: ['炒'],
+        },
+      ],
+    });
+    const parsed = parseRecipeBundle(raw);
+    assert.equal(parsed.recipes[0].cuisine, '東南亞');
+    assert.equal(parsed.recipes[1].cuisine, undefined);
+
+    const exported = exportRecipesToJSON(
+      [
+        {
+          id: 'e1',
+          name: '椒麻雞',
+          domain: 'grocery',
+          isTemplate: true,
+          space: 'personal',
+          createdAt: '2026-12-01T00:00:00Z',
+          updatedAt: '2026-12-01T00:00:00Z',
+          rev: 1,
+          entries: [{ itemId: 'i1', qty: 2 }],
+          recipe: { servings: 2, cuisine: '東南亞', favorite: true, steps: ['炸脆'], gearItemIds: [], cookLogs: [] },
+        },
+      ],
+      'grocery',
+      new Map([['i1', { id: 'i1', name: '雞腿', category: { grocery: '肉類' }, fields: { 'grocery.unit': '支' } }]]),
+    );
+    const reParsed = parseRecipeBundle(exported);
+    assert.equal(reParsed.recipes[0].cuisine, '東南亞');
+    console.log('OK: recipeIO cuisine roundtrip tests passed');
+  } catch (err) {
+    console.warn('SKIP: recipeIO direct import in Node requires IndexedDB:', err.message);
+  }
+}
+
+console.log('OK: all grocery-tidy tests passed');

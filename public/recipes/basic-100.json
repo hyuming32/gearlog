@@ -15,6 +15,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -136,6 +137,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -249,6 +251,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0.5,
         "veg": 0.5,
@@ -375,6 +378,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -504,6 +508,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -631,6 +636,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -751,6 +757,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -869,6 +876,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -981,6 +989,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -1122,6 +1131,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -1213,6 +1223,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -1292,6 +1303,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -1410,6 +1422,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -1517,6 +1530,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 1.5,
         "veg": 1,
@@ -1652,6 +1666,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -1741,6 +1756,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -1861,6 +1877,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -1972,6 +1989,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -2077,6 +2095,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -2149,6 +2168,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -2228,6 +2248,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -2341,6 +2362,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -2453,6 +2475,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -2558,6 +2581,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -2669,6 +2693,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -2763,6 +2788,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -2875,6 +2901,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -2973,6 +3000,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 1,
         "veg": 1,
@@ -3098,6 +3126,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -3222,6 +3251,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -3340,6 +3370,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -3452,6 +3483,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -3538,6 +3570,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -3665,6 +3698,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -3744,6 +3778,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -3822,6 +3857,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -3906,6 +3942,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -3993,6 +4030,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -4086,6 +4124,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -4163,6 +4202,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -4239,6 +4279,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -4325,6 +4366,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -4404,6 +4446,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -4502,6 +4545,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -4619,6 +4663,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -4720,6 +4765,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -4832,6 +4878,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -4930,6 +4977,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -5025,6 +5073,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -5122,6 +5171,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -5223,6 +5273,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -5315,6 +5366,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -5417,6 +5469,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -5516,6 +5569,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -5614,6 +5668,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -5700,6 +5755,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1,
         "veg": 0.5,
@@ -5799,6 +5855,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -5901,6 +5958,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0.5,
         "veg": 0.5,
@@ -6046,6 +6104,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -6147,6 +6206,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -6249,6 +6309,7 @@
         "碳水補體力"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 6,
         "veg": 0.5,
@@ -6350,6 +6411,7 @@
         "蛋白質增肌"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 6,
         "veg": 0.5,
@@ -6466,6 +6528,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3.5,
         "veg": 2,
@@ -6590,6 +6653,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 3.5,
         "veg": 2,
@@ -6717,6 +6781,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 4,
         "veg": 1,
@@ -6831,6 +6896,7 @@
         "碳水補體力"
       ],
       "course": "一鍋到底",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 4,
         "veg": 0.5,
@@ -6937,6 +7003,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 4.5,
         "veg": 0,
@@ -7050,6 +7117,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 5.5,
         "veg": 1,
@@ -7181,6 +7249,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 6,
         "veg": 0.5,
@@ -7313,6 +7382,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 6,
         "veg": 1,
@@ -7437,6 +7507,7 @@
         "蛋白質增肌"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3,
         "veg": 1,
@@ -7532,6 +7603,7 @@
         "蛋白質增肌"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3,
         "veg": 0,
@@ -7626,6 +7698,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3,
         "veg": 1.5,
@@ -7765,6 +7838,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 6,
         "veg": 1,
@@ -7887,6 +7961,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 1.5,
@@ -8026,6 +8101,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -8123,6 +8199,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -8214,6 +8291,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -8317,6 +8395,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 0,
@@ -8396,6 +8475,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -8476,6 +8556,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 0,
@@ -8556,6 +8637,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2.5,
         "veg": 0.5,
@@ -8660,6 +8742,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -8766,6 +8849,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -8854,6 +8938,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 0,
@@ -8944,6 +9029,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 1,
         "veg": 1,
@@ -9073,6 +9159,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -9189,6 +9276,7 @@
         "膳食纖維"
       ],
       "course": "點心",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -9270,6 +9358,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 2.5,
@@ -9404,6 +9493,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1.5,
         "veg": 2,
@@ -9544,6 +9634,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 2.5,
         "veg": 1,
@@ -9679,6 +9770,7 @@
         "好下飯料理"
       ],
       "course": "點心",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -9743,6 +9835,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -9853,6 +9946,7 @@
         "清爽無負擔"
       ],
       "course": "點心",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -9927,6 +10021,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 2.5,
@@ -10075,6 +10170,7 @@
         "清爽無負擔"
       ],
       "course": "飲品",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -10157,6 +10253,7 @@
         "清爽無負擔"
       ],
       "course": "點心",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1,
         "veg": 0,
@@ -10235,6 +10332,7 @@
         "清爽無負擔"
       ],
       "course": "飲品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -10317,6 +10415,7 @@
         "碳水補體力"
       ],
       "course": "點心",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -10400,6 +10499,7 @@
         "清爽無負擔"
       ],
       "course": "飲品",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -10474,6 +10574,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -10588,6 +10689,7 @@
         "膳食纖維"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -10716,6 +10818,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 2,
@@ -10850,6 +10953,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -10955,6 +11059,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -11081,6 +11186,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -11178,6 +11284,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -11284,6 +11391,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -11405,6 +11513,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -11523,6 +11632,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0.5,
         "veg": 0,
@@ -11635,6 +11745,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0.5,
         "veg": 0,
@@ -11752,6 +11863,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -11865,6 +11977,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0.5,
         "veg": 0,
@@ -11963,6 +12076,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -12082,6 +12196,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -12208,6 +12323,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -12319,6 +12435,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -12417,6 +12534,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 2.5,
@@ -12543,6 +12661,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -12627,6 +12746,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -12740,6 +12860,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -12828,6 +12949,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -12939,6 +13061,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -13049,6 +13172,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -13173,6 +13297,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -13255,6 +13380,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -13359,6 +13485,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -13457,6 +13584,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -13559,6 +13687,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -13669,6 +13798,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -13766,6 +13896,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 1,
         "veg": 0.5,
@@ -13854,6 +13985,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -13971,6 +14103,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -14074,6 +14207,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 6,
         "veg": 0,
@@ -14195,6 +14329,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3.5,
         "veg": 1.5,
@@ -14315,6 +14450,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3,
         "veg": 1.5,
@@ -14468,6 +14604,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 5,
         "veg": 1.5,
@@ -14573,6 +14710,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 5,
         "veg": 1,
@@ -14712,6 +14850,7 @@
         "清爽無負擔"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 5.5,
         "veg": 0,
@@ -14786,6 +14925,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "其他",
       "nutrition": {
         "grains": 2,
         "veg": 1.5,
@@ -14929,6 +15069,7 @@
         "碳水補體力"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -14999,6 +15140,7 @@
         "膳食纖維"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -15075,6 +15217,7 @@
         "膳食纖維"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -15146,6 +15289,7 @@
         "膳食纖維"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -15232,6 +15376,7 @@
         "膳食纖維"
       ],
       "course": "早餐",
+      "cuisine": "其他",
       "hotpot": true,
       "nutrition": {
         "grains": 1.5,
@@ -15316,6 +15461,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "日式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -15415,6 +15561,7 @@
         "膳食纖維"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -15519,6 +15666,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -15623,6 +15771,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -15737,6 +15886,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -15843,6 +15993,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -15941,6 +16092,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -16054,6 +16206,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -16172,6 +16325,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -16290,6 +16444,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -16401,6 +16556,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -16496,6 +16652,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -16592,6 +16749,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -16727,6 +16885,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -16839,6 +16998,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -16974,6 +17134,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -17092,6 +17253,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17179,6 +17341,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17260,6 +17423,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17341,6 +17505,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17422,6 +17587,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17503,6 +17669,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17591,6 +17758,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -17674,6 +17842,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -17764,6 +17933,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17875,6 +18045,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -17964,6 +18135,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -18075,6 +18247,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -18170,6 +18343,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -18244,6 +18418,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -18332,6 +18507,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 1,
         "veg": 0.5,
@@ -18421,6 +18597,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -18510,6 +18687,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -18613,6 +18791,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -18715,6 +18894,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -18831,6 +19011,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -18920,6 +19101,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1,
         "veg": 0.5,
@@ -19022,6 +19204,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -19119,6 +19302,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -19228,6 +19412,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2,
         "veg": 1,
@@ -19336,6 +19521,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 0,
@@ -19446,6 +19632,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 1,
@@ -19554,6 +19741,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -19638,6 +19826,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "其他",
       "nutrition": {
         "grains": 2.5,
         "veg": 0,
@@ -19721,6 +19910,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 2.5,
         "veg": 0,
@@ -19800,6 +19990,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "台式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -19924,6 +20115,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "hotpot": true,
       "nutrition": {
         "grains": 2,
@@ -20049,6 +20241,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 6,
         "veg": 0.5,
@@ -20180,6 +20373,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "其他",
       "nutrition": {
         "grains": 5,
         "veg": 1,
@@ -20304,6 +20498,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -20435,6 +20630,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 5,
         "veg": 1.5,
@@ -20548,6 +20744,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3.5,
         "veg": 1.5,
@@ -20672,6 +20869,7 @@
         "膳食纖維"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -20749,6 +20947,7 @@
         "膳食纖維"
       ],
       "course": "主食",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3,
         "veg": 0,
@@ -20819,6 +21018,7 @@
         "清爽無負擔"
       ],
       "course": "主食",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 4,
         "veg": 0.5,
@@ -20928,6 +21128,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -21016,6 +21217,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -21129,6 +21331,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -21225,6 +21428,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -21356,6 +21560,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -21441,6 +21646,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -21537,6 +21743,7 @@
         "膳食纖維"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 2,
         "veg": 1.5,
@@ -21676,6 +21883,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -21783,6 +21991,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -21894,6 +22103,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0.5,
         "veg": 1.5,
@@ -22034,6 +22244,7 @@
         "膳食纖維"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 2,
         "veg": 0.5,
@@ -22155,6 +22366,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -22279,6 +22491,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0.5,
         "veg": 1.5,
@@ -22384,6 +22597,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -22487,6 +22701,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -22584,6 +22799,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "日式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -22737,6 +22953,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "日式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -22884,6 +23101,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "日式",
       "hotpot": true,
       "nutrition": {
         "grains": 0.5,
@@ -23030,6 +23248,7 @@
         "膳食纖維"
       ],
       "course": "湯品",
+      "cuisine": "日式",
       "hotpot": true,
       "nutrition": {
         "grains": 1,
@@ -23182,6 +23401,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 6,
         "veg": 0.5,
@@ -23322,6 +23542,7 @@
         "蛋白質增肌"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 3.5,
         "veg": 2,
@@ -23462,6 +23683,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 3.5,
         "veg": 0.5,
@@ -23593,6 +23815,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 5,
         "veg": 1,
@@ -23740,6 +23963,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -23832,6 +24056,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -23933,6 +24158,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -24030,6 +24256,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -24163,6 +24390,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 1.5,
         "veg": 1,
@@ -24308,6 +24536,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -24428,6 +24657,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 2,
         "veg": 1.5,
@@ -24561,6 +24791,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -24675,6 +24906,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -24805,6 +25037,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -24924,6 +25157,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -25071,6 +25305,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -25167,6 +25402,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -25256,6 +25492,7 @@
         "好下飯料理"
       ],
       "course": "配菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0.5,
         "veg": 0.5,
@@ -25374,6 +25611,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -25476,6 +25714,7 @@
         "碳水補體力"
       ],
       "course": "配菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 2,
         "veg": 0.5,
@@ -25577,6 +25816,7 @@
         "蛋白質增肌"
       ],
       "course": "配菜",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 2,
         "veg": 1,
@@ -25729,6 +25969,7 @@
         "好下飯料理"
       ],
       "course": "湯品",
+      "cuisine": "韓式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -25874,6 +26115,7 @@
         "好下飯料理"
       ],
       "course": "湯品",
+      "cuisine": "韓式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -26019,6 +26261,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "韓式",
       "hotpot": true,
       "nutrition": {
         "grains": 1,
@@ -26145,6 +26388,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "韓式",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -26243,6 +26487,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 6,
         "veg": 2,
@@ -26403,6 +26648,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 2.5,
         "veg": 2,
@@ -26557,6 +26803,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 3.5,
         "veg": 1,
@@ -26681,6 +26928,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 4.5,
         "veg": 1,
@@ -26829,6 +27077,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 4,
         "veg": 1,
@@ -26961,6 +27210,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "韓式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -27070,6 +27320,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2.5,
         "veg": 1,
@@ -27221,6 +27472,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 3,
         "veg": 0,
@@ -27335,6 +27587,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -27451,6 +27704,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -27559,6 +27813,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 1,
@@ -27687,6 +27942,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0.5,
@@ -27810,6 +28066,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -27932,6 +28189,7 @@
         "膳食纖維"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1.5,
         "veg": 1,
@@ -28083,6 +28341,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0.5,
@@ -28209,6 +28468,7 @@
         "清爽無負擔"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -28315,6 +28575,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -28424,6 +28685,7 @@
         "蛋白質增肌"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -28521,6 +28783,7 @@
         "膳食纖維"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -28646,6 +28909,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0.5,
         "veg": 1.5,
@@ -28776,6 +29040,7 @@
         "蛋白質增肌"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -28880,6 +29145,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0.5,
         "veg": 1,
@@ -29019,6 +29285,7 @@
         "膳食纖維"
       ],
       "course": "一鍋到底",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 4.5,
         "veg": 1.5,
@@ -29178,6 +29445,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 4,
         "veg": 2,
@@ -29324,6 +29592,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0.5,
         "veg": 1,
@@ -29455,6 +29724,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "西式",
       "hotpot": true,
       "nutrition": {
         "grains": 0.5,
@@ -29601,6 +29871,7 @@
         "膳食纖維"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1,
         "veg": 1.5,
@@ -29717,6 +29988,7 @@
         "蛋白質增肌"
       ],
       "course": "一鍋到底",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 4,
         "veg": 0.5,
@@ -29834,6 +30106,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -29980,6 +30253,7 @@
         "清爽無負擔"
       ],
       "course": "湯品",
+      "cuisine": "東南亞",
       "hotpot": true,
       "nutrition": {
         "grains": 0,
@@ -30119,6 +30393,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0.5,
         "veg": 0,
@@ -30256,6 +30531,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -30380,6 +30656,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 3.5,
         "veg": 1.5,
@@ -30532,6 +30809,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 1,
         "veg": 1.5,
@@ -30683,6 +30961,7 @@
         "蛋白質增肌"
       ],
       "course": "一鍋到底",
+      "cuisine": "東南亞",
       "hotpot": true,
       "nutrition": {
         "grains": 2.5,
@@ -30843,6 +31122,7 @@
         "清爽無負擔"
       ],
       "course": "一鍋到底",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 4.5,
         "veg": 0.5,
@@ -30992,6 +31272,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 6,
         "veg": 1,
@@ -31145,6 +31426,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -31264,6 +31546,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 1,
         "veg": 1,
@@ -31400,6 +31683,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 1,
@@ -31490,6 +31774,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "東南亞",
       "nutrition": {
         "grains": 0,
         "veg": 0.5,
@@ -31599,6 +31884,7 @@
         "膳食纖維"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1.5,
         "veg": 1.5,
@@ -31724,6 +32010,7 @@
         "碳水補體力"
       ],
       "course": "主食",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 4,
         "veg": 0,
@@ -31817,6 +32104,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 2.5,
@@ -31940,6 +32228,7 @@
         "碳水補體力"
       ],
       "course": "點心",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -32042,6 +32331,7 @@
         "碳水補體力"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0.5,
@@ -32160,6 +32450,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -32252,6 +32543,7 @@
         "碳水補體力"
       ],
       "course": "點心",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -32330,6 +32622,7 @@
         "蛋白質增肌"
       ],
       "course": "早餐",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -32436,6 +32729,7 @@
         "清爽無負擔"
       ],
       "course": "主菜",
+      "cuisine": "日式",
       "nutrition": {
         "grains": 0,
         "veg": 0,
@@ -32514,6 +32808,7 @@
         "清爽無負擔"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 0,
         "veg": 2,
@@ -32631,6 +32926,7 @@
         "膳食纖維"
       ],
       "course": "配菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -32723,6 +33019,7 @@
         "碳水補體力"
       ],
       "course": "點心",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 2,
         "veg": 0,
@@ -32800,6 +33097,7 @@
         "蛋白質增肌"
       ],
       "course": "主菜",
+      "cuisine": "西式",
       "nutrition": {
         "grains": 1,
         "veg": 0,
@@ -32909,6 +33207,7 @@
         "好下飯料理"
       ],
       "course": "主菜",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 0,
         "veg": 1.5,
@@ -33040,6 +33339,7 @@
         "好下飯料理"
       ],
       "course": "一鍋到底",
+      "cuisine": "台式",
       "nutrition": {
         "grains": 3,
         "veg": 1.5,

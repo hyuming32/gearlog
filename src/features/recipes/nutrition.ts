@@ -1,4 +1,4 @@
-import type { Course, MealTag, NutritionServings } from '@/db/types';
+import type { Course, Cuisine, MealTag, NutritionServings } from '@/db/types';
 
 export const MEAL_TAGS: readonly MealTag[] = [
   '蛋白質增肌',
@@ -17,6 +17,15 @@ export const COURSES: readonly Course[] = [
   '早餐',
   '點心',
   '飲品',
+] as const;
+
+export const CUISINES: readonly Cuisine[] = [
+  '台式',
+  '日式',
+  '韓式',
+  '西式',
+  '東南亞',
+  '其他',
 ] as const;
 
 /** 標籤顯示設定（圖示與配色） */
@@ -68,6 +77,7 @@ export const MEAL_TARGETS = {
 
 const MEAL_TAG_SET = new Set<string>(MEAL_TAGS);
 const COURSE_SET = new Set<string>(COURSES);
+const CUISINE_SET = new Set<string>(CUISINES);
 
 export function isMealTag(value: unknown): value is MealTag {
   return typeof value === 'string' && MEAL_TAG_SET.has(value);
@@ -75,6 +85,10 @@ export function isMealTag(value: unknown): value is MealTag {
 
 export function isCourse(value: unknown): value is Course {
   return typeof value === 'string' && COURSE_SET.has(value);
+}
+
+export function isCuisine(value: unknown): value is Cuisine {
+  return typeof value === 'string' && CUISINE_SET.has(value);
 }
 
 /** 清理並驗證標籤陣列（丟掉未知標籤並去重複） */
@@ -90,6 +104,11 @@ export function sanitizeMealTags(raw: unknown): MealTag[] | undefined {
 /** 清理並驗證菜色類別 */
 export function sanitizeCourse(raw: unknown): Course | undefined {
   return isCourse(raw) ? raw : undefined;
+}
+
+/** 清理並驗證料理風格 */
+export function sanitizeCuisine(raw: unknown): Cuisine | undefined {
+  return isCuisine(raw) ? raw : undefined;
 }
 
 /** 清理並驗證六大類營養份數（數字非負；若傳入非物件則回傳 undefined） */

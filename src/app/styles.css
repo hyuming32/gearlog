@@ -25,7 +25,7 @@ input, select, textarea { border: 1px solid var(--line); border-radius: 8px; pad
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
 .brand { color: var(--accent); }
 .content { flex: 1; padding: 14px; padding-bottom: 80px; max-width: 900px; width: 100%; margin: 0 auto; }
-.tabbar { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: flex; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .tab { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0; font-size: .8rem; color: var(--muted); text-decoration: none; }
 .tab.active { color: var(--accent); font-weight: 600; }
 
@@ -206,3 +206,29 @@ button.cancel-btn:hover { background: #dcd8cb; }
 .weekplan-dish { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .weekplan-dish-name { flex: 1; min-width: 0; border: none; background: transparent; padding: 4px 2px; text-align: left; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .weekplan-action-btn { font-size: .75rem; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+
+/* 星號按鈕（食譜最愛／我的食材） */
+.star-btn { border: none; background: transparent; padding: 2px 6px; font-size: 1.15rem; line-height: 1; color: #b5b2a8; flex-shrink: 0; border-radius: 999px; }
+.star-btn.starred { color: #d99b00; }
+.star-btn:hover { background: rgba(0, 0, 0, .04); }
+
+/* RecipeBrowser 精簡卡片與分區 */
+.recipe-card-compact { padding: 10px 12px; }
+.recipe-card-picked { border-color: var(--accent); background: #f2f8f5; box-shadow: 0 0 0 1px var(--accent); }
+.recipe-pick-indicator { color: var(--accent); }
+.recipe-course-toggle { width: 100%; display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 1rem; color: var(--ink); }
+.recipe-browser-has-bar { padding-bottom: 84px; }
+
+/* 勾選食譜模式的底部固定小欄（位於底部導覽列上方） */
+.pick-bottom-bar { position: fixed; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); z-index: 15; padding: 8px 12px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(0, 0, 0, .06); }
+.pick-bottom-inner { max-width: 900px; margin: 0 auto; }
+.pick-bottom-drawer { padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.pick-summary-btn { border: none; background: transparent; padding: 6px 4px; text-align: left; flex: 1; min-width: 0; }
+.pick-summary-btn:disabled { opacity: .55; cursor: default; }
+
+/* 採買頁：新的採買清單三入口 */
+.new-list-actions { display: grid; gap: 10px; }
+.new-list-btn { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.new-list-btn:hover { border-color: var(--accent); background: #f4f8f6; }
+.new-list-btn-title { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+.new-list-btn-desc { font-size: .84rem; line-height: 1.35; }

@@ -12,6 +12,9 @@ import { QtyStepper } from '@/features/loadouts/LoadoutsPage';
 import { useDomain } from '@/app/DomainContext';
 import { SUPERMARKET_CATEGORY_ORDER } from '@/features/recipes/nutrition';
 import { fmtQty, recipeAdds, recipeOf } from '@/features/recipes/recipe';
+import { RecipeBrowser, type RecipeBrowserSelection } from '@/features/recipes/RecipeBrowser';
+import type { WeekPlanState } from '@/features/recipes/weekPlan';
+import { createWeekPlanShoppingList } from '@/features/recipes/weekPlanShopping';
 import { fmtPackLabel, packsNeeded, packsOf, selectedPackOf, unitOf } from '@/features/recipes/pack';
 import { addLot, buyInQty, stockOf } from '@/features/stock/stock';
 import { tripToText } from './exportText';
@@ -38,12 +41,11 @@ export function mergeChecks(checks: TripCheck[], adds: { itemId: string; qty: nu
   return next;
 }
 
-/** 開新的採買清單：可以勾好幾份食譜並調整人數合成一張，也可以開空白清單再自己加 */
+/** 開新的採買清單：三個大入口（從一週菜單產生、挑幾道食譜、空白清單） */
 export function NewShoppingList({ domain, menus }: { domain: DomainConfig; menus: Loadout[] }) {
   const nav = useNavigate();
-  const [picked, setPicked] = useState<string[]>([]);
-  const [servingsMap, setServingsMap] = useState<Record<string, number>>({});
-  const [name, setName] = useState('');
+  const [pickingRecipes, setPickingRecipes] = useState(false);
+  const [busy, setBusy] = useState(false);
   const foods =
     useLiveQuery(
       () =>
@@ -56,97 +58,153 @@ export function NewShoppingList({ domain, menus }: { domain: DomainConfig; menus
     ) ?? [];
   const itemMap = useMemo(() => new Map(foods.map((f) => [f.id, f])), [foods]);
 
-  const getServings = (m: Loadout) => servingsMap[m.id] ?? recipeOf(m).servings;
-  const setServings = (id: string, n: number) =>
-    setServingsMap((prev) => ({ ...prev, [id]: Math.max(1, n) }));
+  const savedWeekPlan = useLiveQuery(
+    async () => {
+      const row = await db.settings.get(`weekPlan:${domain.id}`);
+      const val = row?.value as Partial<WeekPlanState> | undefined;
+      if (val?.config && Array.isArray(val.days) && val.days.length > 0) {
+        return val as WeekPlanState;
+      }
+      return null;
+    },
+    [domain.id],
+  );
 
-  const previewChecks = useMemo(() => {
-    const chosen = menus.filter((m) => picked.includes(m.id));
-    return chosen.reduce<TripCheck[]>(
-      (acc, m) => mergeChecks(acc, recipeAdds(m, getServings(m), itemMap)),
-      [],
-    );
-  }, [menus, picked, servingsMap, itemMap]);
-
-  const create = async () => {
-    const chosen = menus.filter((m) => picked.includes(m.id));
-    const recipes = chosen.map((m) => ({ loadoutId: m.id, servings: getServings(m) }));
-    const checks = chosen.reduce<TripCheck[]>(
-      (acc, m) => mergeChecks(acc, recipeAdds(m, getServings(m), itemMap)),
-      [],
-    );
-    const t = await tripsRepo.add({
-      name: name.trim() || (chosen.length ? `${chosen.map((m) => m.name).join(' + ')} 採買` : `採買清單 ${todayStr()}`),
-      domain: domain.id,
-      ...(chosen.length === 1 ? { loadoutId: chosen[0].id } : {}),
-      ...(recipes.length > 0 ? { recipes } : {}),
-      startDate: todayStr(),
-      phase: 'packing',
-      checks,
-      review: { redundantItemIds: [], missingNotes: [] },
-      photoIds: [],
-    });
-    nav(`/checklist/${t.id}`);
+  const createEmptyList = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const t = await tripsRepo.add({
+        name: `採買清單 ${todayStr()}`,
+        domain: domain.id,
+        startDate: todayStr(),
+        phase: 'packing',
+        checks: [],
+        review: { redundantItemIds: [], missingNotes: [] },
+        photoIds: [],
+      });
+      nav(`/checklist/${t.id}`);
+    } finally {
+      setBusy(false);
+    }
   };
+
+  const createFromWeekPlan = async () => {
+    if (busy) return;
+    if (!savedWeekPlan || savedWeekPlan.days.length === 0) {
+      nav('/loadouts?tab=weekplan');
+      return;
+    }
+    setBusy(true);
+    try {
+      const t = await createWeekPlanShoppingList({
+        domain,
+        config: savedWeekPlan.config,
+        days: savedWeekPlan.days,
+        loadouts: menus,
+        foods,
+        foodMap: itemMap,
+      });
+      nav(`/checklist/${t.id}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const createFromPicked = async (selections: RecipeBrowserSelection[], listName: string) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const recipes = selections.map((s) => ({ loadoutId: s.loadout.id, servings: s.servings }));
+      const checks = selections.reduce<TripCheck[]>(
+        (acc, s) => mergeChecks(acc, recipeAdds(s.loadout, s.servings, itemMap)),
+        [],
+      );
+      const t = await tripsRepo.add({
+        name:
+          listName.trim() ||
+          (selections.length
+            ? `${selections.map((s) => s.loadout.name).join(' + ')} 採買`
+            : `採買清單 ${todayStr()}`),
+        domain: domain.id,
+        ...(selections.length === 1 ? { loadoutId: selections[0].loadout.id } : {}),
+        ...(recipes.length > 0 ? { recipes } : {}),
+        startDate: todayStr(),
+        phase: 'packing',
+        checks,
+        review: { redundantItemIds: [], missingNotes: [] },
+        photoIds: [],
+      });
+      nav(`/checklist/${t.id}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (pickingRecipes) {
+    return (
+      <>
+        <div className="card row spread">
+          <button type="button" onClick={() => setPickingRecipes(false)}>
+            ← 返回
+          </button>
+          <strong>📖 挑幾道食譜開清單</strong>
+        </div>
+        <RecipeBrowser
+          domain={domain}
+          loadouts={menus}
+          foodMap={itemMap}
+          mode="pick"
+          onConfirmPick={(selections, listName) => void createFromPicked(selections, listName)}
+        />
+      </>
+    );
+  }
+
+  const hasSavedPlan = Boolean(savedWeekPlan && savedWeekPlan.days.length > 0);
 
   return (
     <div className="card form">
       <strong>{domain.icon} 新的採買清單</strong>
-      <div className="muted">勾選要煮的食譜（可複選，可調整人數，同樣的食材會自動換算並合併數量），或直接開空白清單。</div>
-      <div className="row">
-        {menus.length === 0 && <span className="muted">還沒有食譜，可到「食譜」建立。</span>}
-        {menus.map((m) => {
-          const checked = picked.includes(m.id);
-          const sv = getServings(m);
-          return (
-            <div key={m.id} className="row" style={{ gap: 4 }}>
-              <label className="check-chip">
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => {
-                    if (!checked && servingsMap[m.id] === undefined) {
-                      setServings(m.id, recipeOf(m).servings);
-                    }
-                    setPicked((p) => (p.includes(m.id) ? p.filter((x) => x !== m.id) : [...p, m.id]));
-                  }}
-                />
-                {m.name}（{m.entries.filter((e) => e.itemId).length}）
-              </label>
-              {checked && (
-                <span className="qty-stepper" aria-label={`${m.name} 人數`}>
-                  <button type="button" disabled={sv <= 1} onClick={() => setServings(m.id, sv - 1)}>−</button>
-                  <span style={{ minWidth: '2.8em' }}>{sv}人</span>
-                  <button type="button" onClick={() => setServings(m.id, sv + 1)}>＋</button>
-                </span>
-              )}
-            </div>
-          );
-        })}
+      <div className="new-list-actions">
+        <button
+          type="button"
+          className="new-list-btn"
+          disabled={busy}
+          onClick={() => void createFromWeekPlan()}
+        >
+          <span className="new-list-btn-title">📅 從一週菜單產生</span>
+          <span className="new-list-btn-desc muted">
+            {hasSavedPlan
+              ? `直接用已存的 ${savedWeekPlan!.config.days} 天菜單合併整週採買`
+              : '尚未建立菜單，前往一週菜單排好再產生'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="new-list-btn"
+          disabled={busy}
+          onClick={() => setPickingRecipes(true)}
+        >
+          <span className="new-list-btn-title">📖 挑幾道食譜</span>
+          <span className="new-list-btn-desc muted">
+            依風格、食材或最愛勾選食譜，調整人數並自動合併食材
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="new-list-btn"
+          disabled={busy}
+          onClick={() => void createEmptyList()}
+        >
+          <span className="new-list-btn-title">📝 空白清單</span>
+          <span className="new-list-btn-desc muted">
+            直接建立空白採買清單，想到什麼再自己加
+          </span>
+        </button>
       </div>
-      <div className="row">
-        <input style={{ flex: 1 }} placeholder="清單名稱（可不填）" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="primary" onClick={create}>{picked.length ? `用 ${picked.length} 份食譜開清單` : '開空白清單'}</button>
-      </div>
-      {previewChecks.length > 0 && (
-        <div style={{ borderTop: '1px solid var(--line)', paddingTop: 8 }}>
-          <div className="muted" style={{ marginBottom: 6 }}>預計加入食材（預設不自動標記，冰箱夠用會提示）</div>
-          <div className="row" style={{ gap: 6 }}>
-            {previewChecks.map((c) => {
-              const it = itemMap.get(c.itemId);
-              const unit = unitOf(it, domain.id);
-              const have = stockOf(it);
-              const enough = have > 0 && have + 1e-9 >= c.qty;
-              return (
-                <span key={c.itemId} className={`chip ${enough ? 'stock-enough-chip' : ''}`}>
-                  {it?.name ?? '食材'} {fmtQty(c.qty)}{unit ? ` ${unit}` : ''}
-                  {enough && ` · 冰箱夠用（有 ${fmtQty(have)}）`}
-                </span>
-              );
-            })}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

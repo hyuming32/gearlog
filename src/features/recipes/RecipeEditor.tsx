@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { loadoutsRepo } from '@/db/repo';
-import type { Course, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings } from '@/db/types';
+import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings } from '@/db/types';
 import { groupByCategory } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
 import { QuickAddFood } from '@/components/QuickAddFood';
-import { COURSES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, SIX_GROUPS } from './nutrition';
+import { COURSES, CUISINES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, SIX_GROUPS } from './nutrition';
 import { DEFAULT_SCENES, recipeOf } from './recipe';
 
 interface RecipeEditorProps {
@@ -216,7 +216,7 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
         </label>
 
         <div className="row" style={{ alignItems: 'flex-end', gap: 12 }}>
-          <label style={{ flex: 1, minWidth: 160 }}>
+          <label style={{ flex: 1, minWidth: 140 }}>
             菜色類別（一週菜單用）
             <select
               value={recipe.course ?? ''}
@@ -226,6 +226,20 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
             >
               <option value="">未指定</option>
               {COURSES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label style={{ flex: 1, minWidth: 120 }}>
+            料理風格
+            <select
+              value={recipe.cuisine ?? ''}
+              onChange={(e) =>
+                updateRecipe({ cuisine: e.target.value ? (e.target.value as Cuisine) : undefined })
+              }
+            >
+              <option value="">未指定</option>
+              {CUISINES.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>

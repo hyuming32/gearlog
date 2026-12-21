@@ -1,9 +1,9 @@
 import { db } from '@/db/db';
 import { domainsRepo, itemsRepo, loadoutsRepo } from '@/db/repo';
-import type { Course, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings, PackOption, PackOptionJSON, PackSpec, RecipeInfo } from '@/db/types';
+import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings, PackOption, PackOptionJSON, PackSpec, RecipeInfo } from '@/db/types';
 import { isShopping, isWishlist } from '@/lib/domainKind';
 import { newId } from '@/lib/id';
-import { sanitizeCourse, sanitizeMealTags, sanitizeNutrition } from './nutrition';
+import { sanitizeCourse, sanitizeCuisine, sanitizeMealTags, sanitizeNutrition } from './nutrition';
 import { defaultPackOf, packIdentityKey, packsOf } from './pack';
 import { recipeOf } from './recipe';
 
@@ -31,6 +31,7 @@ export interface RecipeEntryJSON {
   scenes?: string[];
   tags?: MealTag[];
   course?: Course;
+  cuisine?: Cuisine;
   hotpot?: boolean;
   nutrition?: NutritionServings;
   gear?: string[];
@@ -163,6 +164,7 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
         : undefined;
     const tags = sanitizeMealTags(r.tags);
     const course = sanitizeCourse(r.course);
+    const cuisine = sanitizeCuisine(r.cuisine);
     const hotpot = r.hotpot === true ? true : undefined;
     const nutrition = sanitizeNutrition(r.nutrition);
     const gear =
@@ -223,6 +225,7 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
       ...(scenes && scenes.length > 0 ? { scenes } : {}),
       ...(tags && tags.length > 0 ? { tags } : {}),
       ...(course ? { course } : {}),
+      ...(cuisine ? { cuisine } : {}),
       ...(hotpot ? { hotpot: true } : {}),
       ...(nutrition ? { nutrition } : {}),
       ...(gear && gear.length > 0 ? { gear } : {}),
@@ -397,6 +400,8 @@ export async function importRecipesToDomain(
       ...(r.scenes && r.scenes.length > 0 ? { scenes: r.scenes } : {}),
       ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
       ...(r.course ? { course: r.course } : {}),
+      ...(r.cuisine ? { cuisine: r.cuisine } : {}),
+      ...(prevRecipe?.favorite === true ? { favorite: true } : {}),
       ...(r.hotpot === true ? { hotpot: true } : {}),
       ...(r.nutrition ? { nutrition: r.nutrition } : {}),
       steps: r.steps,
@@ -486,6 +491,7 @@ export function exportRecipesToJSON(
         ...(r.scenes && r.scenes.length > 0 ? { scenes: r.scenes } : {}),
         ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
         ...(r.course ? { course: r.course } : {}),
+        ...(r.cuisine ? { cuisine: r.cuisine } : {}),
         ...(r.hotpot === true ? { hotpot: true } : {}),
         ...(r.nutrition ? { nutrition: r.nutrition } : {}),
         ...(gear.length > 0 ? { gear } : {}),
@@ -531,6 +537,10 @@ export async function backfillRecipeMetaToDomain(
     }
     if (!cur.course && src.course) {
       next.course = src.course;
+      changed = true;
+    }
+    if (!cur.cuisine && src.cuisine) {
+      next.cuisine = src.cuisine;
       changed = true;
     }
     if (!cur.hotpot && src.hotpot === true) {

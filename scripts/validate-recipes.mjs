@@ -25,6 +25,15 @@ const ALLOWED_COURSES = new Set([
   '飲品',
 ]);
 
+const ALLOWED_CUISINES = new Set([
+  '台式',
+  '日式',
+  '韓式',
+  '西式',
+  '東南亞',
+  '其他',
+]);
+
 const NUTRITION_KEYS = ['grains', 'veg', 'fruit', 'protein', 'dairy', 'fat'];
 
 const ALLOWED_CATEGORIES = new Set([
@@ -106,6 +115,7 @@ const ingredientSpec = new Map();
 const sceneCounts = new Map();
 const tagCounts = new Map();
 const courseCounts = new Map();
+const cuisineCounts = new Map();
 
 for (const [idx, r] of data.recipes.entries()) {
   const label = `第 ${idx + 1} 道`;
@@ -169,6 +179,13 @@ for (const [idx, r] of data.recipes.entries()) {
     errors.push(`「${rName}」: course「${r.course}」不在允許清單`);
   } else {
     courseCounts.set(r.course, (courseCounts.get(r.course) ?? 0) + 1);
+  }
+
+  // 檢查 cuisine（在允許清單）
+  if (typeof r.cuisine !== 'string' || !ALLOWED_CUISINES.has(r.cuisine)) {
+    errors.push(`「${rName}」: cuisine「${r.cuisine}」不在允許清單`);
+  } else {
+    cuisineCounts.set(r.cuisine, (cuisineCounts.get(r.cuisine) ?? 0) + 1);
   }
 
   // 檢查 hotpot（若存在必須為 boolean）
@@ -349,6 +366,10 @@ for (const [tag, count] of [...tagCounts.entries()].sort((a, b) => b[1] - a[1]))
 console.log('各 course 數量：');
 for (const [course, count] of [...courseCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${course}: ${count}`);
+}
+console.log('各 cuisine 數量：');
+for (const [cuisine, count] of [...cuisineCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${cuisine}: ${count}`);
 }
 console.log('各場景數量：');
 for (const [scene, count] of [...sceneCounts.entries()].sort((a, b) => b[1] - a[1])) {

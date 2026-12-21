@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '@/db/db';
-import { tripsRepo } from '@/db/repo';
-import type { DomainConfig, Item, Loadout, TripCheck } from '@/db/types';
-import { todayStr } from '@/lib/domainKind';
-import { mergeChecks } from '@/features/checklist/ShoppingList';
+import type { DomainConfig, Item, Loadout } from '@/db/types';
 import { expiringSoon } from '@/features/stock/stock';
 import { fmtServingsNum } from './nutrition';
-import { recipeAdds, recipeOf } from './recipe';
+import { recipeOf } from './recipe';
+import { createWeekPlanShoppingList } from './weekPlanShopping';
 import {
   DEFAULT_WEEK_PLAN_CONFIG,
   evaluateDayExtras,
@@ -173,68 +171,13 @@ export function WeekPlanPanel({
 
   const handleCreateShoppingList = async () => {
     if (days.length === 0) return;
-
-    const recipes: { loadoutId: string; servings: number }[] = [];
-    let checks: TripCheck[] = [];
-
-    for (const d of days) {
-      for (const m of d.meals) {
-        for (const dish of m.dishes) {
-          if (isVirtualRice(dish.loadoutId)) continue;
-          const l = loadoutMap.get(dish.loadoutId);
-          if (!l) continue;
-          recipes.push({ loadoutId: l.id, servings: config.servings });
-          checks = mergeChecks(checks, recipeAdds(l, config.servings, foodMap));
-        }
-      }
-    }
-
-    // 進階六大類模式：勾選「把水果、鮮奶一起加進採買清單」
-    if (config.mode === 'advanced' && config.includeFruitAndMilk) {
-      const totalFruitGap = days.reduce(
-        (acc, d) => acc + evaluateDayExtras(d, loadouts, loadoutMap).fruitGap,
-        0,
-      );
-      const totalDairyGap = days.reduce(
-        (acc, d) => acc + evaluateDayExtras(d, loadouts, loadoutMap).dairyGap,
-        0,
-      );
-
-      if (totalFruitGap > 0) {
-        const fruitItem = foods.find((f) => f.category[domain.id] === '水果');
-        if (fruitItem) {
-          const qty = Math.max(1, Math.ceil(totalFruitGap * config.servings));
-          checks = mergeChecks(checks, [{ itemId: fruitItem.id, qty }]);
-        }
-      }
-
-      if (totalDairyGap > 0) {
-        const milkItem =
-          foods.find((f) => f.name.trim() === '鮮奶') ??
-          foods.find((f) => f.name.includes('鮮奶') || f.name.includes('牛奶'));
-        if (milkItem) {
-          // 1 杯約 240ml；若單位是公升/瓶，估算瓶數，否則以杯估算
-          const unit = typeof milkItem.fields[`${domain.id}.unit`] === 'string'
-            ? (milkItem.fields[`${domain.id}.unit`] as string)
-            : '';
-          const totalCups = totalDairyGap * config.servings;
-          const qty = unit.includes('瓶') || unit.includes('罐') || unit.includes('公升')
-            ? Math.max(1, Math.ceil((totalCups * 240) / 1000))
-            : Math.max(1, Math.ceil(totalCups));
-          checks = mergeChecks(checks, [{ itemId: milkItem.id, qty }]);
-        }
-      }
-    }
-
-    const trip = await tripsRepo.add({
-      name: `${config.days}天菜單採買（${todayStr()}）`,
-      domain: domain.id,
-      recipes,
-      startDate: todayStr(),
-      phase: 'packing',
-      checks,
-      review: { redundantItemIds: [], missingNotes: [] },
-      photoIds: [],
+    const trip = await createWeekPlanShoppingList({
+      domain,
+      config,
+      days,
+      loadouts,
+      foods,
+      foodMap,
     });
     nav(`/checklist/${trip.id}`);
   };

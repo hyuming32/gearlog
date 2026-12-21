@@ -1,0 +1,264 @@
+import type { Course, Cuisine, Item, Loadout } from '@/db/types';
+import { recipeCoverage, stockOf } from '@/features/stock/stock';
+import { INGREDIENT_GROUPS, ingredientGroupOf } from './ingredientGroups';
+import { recipeOf } from './recipe';
+
+/** 料理風格篩選 chip（含「全部」與「露營」） */
+export type CuisineFilter = '全部' | Exclude<Cuisine, '其他'> | '露營';
+
+export const CUISINE_FILTER_CHIPS: readonly CuisineFilter[] = [
+  '全部',
+  '台式',
+  '日式',
+  '韓式',
+  '西式',
+  '東南亞',
+  '露營',
+] as const;
+
+/** 食譜分區顯示順序（未分類放最後） */
+export type BrowseCourseKey = Course | '未分類';
+
+export const COURSE_BROWSE_ORDER: readonly BrowseCourseKey[] = [
+  '主菜',
+  '配菜',
+  '湯品',
+  '一鍋到底',
+  '主食',
+  '早餐',
+  '點心',
+  '飲品',
+  '未分類',
+] as const;
+
+export interface FilteredRecipeEntry {
+  loadout: Loadout;
+  inStock: boolean;
+}
+
+export interface CourseSectionGroup {
+  course: BrowseCourseKey;
+  entries: FilteredRecipeEntry[];
+}
+
+export interface GroupStats {
+  groups: { name: string; emoji: string; count: number }[];
+  subItemsByGroup: Map<string, { name: string; count: number }[]>;
+}
+
+/** 統計食譜庫各主食材群組與細項食譜數（排除 pantry） */
+export function computeIngredientGroupStats(
+  loadouts: Loadout[],
+  foodMap: Map<string, Pick<Item, 'name' | 'category'>>,
+  domainId: string,
+): GroupStats {
+  const groupRecipeCounts = new Map<string, number>();
+  const groupItems = new Map<string, Map<string, number>>();
+  for (const g of INGREDIENT_GROUPS) {
+    groupRecipeCounts.set(g.name, 0);
+    groupItems.set(g.name, new Map());
+  }
+
+  for (const l of loadouts) {
+    const seenGroups = new Set<string>();
+    const seenGroupItems = new Map<string, Set<string>>();
+    for (const e of l.entries) {
+      if (!e.itemId || e.pantry) continue;
+      const item = foodMap.get(e.itemId);
+      if (!item) continue;
+      const grp = ingredientGroupOf(item.name, item.category[domainId]);
+      if (!grp) continue;
+      seenGroups.add(grp);
+      let itemSet = seenGroupItems.get(grp);
+      if (!itemSet) {
+        itemSet = new Set();
+        seenGroupItems.set(grp, itemSet);
+      }
+      itemSet.add(item.name);
+    }
+    for (const grp of seenGroups) {
+      groupRecipeCounts.set(grp, (groupRecipeCounts.get(grp) ?? 0) + 1);
+    }
+    for (const [grp, names] of seenGroupItems.entries()) {
+      const m = groupItems.get(grp);
+      if (!m) continue;
+      for (const name of names) {
+        m.set(name, (m.get(name) ?? 0) + 1);
+      }
+    }
+  }
+
+  const groups = INGREDIENT_GROUPS.map((g) => ({
+    name: g.name,
+    emoji: g.emoji,
+    count: groupRecipeCounts.get(g.name) ?? 0,
+  })).filter((g) => g.count > 0);
+
+  const subItemsByGroup = new Map<string, { name: string; count: number }[]>();
+  for (const [grp, m] of groupItems.entries()) {
+    const list = [...m.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-Hant'));
+    subItemsByGroup.set(grp, list);
+  }
+
+  return { groups, subItemsByGroup };
+}
+
+export interface FilterRecipesParams {
+  loadouts: Loadout[];
+  foodMap: Map<string, Pick<Item, 'name' | 'category' | 'stockLots' | 'stockMoves'>>;
+  domainId: string;
+  search?: string;
+  cuisineFilter?: CuisineFilter | '';
+  groupFilter?: string;
+  ingredientFilter?: string;
+}
+
+/** 篩選食譜（關鍵字、料理風格／露營、主食材群組／細項） */
+export function filterRecipes({
+  loadouts,
+  foodMap,
+  domainId,
+  search = '',
+  cuisineFilter = '全部',
+  groupFilter = '',
+  ingredientFilter = '',
+}: FilterRecipesParams): FilteredRecipeEntry[] {
+  const q = search.trim().toLowerCase();
+  const isIngredientFiltering = Boolean(groupFilter || ingredientFilter);
+  const list: FilteredRecipeEntry[] = [];
+
+  for (const l of loadouts) {
+    const r = recipeOf(l);
+
+    // 料理風格篩選（露營＝scenes 含「露營」）
+    if (cuisineFilter && cuisineFilter !== '全部') {
+      if (cuisineFilter === '露營') {
+        if (!(r.scenes ?? []).includes('露營')) continue;
+      } else if (r.cuisine !== cuisineFilter) {
+        continue;
+      }
+    }
+
+    const resolvedEntries = l.entries
+      .map((e) => (e.itemId ? { entry: e, item: foodMap.get(e.itemId) } : null))
+      .filter((x): x is { entry: typeof l.entries[number]; item: Pick<Item, 'name' | 'category' | 'stockLots' | 'stockMoves'> } => Boolean(x?.item));
+
+    if (q) {
+      const nameMatch = l.name.toLowerCase().includes(q);
+      const ingMatch = resolvedEntries.some(({ item }) => item.name.toLowerCase().includes(q));
+      if (!nameMatch && !ingMatch) continue;
+    }
+
+    let inStock = false;
+    if (ingredientFilter) {
+      const matched = resolvedEntries.filter(({ item }) => item.name === ingredientFilter);
+      if (matched.length === 0) continue;
+      inStock = matched.some(({ item }) => stockOf(item) > 0);
+    } else if (groupFilter) {
+      const matched = resolvedEntries.filter(
+        ({ entry, item }) =>
+          !entry.pantry && ingredientGroupOf(item.name, item.category[domainId]) === groupFilter,
+      );
+      if (matched.length === 0) continue;
+      inStock = matched.some(({ item }) => stockOf(item) > 0);
+    }
+
+    list.push({ loadout: l, inStock });
+  }
+
+  if (isIngredientFiltering) {
+    list.sort((a, b) => {
+      if (a.inStock !== b.inStock) return a.inStock ? -1 : 1;
+      return 0;
+    });
+  }
+
+  return list;
+}
+
+/** 依 course 固定順序分區；預設保留所有非空區塊 */
+export function groupRecipesByCourse(entries: FilteredRecipeEntry[]): CourseSectionGroup[] {
+  const buckets = new Map<BrowseCourseKey, FilteredRecipeEntry[]>();
+  for (const key of COURSE_BROWSE_ORDER) {
+    buckets.set(key, []);
+  }
+  for (const entry of entries) {
+    const c = recipeOf(entry.loadout).course;
+    const key: BrowseCourseKey = c && buckets.has(c) ? c : '未分類';
+    buckets.get(key)!.push(entry);
+  }
+  return COURSE_BROWSE_ORDER
+    .map((course) => ({ course, entries: buckets.get(course) ?? [] }))
+    .filter((sec) => sec.entries.length > 0);
+}
+
+/** 置頂：我的最愛 */
+export function getFavoriteRecipes(loadouts: Loadout[]): Loadout[] {
+  return loadouts
+    .filter((l) => recipeOf(l).favorite === true)
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+}
+
+/** 置頂：最近煮過（預設近 30 天，依日期新到舊，最多 6 道） */
+export function getRecentCookedRecipes(
+  loadouts: Loadout[],
+  nowMs: number = Date.now(),
+  days = 30,
+  limit = 6,
+): Loadout[] {
+  const cutoffMs = nowMs - days * 24 * 60 * 60 * 1000;
+  const rows: { loadout: Loadout; latestMs: number }[] = [];
+
+  for (const l of loadouts) {
+    const logs = recipeOf(l).cookLogs;
+    if (logs.length === 0) continue;
+    let latestMs = -Infinity;
+    for (const log of logs) {
+      const t = Date.parse(log.date);
+      if (Number.isFinite(t) && t > latestMs) latestMs = t;
+    }
+    if (latestMs >= cutoffMs) {
+      rows.push({ loadout: l, latestMs });
+    }
+  }
+
+  rows.sort((a, b) => b.latestMs - a.latestMs || a.loadout.name.localeCompare(b.loadout.name, 'zh-Hant'));
+  return rows.slice(0, limit).map((r) => r.loadout);
+}
+
+/** 置頂：冰箱就能做（缺料 0 且至少含 1 項非常備食材，最多 6 道） */
+export function getReadyInFridgeRecipes(
+  loadouts: Loadout[],
+  foodMap: Map<string, Pick<Item, 'stockLots' | 'stockMoves'>>,
+  limit = 6,
+): Loadout[] {
+  const ready: Loadout[] = [];
+  for (const l of loadouts) {
+    const nonPantryCount = l.entries.filter((e) => e.itemId && !e.pantry).length;
+    if (nonPantryCount === 0) continue;
+    const r = recipeOf(l);
+    const cov = recipeCoverage(l, r.servings, foodMap as Map<string, Item>, 3);
+    if (cov.missing.length === 0) {
+      ready.push(l);
+    }
+  }
+  ready.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+  return ready.slice(0, limit);
+}
+
+/** 是否有任何搜尋或篩選條件生效 */
+export function hasActiveBrowseFilter(params: {
+  search?: string;
+  cuisineFilter?: CuisineFilter | '';
+  groupFilter?: string;
+  ingredientFilter?: string;
+}): boolean {
+  return Boolean(
+    params.search?.trim() ||
+    (params.cuisineFilter && params.cuisineFilter !== '全部') ||
+    params.groupFilter ||
+    params.ingredientFilter,
+  );
+}

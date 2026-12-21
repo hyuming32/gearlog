@@ -17,6 +17,8 @@ export function recipeOf(l: Pick<Loadout, 'recipe'>): RecipeInfo {
     ...(r.scenes && r.scenes.length > 0 ? { scenes: r.scenes } : {}),
     ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
     ...(r.course ? { course: r.course } : {}),
+    ...(r.cuisine ? { cuisine: r.cuisine } : {}),
+    ...(r.favorite === true ? { favorite: true } : {}),
     ...(r.hotpot === true ? { hotpot: true } : {}),
     ...(r.nutrition ? { nutrition: r.nutrition } : {}),
     steps: Array.isArray(r.steps) ? r.steps : [],

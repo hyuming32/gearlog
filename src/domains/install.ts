@@ -118,6 +118,7 @@ export async function installTemplate(t: DomainTemplate, sel: InstallSelection):
           ...(packs.length > 0 ? { packs, defaultPackId } : {}),
           quantity: item.qty ?? 1,
           status: 'ok',
+          ...(t.kind === 'shopping' ? { starred: true } : {}),
           ...(asWishlist ? { ownership: 'wishlist' as const, wish: { addedAt: now.slice(0, 10) } } : {}),
           fields: prefixedFields,
           photoIds: [],
