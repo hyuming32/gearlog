@@ -121,6 +121,10 @@ export function WelcomePage() {
           空白開始
         </button>
       </div>
+
+      <p className="muted" style={{ textAlign: 'center', marginTop: 16, fontSize: '0.85rem' }}>
+        <a href="/privacy.html">隱私權政策</a> · <a href="/terms.html">服務條款</a>
+      </p>
     </div>
   );
 }

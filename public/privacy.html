@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>隱私權政策｜GearLog 裝備誌</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      :root {
+        --bg: #f6f5f1;
+        --card: #ffffff;
+        --ink: #1f2421;
+        --muted: #5a635e;
+        --line: #e2e0d8;
+        --primary: #2f5d50;
+      }
+      * { box-sizing: border-box; }
+      html { color-scheme: light; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.75;
+        font-size: 16px;
+      }
+      a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+      a:hover { opacity: 0.85; }
+      header {
+        background: var(--primary);
+        color: #fff;
+        padding: 16px 20px;
+      }
+      header .inner {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header .brand {
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+      }
+      header a {
+        color: #fff;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 6px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+      header a:hover { background: rgba(255, 255, 255, 0.12); opacity: 1; }
+      main {
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px 28px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.6rem;
+        color: var(--primary);
+        line-height: 1.35;
+      }
+      .subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 1.15rem;
+        color: var(--primary);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      p { margin: 0 0 12px; }
+      ul { margin: 0 0 12px; padding-left: 1.4em; }
+      li { margin-bottom: 6px; }
+      code {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 0.88em;
+        word-break: break-all;
+      }
+      .disclosure {
+        background: var(--bg);
+        border-left: 4px solid var(--primary);
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin: 12px 0;
+        font-size: 0.95rem;
+      }
+      footer {
+        max-width: 720px;
+        margin: 0 auto 36px;
+        padding: 0 16px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      @media (max-width: 600px) {
+        article { padding: 20px 18px; }
+        h1 { font-size: 1.38rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="inner">
+        <div class="brand">GearLog 裝備誌</div>
+        <a href="/">← 回首頁</a>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <h1>隱私權政策</h1>
+        <p class="subtitle">最後更新：2026 年 12 月 21 日</p>
+
+        <h2>1. 關於 GearLog</h2>
+        <p>
+          GearLog 裝備誌（以下簡稱「本服務」）是一款在瀏覽器中執行的裝備與物品管理網頁應用程式（PWA，漸進式網頁應用程式），網址為
+          <code>https://gearlog.fun2young.com</code>，由個人開發者經營。
+        </p>
+        <p>
+          本政策說明本服務如何處理使用者的資料與 Google 帳號授權資訊。
+        </p>
+
+        <h2>2. 資料存放位置</h2>
+        <p>
+          所有你在本服務中建立的資料（包含物品、分類、清單、使用紀錄、設定與照片等），皆儲存在你所使用裝置的瀏覽器本機資料庫（IndexedDB）中。
+        </p>
+        <p>
+          本服務<strong>沒有後端伺服器</strong>，也不會將你的資料傳送至開發者的任何主機。開發者無法收到、也無法讀取你的任何裝備資料。
+        </p>
+
+        <h2>3. Google 登入與雲端硬碟同步</h2>
+        <p>
+          Google 帳號登入為<strong>完全選用</strong>的功能，不登入也可以正常在本機使用本服務。
+        </p>
+        <ul>
+          <li>
+            <strong>授權範圍：</strong>登入後，本服務透過 Google Identity Services 取得你的授權，僅要求
+            <code>https://www.googleapis.com/auth/drive.file</code> 權限範圍。此範圍僅允許本服務存取由 GearLog 自己建立，或由你明確選取的檔案；本服務<strong>無法</strong>瀏覽或存取你 Google 雲端硬碟中的其他檔案。
+          </li>
+          <li>
+            <strong>直接同步：</strong>同步時，資料會直接從你的瀏覽器傳輸到你自己 Google 雲端硬碟中的「GearLog」資料夾（照片僅會上傳縮圖），過程不經過開發者的任何伺服器。
+          </li>
+          <li>
+            <strong>帳號基本資訊：</strong>本服務會讀取你的 Google 帳號電子郵件與名稱，僅用於在應用程式畫面上顯示目前登入的帳號，不會傳送或儲存至其他地方。
+          </li>
+          <li>
+            <strong>存取權杖：</strong>Google 核發的存取權杖（access token）僅保存在你的瀏覽器中，用於向 Google API 請求同步。
+          </li>
+        </ul>
+
+        <h2>4. Google API 使用聲明（Limited Use）</h2>
+        <p>
+          本服務對從 Google API 取得之資訊的使用與傳輸，均嚴格遵守 Google API Services User Data Policy，包含其中的 Limited Use（限制使用）規定。
+        </p>
+        <p class="disclosure" lang="en">
+          GearLog's use and transfer to any other app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
+        <p>具體承諾如下：</p>
+        <ul>
+          <li>不出售任何使用者資料。</li>
+          <li>不將資料用於廣告投放或個人化廣告。</li>
+          <li>不將資料轉讓或分享給任何第三方。</li>
+          <li>不使用資料來訓練人工智慧（AI）或機器學習模型。</li>
+          <li>開發者不會人工讀取你的任何資料或雲端硬碟檔案。</li>
+        </ul>
+
+        <h2>5. 分析工具、Cookie 與託管服務</h2>
+        <p>
+          本服務<strong>不使用</strong>任何網站分析工具、廣告追蹤程式或追蹤用 Cookie。
+        </p>
+        <p>
+          本網站靜態檔案由 GitHub Pages 託管。當你瀏覽本網站時，GitHub 可能會依其政策記錄一般的伺服器存取紀錄（例如 IP 位址與瀏覽器資訊）。詳情請參閱
+          <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub 隱私聲明</a>。
+        </p>
+
+        <h2>6. 你的資料控制權</h2>
+        <p>你隨時擁有並完全掌控自己的資料：</p>
+        <ul>
+          <li><strong>匯出資料：</strong>可隨時在應用程式的「設定」頁匯出所有資料為 JSON 檔案。</li>
+          <li><strong>刪除本機資料：</strong>清除瀏覽器的網站資料，即可刪除裝置上的本機資料庫內容。</li>
+          <li><strong>刪除雲端資料：</strong>可隨時前往你自己的 Google 雲端硬碟，刪除「GearLog」資料夾。</li>
+          <li><strong>撤銷 Google 授權：</strong>可隨時在「設定」頁登出，或前往 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google 帳戶第三方應用程式權限頁面</a>撤銷對 GearLog 的授權。</li>
+        </ul>
+
+        <h2>7. 兒童隱私</h2>
+        <p>
+          本服務並非專為兒童設計，也不會刻意蒐集兒童的個人資料。如家長或監護人發現兒童不當使用本服務並希望移除相關本機或雲端資料，可依照第 6 節的方式自行刪除，或透過下方聯絡方式告知。
+        </p>
+
+        <h2>8. 政策變更</h2>
+        <p>
+          本政策可能因應功能調整或法規要求而更新。更新內容會直接公布於本頁，並修改頁首與頁尾的「最後更新」日期。
+        </p>
+
+        <h2>9. 聯絡方式</h2>
+        <p>
+          如對本隱私權政策有任何疑問，請到 GitHub 專案頁提出 issue：
+          <a href="https://github.com/hyuming32/gearlog/issues" target="_blank" rel="noopener noreferrer">https://github.com/hyuming32/gearlog/issues</a>
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      <div><a href="/terms.html">服務條款</a> · <a href="/">回首頁</a></div>
+      <div>最後更新：2026 年 12 月 21 日</div>
+    </footer>
+  </body>
+</html>

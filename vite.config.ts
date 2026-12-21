@@ -26,6 +26,9 @@ export default defineConfig({
         start_url: '.',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
       },
+      workbox: {
+        navigateFallbackDenylist: [/^\/privacy\.html$/, /^\/terms\.html$/],
+      },
       devOptions: { enabled: false },
     }),
   ],

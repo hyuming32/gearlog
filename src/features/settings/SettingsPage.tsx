@@ -153,7 +153,10 @@ export function SettingsPage() {
         <strong>Google 帳號</strong>
         {!auth.signedIn ? (
           <>
-            <p className="muted">目前資料只存在這台裝置。登入後會同步到你的 Google Drive（只上傳縮圖）。</p>
+            <p className="muted">
+              目前資料只存在這台裝置。登入後會同步到你的 Google Drive（只上傳縮圖）。詳情請見{' '}
+              <a href="/privacy.html">隱私權政策</a>。
+            </p>
             <button className="primary" disabled={authBusy} onClick={handleSignIn}>
               {authBusy ? '登入中…' : '使用 Google 登入'}
             </button>
@@ -250,6 +253,14 @@ export function SettingsPage() {
           </label>
         </div>
       </div>
+      <div className="card">
+        <strong>關於</strong>
+        <div className="row" style={{ marginTop: 8, gap: 16 }}>
+          <a href="/privacy.html">隱私權政策</a>
+          <a href="/terms.html">服務條款</a>
+        </div>
+      </div>
+
       {msg && <p className="warn">{msg}</p>}
     </>
   );
