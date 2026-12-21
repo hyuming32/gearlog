@@ -8,7 +8,9 @@ import { useDomain } from '@/app/DomainContext';
 import { fmtMoney, fmtWeight } from '@/lib/format';
 import { priorityOf } from '@/lib/grouping';
 import { LEVELS, LevelDot } from '@/components/LevelDot';
+import { ItemIcon } from '@/components/ItemIcon';
 import { PriorityBadge } from '@/components/PriorityBadge';
+import { iconForItem } from '@/lib/itemIcon';
 import { ItemForm, STATUS_LABEL } from './ItemForm';
 import { safeUrl } from './WishlistSection';
 import { isShopping, todayStr } from '@/lib/domainKind';
@@ -163,7 +165,10 @@ export function ItemDetailPage() {
 
       <div className="card">
         <div className="row spread" style={{ marginBottom: 10 }}>
-          <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{item.name}</h2>
+          <div className="row" style={{ gap: 8, minWidth: 0, flex: 1 }}>
+            <ItemIcon src={iconForItem(item, item.domains[0] ?? '')} size={32} />
+            <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{item.name}</h2>
+          </div>
           <span className="chip">{isWish ? '考慮購入' : isFood ? '食材' : STATUS_LABEL[item.status]}</span>
         </div>
 

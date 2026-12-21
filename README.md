@@ -32,3 +32,7 @@ node scripts/validate-templates.mjs  # 檢查範本 JSON
 - ✅ JSON 匯出匯入
 - ⏳ Google 登入與 Drive 同步（介面已定，實作為 TODO）
 - ⏳ 物品編輯頁、圓餅圖、團隊空間
+
+## 素材授權
+
+本專案使用的開放授權圖示來源與授權聲明請見 [`docs/CREDITS.md`](docs/CREDITS.md)。

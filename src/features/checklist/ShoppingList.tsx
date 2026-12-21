@@ -7,7 +7,9 @@ import type { DomainConfig, Item, Loadout, Trip, TripCheck } from '@/db/types';
 import { groupByCategory, priorityOf } from '@/lib/grouping';
 import { todayStr } from '@/lib/domainKind';
 import { CategorySection } from '@/components/CategorySection';
+import { ItemIcon } from '@/components/ItemIcon';
 import { QuickAddFood } from '@/components/QuickAddFood';
+import { iconForItem } from '@/lib/itemIcon';
 import { QtyStepper } from '@/features/loadouts/LoadoutsPage';
 import { useDomain } from '@/app/DomainContext';
 import { fmtQty, recipeAdds, recipeOf } from '@/features/recipes/recipe';
@@ -458,15 +460,18 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
                   return (
                     <div key={c.itemId} className="stock-check-row">
                       <div className="row spread" style={{ gap: 8 }}>
-                        <div className={c.packed ? 'checked' : ''} style={{ flex: 1, minWidth: 150 }}>
-                          <strong>{it?.name ?? '（已刪除的食材）'}</strong>
-                          <span style={{ marginLeft: 8, fontWeight: 700 }}>買 {packs} {pack.unit}</span>
-                          <span className="muted" style={{ marginLeft: 6, fontSize: '.82rem' }}>
-                            需 {needText}（{specText}）
-                          </span>
-                          {stockLabel && (
-                            <span className="chip" style={{ marginLeft: 6 }}>{stockLabel}</span>
-                          )}
+                        <div className={`row ${c.packed ? 'checked' : ''}`} style={{ flex: 1, minWidth: 150, gap: 6, flexWrap: 'nowrap' }}>
+                          {it && <ItemIcon src={iconForItem(it, domain.id)} size={24} />}
+                          <div style={{ minWidth: 0 }}>
+                            <strong>{it?.name ?? '（已刪除的食材）'}</strong>
+                            <span style={{ marginLeft: 8, fontWeight: 700 }}>買 {packs} {pack.unit}</span>
+                            <span className="muted" style={{ marginLeft: 6, fontSize: '.82rem' }}>
+                              需 {needText}（{specText}）
+                            </span>
+                            {stockLabel && (
+                              <span className="chip" style={{ marginLeft: 6 }}>{stockLabel}</span>
+                            )}
+                          </div>
                         </div>
                         {sourceButtons}
                         <button type="button" title="從清單移除" onClick={() => remove(c.itemId)}>✕</button>
@@ -509,11 +514,14 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
                 return (
                   <div key={c.itemId} className="stock-check-row">
                     <div className="row spread" style={{ gap: 8 }}>
-                      <div className={c.packed ? 'checked' : ''} style={{ flex: 1, minWidth: 140 }}>
-                        <strong>{it?.name ?? '（已刪除的食材）'}</strong>
-                        {stockLabel && (
-                          <span className="chip" style={{ marginLeft: 6 }}>{stockLabel}</span>
-                        )}
+                      <div className={`row ${c.packed ? 'checked' : ''}`} style={{ flex: 1, minWidth: 140, gap: 6, flexWrap: 'nowrap' }}>
+                        {it && <ItemIcon src={iconForItem(it, domain.id)} size={24} />}
+                        <div style={{ minWidth: 0 }}>
+                          <strong>{it?.name ?? '（已刪除的食材）'}</strong>
+                          {stockLabel && (
+                            <span className="chip" style={{ marginLeft: 6 }}>{stockLabel}</span>
+                          )}
+                        </div>
                       </div>
                       <span className="row" style={{ gap: 6 }}>
                         <QtyStepper value={c.qty} min={0.5} step={1} onChange={(n) => patch(c.itemId, { qty: n })} />

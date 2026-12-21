@@ -7,8 +7,10 @@ import type { DomainConfig, Item, ItemStatus, Priority } from '@/db/types';
 import { fmtMoney, fmtWeight } from '@/lib/format';
 import { groupByCategory, priorityOf } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
+import { ItemIcon } from '@/components/ItemIcon';
 import { PhotoThumb } from '@/components/PhotoThumb';
 import { PriorityBadge } from '@/components/PriorityBadge';
+import { iconForCategory, iconForItem } from '@/lib/itemIcon';
 import { ItemForm, STATUS_LABEL } from './ItemForm';
 import { SuggestionList } from './SuggestionList';
 import { useItems } from './useItems';
@@ -156,7 +158,13 @@ export function LockerPage() {
               onChange={(next) => updatePriority(i, domainId, next)}
             />
           </span>
-          <PhotoThumb photoId={i.photoIds[0]} />
+          {i.photoIds[0] ? (
+            <PhotoThumb photoId={i.photoIds[0]} />
+          ) : (
+            <div className="thumb item-icon-thumb">
+              <ItemIcon src={iconForItem(i, domainId)} size={28} />
+            </div>
+          )}
           <div style={{ flex: 1, minWidth: 0 }}>
             <div>
               {i.name} {i.quantity > 1 && <span className="muted">×{i.quantity}</span>}
@@ -260,6 +268,7 @@ export function LockerPage() {
         scope="locker"
         domainId={d.id}
         category={g.category}
+        iconSrc={iconForCategory(g.category)}
         summary={sectionSummary(g.rows, isShopping(d))}
       >
         {renderGroupList(g.rows, d.id)}
@@ -362,6 +371,7 @@ export function LockerPage() {
                     scope="locker"
                     domainId={domain.id}
                     category={g.category}
+                    iconSrc={iconForCategory(g.category)}
                     summary={summary}
                   >
                     {renderWishGroupList(g.rows, domain.id)}

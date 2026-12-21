@@ -4,6 +4,8 @@ import { itemsRepo, loadoutsRepo } from '@/db/repo';
 import type { CookLog, DomainConfig, Item, Loadout } from '@/db/types';
 import { todayStr } from '@/lib/domainKind';
 import { newId } from '@/lib/id';
+import { ItemIcon } from '@/components/ItemIcon';
+import { iconForItem } from '@/lib/itemIcon';
 import { fmtQty, recipeOf, scaleEntries } from './recipe';
 import { applyConsume, planConsume, roundQty } from '@/features/stock/stock';
 
@@ -330,13 +332,16 @@ export function RecipeView({ loadout, domain, itemMap, gearMap }: RecipeViewProp
               const unit = it?.fields[`${domain.id}.unit`];
               return (
                 <li key={`${e.itemId}-${idx}`} className="recipe-ingredient-row">
-                  <span style={{ flex: 1, fontWeight: 500 }}>
-                    {it?.name ?? '（已刪除的食材）'}
-                    {e.pantry && (
-                      <span className="chip" style={{ marginLeft: 6, fontSize: '.75rem', padding: '1px 6px' }}>
-                        常備
-                      </span>
-                    )}
+                  <span className="row" style={{ flex: 1, fontWeight: 500, gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
+                    {it && <ItemIcon src={iconForItem(it, domain.id)} size={22} />}
+                    <span style={{ minWidth: 0 }}>
+                      {it?.name ?? '（已刪除的食材）'}
+                      {e.pantry && (
+                        <span className="chip" style={{ marginLeft: 6, fontSize: '.75rem', padding: '1px 6px' }}>
+                          常備
+                        </span>
+                      )}
+                    </span>
                   </span>
                   {!e.pantry && (
                     <span className="recipe-qty">

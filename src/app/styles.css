@@ -147,3 +147,12 @@ button.cancel-btn:hover { background: #dcd8cb; }
 .stock-lot-expired { border-color: #c8c8c8; background: #f3f3f3; color: var(--muted); }
 .stock-lot-empty { opacity: .6; }
 .cook-panel { border-color: var(--accent); background: #f7fbf9; }
+
+/* 物品與分類圖示 */
+.item-icon { display: inline-block; flex-shrink: 0; object-fit: contain; vertical-align: middle; }
+.item-icon-thumb { display: inline-flex; align-items: center; justify-content: center; background: var(--bg); border: 1px solid var(--line); }
+.checklist-item-btn { display: flex; align-items: center; gap: 8px; }
+.checklist-item-box { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .item-icon-thumb { width: 40px; height: 40px; }
+}

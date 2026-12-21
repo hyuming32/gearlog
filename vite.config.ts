@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['icon.svg', 'icons/**/*.svg'],
       manifest: {
         name: 'GearLog 裝備誌',
         short_name: 'GearLog',

@@ -8,7 +8,9 @@ import { useDomain } from '@/app/DomainContext';
 import { ALL_DOMAINS } from '@/domains';
 import { groupByCategory, priorityOf } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
+import { ItemIcon } from '@/components/ItemIcon';
 import { LEVELS, LevelDot } from '@/components/LevelDot';
+import { iconForItem } from '@/lib/itemIcon';
 import { tripToText } from './exportText';
 import { NewShoppingList, ShoppingTripView } from './ShoppingList';
 import { isShopping } from '@/lib/domainKind';
@@ -259,12 +261,16 @@ export function ChecklistPage() {
                   return (
                     <div key={c.itemId} className="row" style={{ marginBottom: 8 }}>
                       <button
-                        className={`big ${c[key] ? 'checked' : ''} ${isMustUnchecked ? 'must-unchecked' : ''}`}
+                        className={`big checklist-item-btn ${c[key] ? 'checked' : ''} ${isMustUnchecked ? 'must-unchecked' : ''}`}
                         style={{ flex: 1 }}
                         onClick={() => updateCheck(idx, { [key]: !c[key] })}
                       >
-                        {c[key] ? '☑' : '☐'} {isMustUnchecked ? '🔴 ' : ''}
-                        {it?.name ?? '（已刪除的裝備）'} {c.qty > 1 && `×${c.qty}`}
+                        <span className="checklist-item-box">{c[key] ? '☑' : '☐'}</span>
+                        {it && <ItemIcon src={iconForItem(it, trip.domain)} size={24} />}
+                        <span style={{ flex: 1, minWidth: 0 }}>
+                          {isMustUnchecked ? '🔴 ' : ''}
+                          {it?.name ?? '（已刪除的裝備）'} {c.qty > 1 && `×${c.qty}`}
+                        </span>
                       </button>
                       {lf && (
                         <label className="row" title={lf.label}>

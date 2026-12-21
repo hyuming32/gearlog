@@ -9,6 +9,8 @@ import { useDomain } from '@/app/DomainContext';
 import { isShopping, todayStr } from '@/lib/domainKind';
 import { groupByCategory, priorityOf } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
+import { ItemIcon } from '@/components/ItemIcon';
+import { iconForItem } from '@/lib/itemIcon';
 import { fmtQty, recipeOf } from '@/features/recipes/recipe';
 import { unitOf } from '@/features/recipes/pack';
 import {
@@ -418,8 +420,9 @@ export function StockPage() {
                         style={{ width: '100%' }}
                         onClick={() => toggleExpand(item.id)}
                       >
-                        <span className="row" style={{ gap: 6 }}>
+                        <span className="row" style={{ gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
                           <span>{expanded ? '▾' : '▸'}</span>
+                          <ItemIcon src={iconForItem(item, domain.id)} size={24} />
                           <strong>{item.name}</strong>
                           {soon.length > 0 && <span className="chip stock-soon-chip">快到期</span>}
                           {soon.length === 0 && expired.length > 0 && (

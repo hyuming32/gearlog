@@ -1,10 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { ItemIcon } from '@/components/ItemIcon';
 
 interface Props {
   scope: string;
   domainId: string;
   category: string;
   summary?: ReactNode;
+  iconSrc?: string;
   id?: string;
   defaultOpen?: boolean;
   children: ReactNode;
@@ -27,6 +29,7 @@ export function CategorySection({
   domainId,
   category,
   summary,
+  iconSrc,
   id,
   defaultOpen = true,
   children,
@@ -60,6 +63,7 @@ export function CategorySection({
           onClick={toggle}
         >
           <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+          {iconSrc && <ItemIcon src={iconSrc} size={18} />}
           <strong>{category}</strong>
         </button>
         {summary && <div className="category-summary muted">{summary}</div>}
