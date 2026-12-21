@@ -2,6 +2,7 @@ import { db } from '@/db/db';
 import type { SpaceId } from '@/db/types';
 import { forceRefreshToken } from './auth';
 import { ROOT_FOLDER } from './paths';
+import type { BackupFileInfo } from './backupPlan';
 import type { RemoteFile, RemoteStore } from './types';
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3';
@@ -413,5 +414,72 @@ export class DriveClient implements RemoteStore {
       if (err instanceof DriveApiError && err.status === 404) return;
       throw err;
     }
+  }
+
+  /* ---------- 雲端備份（壓縮檔） ---------- */
+
+  /** 確保 GearLog/backups 資料夾存在並回傳 folderId */
+  async ensureBackupFolder(): Promise<string> {
+    const rootId = await this.ensureRoot('personal');
+    return this.ensureFolder(rootId, 'backups');
+  }
+
+  /**
+   * 以 resumable upload 上傳備份壓縮檔（避免 multipart 5MB 上限）。
+   * 故意不加 appProperties.gearlogApp='1'，以免逐筆同步引擎把它當成同步資料拉下來。
+   */
+  async uploadBackup(folderId: string, name: string, blob: Blob): Promise<RemoteFile> {
+    const initUrl = `${DRIVE_UPLOAD_API}/files?uploadType=resumable&fields=${encodeURIComponent(FILE_FIELDS)}`;
+    const metadata = {
+      name,
+      parents: [folderId],
+      mimeType: 'application/zip',
+      appProperties: {
+        gearlogType: 'backup',
+      },
+    };
+
+    const initRes = await this.request(initUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Type': 'application/zip',
+        'X-Upload-Content-Length': String(blob.size),
+      },
+      body: JSON.stringify(metadata),
+    });
+
+    const uploadUrl = initRes.headers.get('Location');
+    if (!uploadUrl) {
+      throw new Error('建立雲端備份上傳連線失敗（缺少 Location 標頭）');
+    }
+
+    const putRes = await this.request(uploadUrl, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/zip',
+      },
+      body: blob,
+    });
+    return (await putRes.json()) as RemoteFile;
+  }
+
+  /** 列出所有雲端備份檔（依建立時間由新到舊排序） */
+  async listBackups(): Promise<BackupFileInfo[]> {
+    const q = "appProperties has { key='gearlogType' and value='backup' } and trashed=false";
+    const fields = 'files(id,name,createdTime,size)';
+    const url =
+      `${DRIVE_API}/files?q=${encodeURIComponent(q)}` +
+      `&fields=${encodeURIComponent(fields)}` +
+      '&orderBy=createdTime%20desc&pageSize=100';
+    const res = await this.requestJson<{
+      files?: Array<{ id: string; name: string; createdTime: string; size?: string }>;
+    }>(url);
+    return (res.files ?? []).map((f) => ({
+      id: f.id,
+      name: f.name,
+      createdTime: f.createdTime,
+      size: f.size !== undefined ? Number(f.size) : undefined,
+    }));
   }
 }

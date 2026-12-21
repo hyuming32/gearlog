@@ -4,15 +4,36 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
 import { domainsRepo } from '@/db/repo';
 import { getAuthState, signIn, signOut, subscribeAuth, type AuthState } from '@/sync/auth';
+import type { BackupFileInfo } from '@/sync/backupPlan';
+import {
+  BACKUP_AUTO_KEY,
+  BACKUP_INCLUDE_ORIGINALS_KEY,
+  BACKUP_LAST_AT_KEY,
+  SYNC_MODE_KEY,
+  backupNow,
+  getBackupState,
+  listCloudBackups,
+  restoreBackup,
+  subscribeBackup,
+  type BackupAutoMode,
+  type BackupState,
+  type SyncMode,
+} from '@/sync/backupService';
 import { CONFLICTS_SETTING_KEY, dismissConflict, syncEngine } from '@/sync/syncEngine';
 import type { ConflictRecord } from '@/sync/plan';
 import { exportJson, importJson } from './exportImport';
 
-function formatDateTime(iso: string | undefined): string {
-  if (!iso) return '尚未同步';
+function formatDateTime(iso: string | undefined, emptyText = '尚未同步'): string {
+  if (!iso) return emptyText;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleString('zh-TW', { hour12: false });
+}
+
+function formatFileSize(bytes: number | undefined): string {
+  if (bytes === undefined || Number.isNaN(bytes)) return '—';
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
 /** 5 設定：領域與欄位、個人/團隊空間、Google 帳號、匯出匯入 */
@@ -22,15 +43,32 @@ export function SettingsPage() {
   const items = useLiveQuery(() => db.items.filter((i) => !i.deleted).toArray(), []) ?? [];
   const pendingCount = useLiveQuery(() => syncEngine.pendingCount(), [], 0);
   const lastSyncedSetting = useLiveQuery(() => db.settings.get('sync.lastSyncedAt'), []);
+  const syncModeSetting = useLiveQuery(() => db.settings.get(SYNC_MODE_KEY), []);
+  const backupAutoSetting = useLiveQuery(() => db.settings.get(BACKUP_AUTO_KEY), []);
+  const backupIncludeOriginalsSetting = useLiveQuery(() => db.settings.get(BACKUP_INCLUDE_ORIGINALS_KEY), []);
+  const backupLastAtSetting = useLiveQuery(() => db.settings.get(BACKUP_LAST_AT_KEY), []);
   const conflictsSetting = useLiveQuery(() => db.settings.get(CONFLICTS_SETTING_KEY), []);
   const [auth, setAuth] = useState<AuthState>(() => getAuthState());
+  const [backupState, setBackupState] = useState<BackupState>(() => getBackupState());
   const [authError, setAuthError] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
+  const [backupList, setBackupList] = useState<BackupFileInfo[] | null>(null);
+  const [backupListLoading, setBackupListLoading] = useState(false);
+  const [restoringId, setRestoringId] = useState<string | null>(null);
+  const [backupMsg, setBackupMsg] = useState('');
+  const [backupErr, setBackupErr] = useState('');
   const [msg, setMsg] = useState('');
 
   useEffect(() => subscribeAuth(setAuth), []);
+  useEffect(() => subscribeBackup(setBackupState), []);
 
   const lastSyncedAt = typeof lastSyncedSetting?.value === 'string' ? lastSyncedSetting.value : undefined;
+  const syncMode: SyncMode = syncModeSetting?.value === 'daily' ? 'daily' : 'manual';
+  const backupAuto: BackupAutoMode = backupAutoSetting?.value === 'off' ? 'off' : 'daily';
+  const includeOriginals = backupIncludeOriginalsSetting?.value === true;
+  const lastBackupAt =
+    backupState.lastAt ??
+    (typeof backupLastAtSetting?.value === 'string' ? backupLastAtSetting.value : undefined);
   const conflicts = Array.isArray(conflictsSetting?.value)
     ? (conflictsSetting.value as ConflictRecord[])
     : [];
@@ -52,10 +90,60 @@ export function SettingsPage() {
     setAuthBusy(true);
     try {
       await signOut();
+      setBackupList(null);
+      setBackupMsg('');
+      setBackupErr('');
     } catch (e) {
       setAuthError((e as Error).message);
     } finally {
       setAuthBusy(false);
+    }
+  };
+
+  const handleBackupNow = async () => {
+    setBackupErr('');
+    setBackupMsg('');
+    try {
+      const info = await backupNow();
+      setBackupMsg(`備份完成：${info.name}（${formatFileSize(info.size)}）`);
+      if (backupList !== null) {
+        const nextList = await listCloudBackups();
+        setBackupList(nextList);
+      }
+    } catch (e) {
+      setBackupErr((e as Error).message);
+    }
+  };
+
+  const handleLoadBackups = async () => {
+    setBackupErr('');
+    setBackupListLoading(true);
+    try {
+      const list = await listCloudBackups();
+      setBackupList(list);
+    } catch (e) {
+      setBackupErr((e as Error).message);
+    } finally {
+      setBackupListLoading(false);
+    }
+  };
+
+  const handleRestore = async (file: BackupFileInfo) => {
+    const ok = window.confirm(
+      `確定要還原「${file.name}」嗎？\n會先自動備份目前資料，再用這份備份覆蓋本機資料。`,
+    );
+    if (!ok) return;
+
+    setBackupErr('');
+    setBackupMsg('');
+    setRestoringId(file.id);
+    try {
+      const count = await restoreBackup(file.id);
+      setBackupMsg(`已從「${file.name}」還原 ${count} 筆資料`);
+    } catch (e) {
+      setBackupErr((e as Error).message);
+    } finally {
+      setRestoringId(null);
     }
   };
 
@@ -154,7 +242,7 @@ export function SettingsPage() {
         {!auth.signedIn ? (
           <>
             <p className="muted">
-              目前資料只存在這台裝置。登入後會同步到你的 Google Drive（只上傳縮圖）。詳情請見{' '}
+              目前資料只存在這台裝置。登入後可把資料備份到你的 Google 雲端硬碟（預設只上傳縮圖）。詳情請見{' '}
               <a href="/privacy.html">隱私權政策</a>。
             </p>
             <button className="primary" disabled={authBusy} onClick={handleSignIn}>
@@ -162,31 +250,153 @@ export function SettingsPage() {
             </button>
           </>
         ) : (
-          <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
-            <div className="muted">
-              帳號：<strong>{auth.email || '已連結 Google 帳號'}</strong>
-            </div>
-            <div className="muted">
-              上次同步：{formatDateTime(lastSyncedAt)} · 待上傳：{pendingCount} 筆
-            </div>
-            {auth.needsAuth && (
-              <p className="warn" style={{ margin: 0 }}>
-                Google 登入已過期，請重新登入以繼續同步。
-              </p>
-            )}
-            <div className="row">
-              {auth.needsAuth ? (
-                <button className="primary" disabled={authBusy} onClick={handleSignIn}>
-                  {authBusy ? '重新登入中…' : '重新登入'}
-                </button>
-              ) : (
-                <button className="primary" onClick={() => void syncEngine.syncNow()}>
-                  立即同步
-                </button>
-              )}
+          <div style={{ display: 'grid', gap: 12, marginTop: 8 }}>
+            <div className="row spread">
+              <div className="muted">
+                帳號：<strong>{auth.email || '已連結 Google 帳號'}</strong>
+              </div>
               <button disabled={authBusy} onClick={handleSignOut}>
                 登出
               </button>
+            </div>
+            {auth.needsAuth && (
+              <div className="row" style={{ gap: 8 }}>
+                <p className="warn" style={{ margin: 0 }}>
+                  Google 登入已過期，請重新登入以繼續備份與同步。
+                </p>
+                <button className="primary" disabled={authBusy} onClick={handleSignIn}>
+                  {authBusy ? '重新登入中…' : '重新登入'}
+                </button>
+              </div>
+            )}
+
+            <div style={{ paddingTop: 12, borderTop: '1px solid var(--line)', display: 'grid', gap: 8 }}>
+              <strong>雲端備份（預設）</strong>
+              <p className="muted" style={{ margin: 0 }}>
+                把全部資料打包成一個壓縮檔存到雲端硬碟的 GearLog/backups，保留最近 10 份。
+              </p>
+              <div className="muted">
+                上次備份：{formatDateTime(lastBackupAt, '尚未備份')}
+              </div>
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  className="primary"
+                  disabled={auth.needsAuth || backupState.status === 'running' || Boolean(restoringId)}
+                  onClick={() => void handleBackupNow()}
+                >
+                  {backupState.status === 'running' ? '備份中…' : '立即備份'}
+                </button>
+                <label className="row" style={{ gap: 6 }}>
+                  <span className="muted">自動備份</span>
+                  <select
+                    value={backupAuto}
+                    onChange={(e) =>
+                      void db.settings.put({
+                        key: BACKUP_AUTO_KEY,
+                        value: e.target.value === 'off' ? 'off' : 'daily',
+                      })
+                    }
+                  >
+                    <option value="daily">每日</option>
+                    <option value="off">關閉</option>
+                  </select>
+                </label>
+              </div>
+              <label className="row" style={{ gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={includeOriginals}
+                  onChange={(e) =>
+                    void db.settings.put({
+                      key: BACKUP_INCLUDE_ORIGINALS_KEY,
+                      value: e.target.checked,
+                    })
+                  }
+                />
+                <span>包含照片原圖（檔案較大）</span>
+              </label>
+
+              <div style={{ marginTop: 4, display: 'grid', gap: 8 }}>
+                <div className="row spread">
+                  <span className="muted">備份紀錄</span>
+                  <button
+                    disabled={auth.needsAuth || backupListLoading}
+                    onClick={() => void handleLoadBackups()}
+                  >
+                    {backupListLoading ? '載入中…' : backupList === null ? '載入備份紀錄' : '重新整理'}
+                  </button>
+                </div>
+                {backupList !== null && (
+                  backupList.length === 0 ? (
+                    <p className="muted" style={{ margin: 0 }}>目前雲端還沒有備份檔。</p>
+                  ) : (
+                    <ul className="list">
+                      {backupList.map((f) => (
+                        <li key={f.id} className="row spread" style={{ gap: 8 }}>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ wordBreak: 'break-all' }}>
+                              <strong>{f.name}</strong>
+                            </div>
+                            <div className="muted">
+                              {formatDateTime(f.createdTime, '—')} · {formatFileSize(f.size)}
+                            </div>
+                          </div>
+                          <button
+                            disabled={
+                              auth.needsAuth ||
+                              backupState.status === 'running' ||
+                              Boolean(restoringId)
+                            }
+                            onClick={() => void handleRestore(f)}
+                          >
+                            {restoringId === f.id ? '還原中…' : '還原'}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                )}
+              </div>
+
+              {backupMsg && <p style={{ margin: 0 }}>{backupMsg}</p>}
+              {(backupErr || backupState.status === 'error') && (
+                <p className="warn" style={{ margin: 0 }}>
+                  {backupErr || backupState.error || '雲端備份失敗'}
+                </p>
+              )}
+            </div>
+
+            <div style={{ paddingTop: 12, borderTop: '1px solid var(--line)', display: 'grid', gap: 8 }}>
+              <strong>逐筆同步（進階）</strong>
+              <p className="muted" style={{ margin: 0 }}>
+                逐筆同步會把每筆資料分別上傳，適合多台裝置共用；不會自動執行。
+              </p>
+              <div className="muted">
+                上次同步：{formatDateTime(lastSyncedAt)} · 待上傳：{pendingCount} 筆
+              </div>
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  disabled={auth.needsAuth}
+                  onClick={() => void syncEngine.syncNow()}
+                >
+                  立即同步
+                </button>
+                <label className="row" style={{ gap: 6 }}>
+                  <span className="muted">同步頻率</span>
+                  <select
+                    value={syncMode}
+                    onChange={(e) =>
+                      void db.settings.put({
+                        key: SYNC_MODE_KEY,
+                        value: e.target.value === 'daily' ? 'daily' : 'manual',
+                      })
+                    }
+                  >
+                    <option value="manual">只在我按的時候</option>
+                    <option value="daily">每日檢查一次</option>
+                  </select>
+                </label>
+              </div>
             </div>
           </div>
         )}

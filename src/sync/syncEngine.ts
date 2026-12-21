@@ -1,4 +1,3 @@
-import { liveQuery } from 'dexie';
 import { db, type SyncRecord } from '@/db/db';
 import type { Photo, SyncMeta } from '@/db/types';
 import { AuthRequiredError, getAccessToken, getAuthState, subscribeAuth, type AuthState } from './auth';
@@ -26,7 +25,6 @@ type Listener = (s: SyncStatus) => void;
 const START_PAGE_TOKEN_KEY = 'sync.startPageToken';
 const LAST_SYNCED_AT_KEY = 'sync.lastSyncedAt';
 export const CONFLICTS_SETTING_KEY = 'sync.conflicts';
-const DEBOUNCE_MS = 5000;
 
 /**
  * 同步引擎（per-file sync，目前僅同步個人空間）：
@@ -35,7 +33,7 @@ const DEBOUNCE_MS = 5000;
  *    輸掉的版本存入 db.settings['sync.conflicts']（最多 50 筆）。
  * 2. 再 Push：找出 dirty=1 的個人空間資料上傳；deleted=true 時 trash 遠端後刪除本機紀錄。
  *    寫回 dirty=0 前會在 transaction 裡確認 rev 沒變，避免覆蓋上傳期間的新修改。
- * 3. 觸發時機：App 開啟、登入成功、回到前景、恢復連線、本機寫入後 debounce 5 秒、手動點同步燈號。
+ * 3. 觸發時機：只有手動觸發，或設定為「每日」時由排程器（backupService）一天最多檢查一次。
  */
 export class SyncEngine {
   private status: SyncStatus = 'signed_out';
@@ -43,8 +41,6 @@ export class SyncEngine {
   private running = false;
   private queued = false;
   private started = false;
-  private debounceTimer: ReturnType<typeof setTimeout> | null = null;
-  private pendingSub?: { unsubscribe(): void };
   private remote?: RemoteStore;
   private customRemote: boolean;
 
@@ -71,20 +67,20 @@ export class SyncEngine {
     this.listeners.forEach((l) => l(s));
   }
 
-  /** 啟動自動同步監聽（在 App 啟動時呼叫一次即可） */
+  /** 啟動登入與連線狀態監聽（不再自動同步；在 App 啟動時呼叫一次即可） */
   start(): void {
     if (this.started || typeof window === 'undefined') return;
     this.started = true;
 
-    this.applyAuthState(getAuthState(), true);
+    this.applyAuthState(getAuthState());
 
     subscribeAuth((next) => {
-      this.applyAuthState(next, false);
+      this.applyAuthState(next);
     });
 
     window.addEventListener('online', () => {
       if (this.remote) {
-        void this.syncNow();
+        this.set(this.running ? 'syncing' : 'idle');
       } else {
         const auth = getAuthState();
         this.set(auth.needsAuth ? 'needs_auth' : 'signed_out');
@@ -94,53 +90,17 @@ export class SyncEngine {
     window.addEventListener('offline', () => {
       this.set('offline');
     });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && this.remote && navigator.onLine) {
-        void this.syncNow();
-      }
-    });
-
-    // 監看待上傳筆數，> 0 時 debounce 5 秒自動同步
-    this.pendingSub = liveQuery(() => this.pendingCount()).subscribe({
-      next: (count) => {
-        if (count > 0 && this.remote && navigator.onLine && !this.running) {
-          this.scheduleDebouncedSync();
-        }
-      },
-      error: (err) => console.error('監看待同步筆數失敗', err),
-    });
   }
 
   stop(): void {
-    this.pendingSub?.unsubscribe();
-    this.pendingSub = undefined;
-    if (this.debounceTimer) {
-      clearTimeout(this.debounceTimer);
-      this.debounceTimer = null;
-    }
     this.started = false;
   }
 
-  private scheduleDebouncedSync(): void {
-    if (this.debounceTimer) clearTimeout(this.debounceTimer);
-    this.debounceTimer = setTimeout(() => {
-      this.debounceTimer = null;
-      if (this.remote && navigator.onLine) {
-        void this.syncNow();
-      }
-    }, DEBOUNCE_MS);
-  }
-
-  private applyAuthState(auth: AuthState, isInitial: boolean): void {
+  private applyAuthState(auth: AuthState): void {
     if (this.customRemote) return;
 
     if (!auth.signedIn) {
       this.remote = undefined;
-      if (this.debounceTimer) {
-        clearTimeout(this.debounceTimer);
-        this.debounceTimer = null;
-      }
       this.set(navigator.onLine ? 'signed_out' : 'offline');
       return;
     }
@@ -151,13 +111,12 @@ export class SyncEngine {
       return;
     }
 
-    const hadRemote = Boolean(this.remote);
     if (!this.remote) {
       this.remote = new DriveClient(getAccessToken);
     }
 
-    if (navigator.onLine && (isInitial || !hadRemote)) {
-      void this.syncNow();
+    if (!this.running) {
+      this.set(navigator.onLine ? 'idle' : 'offline');
     }
   }
 
@@ -174,11 +133,6 @@ export class SyncEngine {
   }
 
   async syncNow(): Promise<void> {
-    if (this.debounceTimer) {
-      clearTimeout(this.debounceTimer);
-      this.debounceTimer = null;
-    }
-
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       this.set('offline');
       return;
