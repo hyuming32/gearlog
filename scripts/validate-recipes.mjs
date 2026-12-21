@@ -4,6 +4,28 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RECIPE_FILE = resolve(__dirname, '../public/recipes/basic-100.json');
+const DATA_RECIPE_FILE = resolve(__dirname, '../data/recipes/basic-100.json');
+
+const ALLOWED_TAGS = new Set([
+  '蛋白質增肌',
+  '膳食纖維',
+  '碳水補體力',
+  '好下飯料理',
+  '清爽無負擔',
+]);
+
+const ALLOWED_COURSES = new Set([
+  '主菜',
+  '配菜',
+  '湯品',
+  '主食',
+  '一鍋到底',
+  '早餐',
+  '點心',
+  '飲品',
+]);
+
+const NUTRITION_KEYS = ['grains', 'veg', 'fruit', 'protein', 'dairy', 'fat'];
 
 const ALLOWED_CATEGORIES = new Set([
   '蔬菜',
@@ -42,11 +64,23 @@ const ALLOWED_UNITS = new Set([
 const errors = [];
 
 let data;
+let publicText;
+let dataText;
 try {
-  data = JSON.parse(readFileSync(RECIPE_FILE, 'utf8'));
+  publicText = readFileSync(RECIPE_FILE, 'utf8');
+  data = JSON.parse(publicText);
 } catch (err) {
   console.error(`無法解析 JSON（${err.message}）`);
   process.exit(1);
+}
+
+try {
+  dataText = readFileSync(DATA_RECIPE_FILE, 'utf8');
+  if (publicText !== dataText) {
+    errors.push('public/recipes/basic-100.json 與 data/recipes/basic-100.json 內容不一致');
+  }
+} catch (err) {
+  errors.push(`無法讀取 data/recipes/basic-100.json（${err.message}）`);
 }
 
 if (data.format !== 'gearlog-recipes') {
@@ -60,13 +94,15 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length !== 100) {
-  errors.push(`recipes.length 必須為 100（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 147) {
+  errors.push(`recipes.length 必須至少為 147（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
 const ingredientSpec = new Map();
 const sceneCounts = new Map();
+const tagCounts = new Map();
+const courseCounts = new Map();
 
 for (const [idx, r] of data.recipes.entries()) {
   const label = `第 ${idx + 1} 道`;
@@ -95,6 +131,68 @@ for (const [idx, r] of data.recipes.entries()) {
   if (Array.isArray(r.scenes)) {
     for (const s of r.scenes) {
       sceneCounts.set(s, (sceneCounts.get(s) ?? 0) + 1);
+    }
+  }
+
+  // 檢查 tags（1–3 個、在允許清單、不重複）
+  if (!Array.isArray(r.tags) || r.tags.length < 1 || r.tags.length > 3) {
+    errors.push(
+      `「${rName}」: tags 必須為 1–3 個項目的陣列（目前為 ${Array.isArray(r.tags) ? r.tags.length : '非陣列'}）`,
+    );
+  } else {
+    const seenTags = new Set();
+    for (const t of r.tags) {
+      if (typeof t !== 'string' || !ALLOWED_TAGS.has(t)) {
+        errors.push(`「${rName}」: tag「${t}」不在允許清單`);
+      } else if (seenTags.has(t)) {
+        errors.push(`「${rName}」: tag「${t}」重複`);
+      } else {
+        seenTags.add(t);
+        tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+      }
+    }
+  }
+
+  // 檢查 course（在允許清單）
+  if (typeof r.course !== 'string' || !ALLOWED_COURSES.has(r.course)) {
+    errors.push(`「${rName}」: course「${r.course}」不在允許清單`);
+  } else {
+    courseCounts.set(r.course, (courseCounts.get(r.course) ?? 0) + 1);
+  }
+
+  // 檢查 hotpot（若存在必須為 boolean）
+  if (r.hotpot !== undefined && typeof r.hotpot !== 'boolean') {
+    errors.push(`「${rName}」: hotpot 若存在必須為布林值（目前為 ${JSON.stringify(r.hotpot)}）`);
+  }
+
+  // 檢查 nutrition（六個欄位皆為 0–6、0.5 的倍數，且非油脂總和大於 0）
+  if (!r.nutrition || typeof r.nutrition !== 'object' || Array.isArray(r.nutrition)) {
+    errors.push(`「${rName}」: 缺少有效的 nutrition 物件`);
+  } else {
+    let validAll = true;
+    for (const key of NUTRITION_KEYS) {
+      const val = r.nutrition[key];
+      if (
+        typeof val !== 'number' ||
+        !Number.isFinite(val) ||
+        val < 0 ||
+        val > 6 ||
+        Math.abs(val * 2 - Math.round(val * 2)) > 1e-9
+      ) {
+        errors.push(`「${rName}」: nutrition.${key} 必須為 0–6 之間且為 0.5 的倍數（目前為 ${val}）`);
+        validAll = false;
+      }
+    }
+    if (validAll) {
+      const nonFatSum =
+        r.nutrition.grains +
+        r.nutrition.veg +
+        r.nutrition.protein +
+        r.nutrition.fruit +
+        r.nutrition.dairy;
+      if (nonFatSum <= 0) {
+        errors.push(`「${rName}」: nutrition 非油脂份數總和必須大於 0`);
+      }
     }
   }
 
@@ -233,6 +331,14 @@ console.log(`食譜總數：${data.recipes.length}`);
 console.log(`不重複食材數：${ingredientSpec.size}`);
 console.log(`有 pack 的食材數：${withPack}`);
 console.log(`無 pack 的食材數：${withoutPack}`);
+console.log('各 tag 數量：');
+for (const [tag, count] of [...tagCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${tag}: ${count}`);
+}
+console.log('各 course 數量：');
+for (const [course, count] of [...courseCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${course}: ${count}`);
+}
 console.log('各場景數量：');
 for (const [scene, count] of [...sceneCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${scene}: ${count}`);

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { loadoutsRepo } from '@/db/repo';
-import type { DomainConfig, Item, Loadout, LoadoutEntry } from '@/db/types';
+import type { Course, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings } from '@/db/types';
 import { groupByCategory } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
 import { QuickAddFood } from '@/components/QuickAddFood';
+import { COURSES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, SIX_GROUPS } from './nutrition';
 import { DEFAULT_SCENES, recipeOf } from './recipe';
 
 interface RecipeEditorProps {
@@ -21,6 +22,7 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
   const [gearQuery, setGearQuery] = useState('');
   const [stepsText, setStepsText] = useState(() => recipe.steps.join('\n'));
   const [stepsDirty, setStepsDirty] = useState(false);
+  const [showNutrition, setShowNutrition] = useState(false);
 
   const updateRecipe = (patch: Partial<typeof recipe>) => {
     loadoutsRepo.update(loadout.id, { recipe: { ...recipe, ...patch } });
@@ -56,6 +58,24 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
     const cur = recipe.scenes ?? [];
     const next = cur.includes(scene) ? cur.filter((s) => s !== scene) : [...cur, scene];
     updateRecipe({ scenes: next.length > 0 ? next : undefined });
+  };
+
+  const toggleTag = (tag: MealTag) => {
+    const cur = recipe.tags ?? [];
+    const next = cur.includes(tag) ? cur.filter((t) => t !== tag) : [...cur, tag];
+    updateRecipe({ tags: next.length > 0 ? next : undefined });
+  };
+
+  const updateNutritionField = (key: keyof NutritionServings, rawValue: string) => {
+    const base = recipe.nutrition ? { ...recipe.nutrition } : emptyNutrition();
+    if (rawValue === '') {
+      base[key] = 0;
+    } else {
+      const n = Number(rawValue);
+      if (!Number.isFinite(n) || n < 0) return;
+      base[key] = Math.round(n * 10) / 10;
+    }
+    updateRecipe({ nutrition: base });
   };
 
   const addCustomScene = () => {
@@ -194,6 +214,101 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
             onChange={(e) => loadoutsRepo.update(loadout.id, { notes: e.target.value || undefined })}
           />
         </label>
+
+        <div className="row" style={{ alignItems: 'flex-end', gap: 12 }}>
+          <label style={{ flex: 1, minWidth: 160 }}>
+            菜色類別（一週菜單用）
+            <select
+              value={recipe.course ?? ''}
+              onChange={(e) =>
+                updateRecipe({ course: e.target.value ? (e.target.value as Course) : undefined })
+              }
+            >
+              <option value="">未指定</option>
+              {COURSES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="row" style={{ gap: 6, paddingBottom: 6, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+            <input
+              type="checkbox"
+              checked={Boolean(recipe.hotpot)}
+              onChange={(e) => updateRecipe({ hotpot: e.target.checked ? true : undefined })}
+            />
+            鍋物
+          </label>
+        </div>
+
+        <div>
+          <div className="muted" style={{ marginBottom: 6 }}>類型標籤（今天想吃篩選用，可多選）</div>
+          <div className="row" style={{ gap: 6 }}>
+            {MEAL_TAGS.map((tag) => {
+              const active = (recipe.tags ?? []).includes(tag);
+              const meta = MEAL_TAG_META[tag];
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  className="chip"
+                  style={
+                    active
+                      ? { background: meta.bg, borderColor: meta.border, color: meta.color, fontWeight: 600 }
+                      : undefined
+                  }
+                  onClick={() => toggleTag(tag)}
+                >
+                  {meta.emoji} {tag}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div style={{ borderTop: '1px solid var(--line)', paddingTop: 8 }}>
+          <button
+            type="button"
+            className="collapse-btn"
+            onClick={() => setShowNutrition((v) => !v)}
+          >
+            <span>{showNutrition ? '▾' : '▸'}</span>
+            <strong>營養份數（每 1 人份，台灣每日飲食指南）</strong>
+            {recipe.nutrition && (
+              <span className="muted" style={{ fontSize: '.82rem' }}>已填寫</span>
+            )}
+          </button>
+          {showNutrition && (
+            <div style={{ marginTop: 8 }}>
+              <div className="nutrition-grid">
+                {SIX_GROUPS.map((g) => (
+                  <label key={g.key}>
+                    <span>
+                      {g.label}（{g.unit}）
+                    </span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={0.5}
+                      value={recipe.nutrition ? recipe.nutrition[g.key] : 0}
+                      onChange={(e) => updateNutritionField(g.key, e.target.value)}
+                    />
+                    <span className="muted" style={{ fontSize: '.78rem' }}>{g.desc}</span>
+                  </label>
+                ))}
+              </div>
+              {recipe.nutrition && (
+                <div className="row" style={{ marginTop: 8 }}>
+                  <button
+                    type="button"
+                    onClick={() => updateRecipe({ nutrition: undefined })}
+                  >
+                    清除營養份數
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* 快速新增食材 */}

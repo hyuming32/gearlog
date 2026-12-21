@@ -6,6 +6,7 @@ import { todayStr } from '@/lib/domainKind';
 import { newId } from '@/lib/id';
 import { ItemIcon } from '@/components/ItemIcon';
 import { iconForItem } from '@/lib/itemIcon';
+import { formatBig3Summary, MEAL_TAG_META } from './nutrition';
 import { fmtQty, recipeOf, scaleEntries } from './recipe';
 import { applyConsume, planConsume, roundQty } from '@/features/stock/stock';
 
@@ -164,10 +165,33 @@ export function RecipeView({ loadout, domain, itemMap, gearMap }: RecipeViewProp
             <div className="row" style={{ gap: 6 }}>
               <span className="chip">基準 {recipe.servings} 人份</span>
               {recipe.timeMin !== undefined && <span className="chip">⏱ 約 {recipe.timeMin} 分鐘</span>}
+              {recipe.course && <span className="chip">{recipe.course}</span>}
+              {recipe.hotpot && <span className="chip">🍲 鍋物</span>}
               {(recipe.scenes ?? []).map((s) => (
                 <span key={s} className="chip">{s}</span>
               ))}
             </div>
+            {((recipe.tags ?? []).length > 0 || recipe.nutrition) && (
+              <div className="row" style={{ gap: 6, marginTop: 8 }}>
+                {(recipe.tags ?? []).map((tag) => {
+                  const meta = MEAL_TAG_META[tag];
+                  return (
+                    <span
+                      key={tag}
+                      className="chip"
+                      style={{ background: meta.bg, borderColor: meta.border, color: meta.color, fontWeight: 600 }}
+                    >
+                      {meta.emoji} {tag}
+                    </span>
+                  );
+                })}
+                {recipe.nutrition && (
+                  <span className="chip" style={{ background: '#f4f6f5' }}>
+                    {formatBig3Summary(recipe.nutrition)}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
         {loadout.notes && <p className="muted" style={{ margin: '10px 0 0' }}>{loadout.notes}</p>}

@@ -156,3 +156,50 @@ button.cancel-btn:hover { background: #dcd8cb; }
 @media (max-width: 480px) {
   .item-icon-thumb { width: 40px; height: 40px; }
 }
+
+/* 營養份數編輯網格 */
+.nutrition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+
+/* 待辦式採買清單（提醒事項風格） */
+.todo-list-card { padding: 10px 12px; }
+.todo-topbar { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.todo-section { margin-top: 8px; }
+.todo-section-done { opacity: .72; }
+.todo-section-header { width: 100%; display: flex; align-items: center; justify-content: space-between; border: none; background: transparent; padding: 8px 2px; border-bottom: 1px solid var(--line); border-radius: 0; font-size: .92rem; }
+.todo-items { display: grid; }
+.todo-row-wrap { border-bottom: 1px solid var(--line); }
+.todo-row-wrap:last-child { border-bottom: none; }
+.todo-row-done { opacity: .68; }
+.todo-row { display: flex; align-items: center; gap: 2px; min-height: 52px; }
+.todo-circle-btn { width: 44px; height: 44px; min-width: 44px; padding: 0; border: none; background: transparent; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.todo-circle { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #b5b2a8; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; color: transparent; transition: all .12s ease; }
+.todo-circle-checked .todo-circle { background: var(--accent); border-color: var(--accent); color: #fff; }
+.todo-circle-stock .todo-circle { background: var(--ok); border-color: var(--ok); color: #fff; }
+.todo-main-btn { flex: 1; min-width: 0; border: none; background: transparent; padding: 8px 4px; text-align: left; display: grid; gap: 2px; border-radius: 6px; }
+.todo-title { font-size: .98rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-meta { font-size: .78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-stock-btn { flex-shrink: 0; font-size: .76rem; padding: 4px 8px; border-radius: 999px; color: var(--muted); background: var(--bg); border-color: var(--line); white-space: nowrap; }
+.todo-stock-btn.stock-active { color: #fff; background: var(--ok); border-color: var(--ok); }
+.todo-edit-drawer { padding: 8px 10px 12px 46px; background: #faf9f6; border-top: 1px dashed var(--line); }
+.danger-link-btn { border: none; background: transparent; color: var(--empty); padding: 4px 6px; font-size: .84rem; }
+.todo-quick-add { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.todo-quick-plus { width: 44px; text-align: center; font-size: 1.25rem; color: var(--accent); flex-shrink: 0; }
+.todo-quick-input { flex: 1; min-width: 0; border: none; background: transparent; padding: 8px 4px; font-size: .98rem; outline: none; }
+.todo-quick-input:focus { border-bottom: 1px solid var(--accent); border-radius: 0; }
+
+/* 今天想吃 */
+.craving-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+.craving-btn { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); text-align: center; }
+.craving-btn.active { font-weight: 700; box-shadow: 0 1px 4px rgba(0, 0, 0, .06); }
+.craving-emoji { font-size: 1.35rem; }
+.craving-label { font-size: .95rem; }
+.craving-hint { font-size: .74rem; color: var(--muted); font-weight: 400; }
+
+/* 一週菜單 */
+.weekplan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.weekplan-meal { padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #faf9f6; }
+.big3-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: #e8e6de; color: var(--muted); border: 1px solid #d4d1c7; }
+.big3-dot.ok { background: #e3f3e8; color: #1f5c3a; border-color: #93c9a7; }
+.weekplan-dish { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 6px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.weekplan-dish-name { flex: 1; min-width: 0; border: none; background: transparent; padding: 4px 2px; text-align: left; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.weekplan-action-btn { font-size: .75rem; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }

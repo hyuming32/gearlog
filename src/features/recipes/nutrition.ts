@@ -1,0 +1,142 @@
+import type { Course, MealTag, NutritionServings } from '@/db/types';
+
+export const MEAL_TAGS: readonly MealTag[] = [
+  '蛋白質增肌',
+  '膳食纖維',
+  '碳水補體力',
+  '好下飯料理',
+  '清爽無負擔',
+] as const;
+
+export const COURSES: readonly Course[] = [
+  '主菜',
+  '配菜',
+  '湯品',
+  '主食',
+  '一鍋到底',
+  '早餐',
+  '點心',
+  '飲品',
+] as const;
+
+/** 標籤顯示設定（圖示與配色） */
+export const MEAL_TAG_META: Record<MealTag, { emoji: string; bg: string; border: string; color: string; hint: string }> = {
+  蛋白質增肌: { emoji: '💪', bg: '#fdeeed', border: '#eab9b5', color: '#8b2d26', hint: '高蛋白補充' },
+  膳食纖維: { emoji: '🥦', bg: '#edf7f0', border: '#a8d5b8', color: '#1f5e3b', hint: '蔬菜量充足' },
+  碳水補體力: { emoji: '🍚', bg: '#fdf6e7', border: '#e5cf9c', color: '#7a5411', hint: '主食補能量' },
+  好下飯料理: { emoji: '🔥', bg: '#fff1e6', border: '#ecc09f', color: '#8c3f14', hint: '鹹香夠味' },
+  清爽無負擔: { emoji: '🌿', bg: '#ecf6f7', border: '#a8d4d8', color: '#1b5a61', hint: '清淡爽口' },
+};
+
+/** 三大類對應（每餐目標） */
+export const BIG3: readonly { key: keyof NutritionServings; label: string; color: string; mealTarget: number }[] = [
+  { key: 'protein', label: '蛋白質', color: '#c4524a', mealTarget: 1 },
+  { key: 'veg', label: '蔬菜', color: '#3a8f5c', mealTarget: 1 },
+  { key: 'grains', label: '澱粉', color: '#c49228', mealTarget: 1 },
+] as const;
+
+/** 六大類中文名稱與份數說明 */
+export const SIX_GROUPS: readonly {
+  key: keyof NutritionServings;
+  label: string;
+  unit: string;
+  desc: string;
+  dailyTarget?: number;
+  mealTarget?: number;
+}[] = [
+  { key: 'grains', label: '全穀雜糧（澱粉）', unit: '份', desc: '1 份 ≈ 1/4 碗飯', mealTarget: 1 },
+  { key: 'veg', label: '蔬菜', unit: '份', desc: '1 份 ≈ 煮熟半碗／生菜 100 公克', mealTarget: 1 },
+  { key: 'protein', label: '豆魚蛋肉（蛋白質）', unit: '份', desc: '1 份 ≈ 1 顆蛋／1/3 掌心／豆腐 80g／肉 35g', mealTarget: 1 },
+  { key: 'fruit', label: '水果', unit: '份', desc: '1 份 ≈ 1 個拳頭大', dailyTarget: 2 },
+  { key: 'dairy', label: '乳品', unit: '杯', desc: '1 杯 ≈ 240 毫升鮮奶', dailyTarget: 1.5 },
+  { key: 'fat', label: '油脂與堅果', unit: '份', desc: '1 份 ≈ 1 茶匙油', mealTarget: 1 },
+] as const;
+
+/** 每日進階六大類目標（不計算卡路里） */
+export const DAILY_TARGETS = {
+  fruit: 2,
+  dairy: 1.5,
+} as const;
+
+/** 每餐三大類與油脂目標 */
+export const MEAL_TARGETS = {
+  grains: 1,
+  veg: 1,
+  protein: 1,
+  fat: 1,
+} as const;
+
+const MEAL_TAG_SET = new Set<string>(MEAL_TAGS);
+const COURSE_SET = new Set<string>(COURSES);
+
+export function isMealTag(value: unknown): value is MealTag {
+  return typeof value === 'string' && MEAL_TAG_SET.has(value);
+}
+
+export function isCourse(value: unknown): value is Course {
+  return typeof value === 'string' && COURSE_SET.has(value);
+}
+
+/** 清理並驗證標籤陣列（丟掉未知標籤並去重複） */
+export function sanitizeMealTags(raw: unknown): MealTag[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const seen = new Set<MealTag>();
+  for (const item of raw) {
+    if (isMealTag(item)) seen.add(item);
+  }
+  return seen.size > 0 ? [...seen] : undefined;
+}
+
+/** 清理並驗證菜色類別 */
+export function sanitizeCourse(raw: unknown): Course | undefined {
+  return isCourse(raw) ? raw : undefined;
+}
+
+/** 清理並驗證六大類營養份數（數字非負；若傳入非物件則回傳 undefined） */
+export function sanitizeNutrition(raw: unknown): NutritionServings | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const o = raw as Record<string, unknown>;
+  const pick = (k: keyof NutritionServings): number => {
+    const n = Number(o[k]);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return Math.round(n * 10) / 10;
+  };
+  return {
+    grains: pick('grains'),
+    veg: pick('veg'),
+    fruit: pick('fruit'),
+    protein: pick('protein'),
+    dairy: pick('dairy'),
+    fat: pick('fat'),
+  };
+}
+
+export function emptyNutrition(): NutritionServings {
+  return { grains: 0, veg: 0, fruit: 0, protein: 0, dairy: 0, fat: 0 };
+}
+
+export function fmtServingsNum(n: number): string {
+  const r = Math.round(n * 10) / 10;
+  return Number.isInteger(r) ? String(r) : String(r);
+}
+
+/** 簡短摘要字串，例：「蛋白質 1.5・蔬菜 1・澱粉 0」 */
+export function formatBig3Summary(n: NutritionServings): string {
+  return `蛋白質 ${fmtServingsNum(n.protein)}・蔬菜 ${fmtServingsNum(n.veg)}・澱粉 ${fmtServingsNum(n.grains)}`;
+}
+
+/** 採買清單的分類動線順序（照台灣超市常見動線） */
+export const SUPERMARKET_CATEGORY_ORDER: readonly string[] = [
+  '蔬菜',
+  '水果',
+  '肉類',
+  '海鮮',
+  '蛋奶豆製品',
+  '主食',
+  '冷凍食品',
+  '調味料',
+  '飲品',
+  '零食點心',
+  '日用消耗品',
+  '其他',
+] as const;

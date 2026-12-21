@@ -1,6 +1,11 @@
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import type { DomainConfig, Item, Loadout } from '@/db/types';
-import { exportRecipesToJSON, importRecipesToDomain, parseRecipeBundle } from './recipeIO';
+import {
+  backfillRecipeMetaToDomain,
+  exportRecipesToJSON,
+  importRecipesToDomain,
+  parseRecipeBundle,
+} from './recipeIO';
 
 interface RecipeIOPanelProps {
   domain: DomainConfig;
@@ -19,6 +24,23 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
 
   // 匯出選取（預設全選）
   const [pickedIds, setPickedIds] = useState<Set<string>>(() => new Set(loadouts.map((l) => l.id)));
+  const [builtinCount, setBuiltinCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`${import.meta.env.BASE_URL}recipes/basic-100.json`)
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((data: { recipes?: unknown[] } | null) => {
+        if (!alive || !data || !Array.isArray(data.recipes)) return;
+        setBuiltinCount(data.recipes.length);
+      })
+      .catch(() => {
+        // 靜默失敗，按鈕顯示「全部」
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     setError(null);
@@ -78,7 +100,8 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
   const handleImportBuiltin = async () => {
     setError(null);
     setMessage(null);
-    if (!confirm('會新增約 100 道食譜與相關食材到食材庫，同名食譜會被更新（保留心得）')) return;
+    const labelCount = builtinCount !== null ? `${builtinCount} 道` : '全部';
+    if (!confirm(`會新增內建食譜包（${labelCount}）與相關食材到食材庫，同名食譜會被更新（保留心得）`)) return;
 
     setBusy(true);
     try {
@@ -88,10 +111,36 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
       }
       const text = await resp.text();
       const bundle = parseRecipeBundle(text);
+      setBuiltinCount(bundle.recipes.length);
       const res = await importRecipesToDomain(domain, bundle);
       setMessage(formatImportMessage('內建食譜包匯入完成', res));
     } catch (err) {
       setError(err instanceof Error ? `匯入失敗：${err.message}` : '匯入時發生未知錯誤。');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleBackfillMeta = async () => {
+    setError(null);
+    setMessage(null);
+    setBusy(true);
+    try {
+      const resp = await fetch(`${import.meta.env.BASE_URL}recipes/basic-100.json`);
+      if (!resp.ok) {
+        throw new Error(`讀取內建食譜包失敗（HTTP ${resp.status}）。`);
+      }
+      const text = await resp.text();
+      const bundle = parseRecipeBundle(text);
+      setBuiltinCount(bundle.recipes.length);
+      const res = await backfillRecipeMetaToDomain(domain.id, bundle);
+      if (res.updated > 0) {
+        setMessage(`已補上 ${res.updated} 道食譜的類型標籤、菜色類別與營養份數（比對到 ${res.matched} 道同名食譜，未修改食材、步驟與心得）。`);
+      } else {
+        setMessage(`比對到 ${res.matched} 道同名食譜，沒有需要補上的缺少欄位。`);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? `補標籤失敗：${err.message}` : '補標籤時發生未知錯誤。');
     } finally {
       setBusy(false);
     }
@@ -188,7 +237,10 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
               {busy ? '匯入中…' : '開始匯入'}
             </button>
             <button type="button" disabled={busy} onClick={handleImportBuiltin}>
-              匯入內建食譜包（100 道）
+              匯入內建食譜包（{builtinCount !== null ? `${builtinCount} 道` : '全部'}）
+            </button>
+            <button type="button" disabled={busy} onClick={handleBackfillMeta}>
+              補上內建食譜的類型與營養
             </button>
           </div>
           <textarea

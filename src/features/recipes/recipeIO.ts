@@ -1,8 +1,9 @@
 import { db } from '@/db/db';
 import { domainsRepo, itemsRepo, loadoutsRepo } from '@/db/repo';
-import type { DomainConfig, Item, Loadout, LoadoutEntry, PackOption, PackOptionJSON, PackSpec, RecipeInfo } from '@/db/types';
+import type { Course, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, NutritionServings, PackOption, PackOptionJSON, PackSpec, RecipeInfo } from '@/db/types';
 import { isShopping, isWishlist } from '@/lib/domainKind';
 import { newId } from '@/lib/id';
+import { sanitizeCourse, sanitizeMealTags, sanitizeNutrition } from './nutrition';
 import { defaultPackOf, packIdentityKey, packsOf } from './pack';
 import { recipeOf } from './recipe';
 
@@ -28,6 +29,10 @@ export interface RecipeEntryJSON {
   servings: number;
   timeMin?: number;
   scenes?: string[];
+  tags?: MealTag[];
+  course?: Course;
+  hotpot?: boolean;
+  nutrition?: NutritionServings;
   gear?: string[];
   ingredients: RecipeIngredientJSON[];
   steps: string[];
@@ -156,6 +161,10 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
       Array.isArray(r.scenes)
         ? r.scenes.filter((s): s is string => typeof s === 'string' && s.trim().length > 0).map((s) => s.trim())
         : undefined;
+    const tags = sanitizeMealTags(r.tags);
+    const course = sanitizeCourse(r.course);
+    const hotpot = r.hotpot === true ? true : undefined;
+    const nutrition = sanitizeNutrition(r.nutrition);
     const gear =
       Array.isArray(r.gear)
         ? r.gear.filter((g): g is string => typeof g === 'string' && g.trim().length > 0).map((g) => g.trim())
@@ -212,6 +221,10 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
       servings,
       ...(timeMin !== undefined ? { timeMin } : {}),
       ...(scenes && scenes.length > 0 ? { scenes } : {}),
+      ...(tags && tags.length > 0 ? { tags } : {}),
+      ...(course ? { course } : {}),
+      ...(hotpot ? { hotpot: true } : {}),
+      ...(nutrition ? { nutrition } : {}),
       ...(gear && gear.length > 0 ? { gear } : {}),
       ingredients,
       steps,
@@ -382,6 +395,10 @@ export async function importRecipesToDomain(
       servings: r.servings,
       ...(r.timeMin !== undefined ? { timeMin: r.timeMin } : {}),
       ...(r.scenes && r.scenes.length > 0 ? { scenes: r.scenes } : {}),
+      ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
+      ...(r.course ? { course: r.course } : {}),
+      ...(r.hotpot === true ? { hotpot: true } : {}),
+      ...(r.nutrition ? { nutrition: r.nutrition } : {}),
       steps: r.steps,
       gearItemIds,
       ...(gearNames.length > 0 ? { gearNames } : {}),
@@ -467,6 +484,10 @@ export function exportRecipesToJSON(
         servings: r.servings,
         ...(r.timeMin !== undefined ? { timeMin: r.timeMin } : {}),
         ...(r.scenes && r.scenes.length > 0 ? { scenes: r.scenes } : {}),
+        ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
+        ...(r.course ? { course: r.course } : {}),
+        ...(r.hotpot === true ? { hotpot: true } : {}),
+        ...(r.nutrition ? { nutrition: r.nutrition } : {}),
         ...(gear.length > 0 ? { gear } : {}),
         ingredients,
         steps: r.steps,
@@ -476,4 +497,56 @@ export function exportRecipesToJSON(
   };
 
   return JSON.stringify(bundle, null, 2);
+}
+
+/** 補上內建食譜缺少的類型標籤、類別與營養份數（依名稱完全相同比對，不覆蓋食材、步驟、心得） */
+export async function backfillRecipeMetaToDomain(
+  domainId: string,
+  bundle: RecipeBundleJSON,
+): Promise<{ updated: number; matched: number }> {
+  const byExactName = new Map<string, RecipeEntryJSON>();
+  for (const r of bundle.recipes) {
+    byExactName.set(r.name, r);
+  }
+
+  const existing = await db.loadouts
+    .where('domain')
+    .equals(domainId)
+    .filter((l) => !l.deleted)
+    .toArray();
+
+  let matched = 0;
+  let updated = 0;
+  for (const l of existing) {
+    const src = byExactName.get(l.name);
+    if (!src) continue;
+    matched += 1;
+    const cur = recipeOf(l);
+    let changed = false;
+    const next: RecipeInfo = { ...cur };
+
+    if ((!cur.tags || cur.tags.length === 0) && src.tags && src.tags.length > 0) {
+      next.tags = src.tags;
+      changed = true;
+    }
+    if (!cur.course && src.course) {
+      next.course = src.course;
+      changed = true;
+    }
+    if (!cur.hotpot && src.hotpot === true) {
+      next.hotpot = true;
+      changed = true;
+    }
+    if (!cur.nutrition && src.nutrition) {
+      next.nutrition = src.nutrition;
+      changed = true;
+    }
+
+    if (changed) {
+      await loadoutsRepo.update(l.id, { recipe: next });
+      updated += 1;
+    }
+  }
+
+  return { updated, matched };
 }

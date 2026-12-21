@@ -1,17 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
-import { itemsRepo, tripsRepo } from '@/db/repo';
+import { domainsRepo, itemsRepo, tripsRepo } from '@/db/repo';
 import type { DomainConfig, Item, Loadout, Trip, TripCheck } from '@/db/types';
-import { groupByCategory, priorityOf } from '@/lib/grouping';
+import { groupByCategory } from '@/lib/grouping';
 import { todayStr } from '@/lib/domainKind';
-import { CategorySection } from '@/components/CategorySection';
 import { ItemIcon } from '@/components/ItemIcon';
-import { QuickAddFood } from '@/components/QuickAddFood';
 import { iconForItem } from '@/lib/itemIcon';
 import { QtyStepper } from '@/features/loadouts/LoadoutsPage';
 import { useDomain } from '@/app/DomainContext';
+import { SUPERMARKET_CATEGORY_ORDER } from '@/features/recipes/nutrition';
 import { fmtQty, recipeAdds, recipeOf } from '@/features/recipes/recipe';
 import { fmtPackLabel, packsNeeded, packsOf, selectedPackOf, unitOf } from '@/features/recipes/pack';
 import { addLot, buyInQty, stockOf } from '@/features/stock/stock';
@@ -177,11 +176,24 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
   const allDbItems = useLiveQuery(() => db.items.filter((i) => !i.deleted).toArray(), []) ?? [];
   const allItemsMap = useMemo(() => new Map(allDbItems.map((i) => [i.id, i])), [allDbItems]);
   const [hideBought, setHideBought] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [showAddTools, setShowAddTools] = useState(false);
+  const [quickName, setQuickName] = useState('');
+  const [quickBusy, setQuickBusy] = useState(false);
+  const [collapsedCats, setCollapsedCats] = useState<Set<string>>(() => new Set());
+  const quickInputRef = useRef<HTMLInputElement>(null);
 
   const save = (checks: TripCheck[]) => tripsRepo.update(trip.id, { checks });
   const add = (adds: { itemId: string; qty: number }[]) => save(mergeChecks(trip.checks, adds));
   const patch = (itemId: string, p: Partial<TripCheck>) =>
     save(trip.checks.map((c) => (c.itemId === itemId ? { ...c, ...p } : c)));
+  const toggleCheck = (c: TripCheck) => {
+    if (c.packed) {
+      patch(c.itemId, { packed: false, source: undefined });
+    } else {
+      patch(c.itemId, { packed: true, source: 'buy' });
+    }
+  };
   const toggleSource = (c: TripCheck, target: 'buy' | 'stock') => {
     const cur = checkSource(c);
     if (cur === target) {
@@ -190,7 +202,53 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
       patch(c.itemId, { packed: true, source: target });
     }
   };
-  const remove = (itemId: string) => save(trip.checks.filter((c) => c.itemId !== itemId));
+  const remove = (itemId: string) => {
+    if (expandedId === itemId) setExpandedId(null);
+    save(trip.checks.filter((c) => c.itemId !== itemId));
+  };
+
+  const quickAddItem = async () => {
+    const n = quickName.trim();
+    if (!n || quickBusy) return;
+    setQuickBusy(true);
+    try {
+      const existing = await db.items
+        .where('domains')
+        .equals(domain.id)
+        .filter((i) => !i.deleted && i.name.trim() === n)
+        .first();
+      const item =
+        existing ??
+        (await itemsRepo.add({
+          name: n,
+          domains: [domain.id],
+          category: { [domain.id]: '其他' },
+          priority: { [domain.id]: 'normal' },
+          quantity: 1,
+          status: 'ok',
+          fields: {},
+          photoIds: [],
+        }));
+      if (!existing && !domain.categories.includes('其他')) {
+        await domainsRepo.update(domain.id, { categories: [...domain.categories, '其他'] });
+      }
+      await add([{ itemId: item.id, qty: 1 }]);
+      setQuickName('');
+    } finally {
+      setQuickBusy(false);
+      // 保持輸入框焦點方便連續輸入
+      requestAnimationFrame(() => quickInputRef.current?.focus());
+    }
+  };
+
+  const toggleCatCollapse = (cat: string) => {
+    setCollapsedCats((prev) => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat);
+      else next.add(cat);
+      return next;
+    });
+  };
 
   const addRecipeWithPrompt = async (m: Loadout) => {
     const base = recipeOf(m).servings;
@@ -251,6 +309,7 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
   };
 
   const done = trip.checks.filter((c) => c.packed).length;
+  const remainingCount = trip.checks.length - done;
   const inList = new Set(trip.checks.map((c) => c.itemId));
   const pickable = groupByCategory(
     foods.filter((f) => !inList.has(f.id)),
@@ -260,17 +319,49 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
     (i) => i.name,
   );
 
-  const groups = useMemo(
-    () =>
-      groupByCategory(
-        trip.checks.filter((c) => !hideBought || !c.packed),
-        domain,
-        (c) => itemMap.get(c.itemId)?.category[domain.id] || '其他',
-        (c) => priorityOf(itemMap.get(c.itemId), domain.id),
-        (c) => itemMap.get(c.itemId)?.name ?? '',
-      ),
-    [trip.checks, hideBought, domain, itemMap],
-  );
+  // 依超市動線順序分區；未完成排前面、已勾沉到該分區最底下；全部勾完的分區沉到最下面
+  const supermarketOrder = useMemo(() => {
+    const m = new Map<string, number>();
+    SUPERMARKET_CATEGORY_ORDER.forEach((cat, idx) => m.set(cat, idx));
+    return m;
+  }, []);
+
+  const sections = useMemo(() => {
+    const byCat = new Map<string, TripCheck[]>();
+    for (const c of trip.checks) {
+      if (hideBought && c.packed) continue;
+      const cat = itemMap.get(c.itemId)?.category[domain.id] || '其他';
+      const arr = byCat.get(cat);
+      if (arr) arr.push(c);
+      else byCat.set(cat, [c]);
+    }
+
+    const list = [...byCat.entries()].map(([category, rows]) => {
+      const sortedRows = [...rows].sort((a, b) => {
+        if (a.packed !== b.packed) return a.packed ? 1 : -1;
+        const na = itemMap.get(a.itemId)?.name ?? '';
+        const nb = itemMap.get(b.itemId)?.name ?? '';
+        return na.localeCompare(nb, 'zh-Hant');
+      });
+      const leftInCat = sortedRows.filter((c) => !c.packed).length;
+      return {
+        category,
+        rows: sortedRows,
+        left: leftInCat,
+        allDone: leftInCat === 0,
+      };
+    });
+
+    list.sort((a, b) => {
+      if (a.allDone !== b.allDone) return a.allDone ? 1 : -1;
+      const ia = supermarketOrder.get(a.category) ?? 999;
+      const ib = supermarketOrder.get(b.category) ?? 999;
+      if (ia !== ib) return ia - ib;
+      return a.category.localeCompare(b.category, 'zh-Hant');
+    });
+
+    return list;
+  }, [trip.checks, hideBought, domain.id, itemMap, supermarketOrder]);
 
   const rename = () => {
     const n = prompt('清單名稱', trip.name);
@@ -322,19 +413,257 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
 
   return (
     <>
-      <div className="card row spread">
-        <div>
-          <strong role="button" style={{ cursor: 'pointer' }} onClick={rename} title="點一下改名">{trip.name}</strong>
-          <div className="muted">🛒 採買中 · 已買 {done}/{trip.checks.length}</div>
-        </div>
-        <div className="row">
-          <button onClick={copy}>複製到 LINE</button>
-          <button onClick={discard}>刪除清單</button>
-          <button className="primary" onClick={finish}>採買完成</button>
+      <div className="card">
+        <div className="row spread" style={{ gap: 8 }}>
+          <div style={{ minWidth: 0 }}>
+            <strong role="button" style={{ cursor: 'pointer', fontSize: '1.1rem' }} onClick={rename} title="點一下改名">
+              {trip.name}
+            </strong>
+            <div className="muted" style={{ fontSize: '.85rem' }}>
+              🛒 採買中 · 已處理 {done}/{trip.checks.length}
+            </div>
+          </div>
+          <div className="row" style={{ gap: 6 }}>
+            <button type="button" onClick={copy}>複製</button>
+            <button type="button" onClick={discard}>刪除</button>
+            <button type="button" className="primary" onClick={finish}>採買完成</button>
+          </div>
         </div>
       </div>
 
-      {(tripRecipes.length > 0 || neededGearNames.length > 0) && (
+      {/* 待辦清單主卡片 */}
+      <div className="card todo-list-card">
+        {/* 最上方一行：「還剩 N 項」＋「隱藏已買」切換 */}
+        <div className="row spread todo-topbar">
+          <div className="row" style={{ gap: 8 }}>
+            <strong style={{ fontSize: '1.02rem' }}>還剩 {remainingCount} 項</strong>
+            <button
+              type="button"
+              className="chip"
+              onClick={() => setShowAddTools((v) => !v)}
+            >
+              {showAddTools ? '收合加食譜' : '＋ 加食譜/挑食材'}
+            </button>
+          </div>
+          {done > 0 && (
+            <label className="row muted" style={{ gap: 4, cursor: 'pointer', fontSize: '.88rem' }}>
+              <input type="checkbox" checked={hideBought} onChange={(e) => setHideBought(e.target.checked)} />
+              隱藏已買
+            </label>
+          )}
+        </div>
+
+        {showAddTools && (
+          <div className="row" style={{ marginTop: 8, paddingBottom: 10, borderBottom: '1px solid var(--line)' }}>
+            <select
+              style={{ flex: 1, minWidth: 140 }}
+              value=""
+              onChange={(e) => {
+                const m = menus.find((x) => x.id === e.target.value);
+                if (m) void addRecipeWithPrompt(m);
+              }}
+            >
+              <option value="">＋ 加入一份食譜…</option>
+              {menus.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+            <select
+              style={{ flex: 1, minWidth: 140 }}
+              value=""
+              onChange={(e) => {
+                const f = foods.find((x) => x.id === e.target.value);
+                if (f) add([{ itemId: f.id, qty: f.quantity || 1 }]);
+              }}
+            >
+              <option value="">＋ 從食材庫挑…</option>
+              {pickable.map((g) => (
+                <optgroup key={g.category} label={g.category}>
+                  {g.rows.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {trip.checks.length === 0 ? (
+          <p className="muted" style={{ margin: '14px 0' }}>清單是空的，直接在最下方輸入項目按 Enter 就能加入。</p>
+        ) : (
+          sections.map((sec) => {
+            const isCollapsed = collapsedCats.has(sec.category);
+            return (
+              <section key={sec.category} className={`todo-section ${sec.allDone ? 'todo-section-done' : ''}`}>
+                <button
+                  type="button"
+                  className="todo-section-header"
+                  onClick={() => toggleCatCollapse(sec.category)}
+                >
+                  <span className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
+                    <span className="muted" style={{ fontSize: '.75rem' }}>{isCollapsed ? '▸' : '▾'}</span>
+                    <strong>{sec.category}</strong>
+                  </span>
+                  <span className="muted" style={{ fontSize: '.82rem' }}>
+                    {sec.allDone ? '已全勾完' : `剩 ${sec.left}`}
+                  </span>
+                </button>
+
+                {!isCollapsed && (
+                  <div className="todo-items">
+                    {sec.rows.map((c) => {
+                      const it = itemMap.get(c.itemId);
+                      const unit = unitOf(it, domain.id);
+                      const allPacks = packsOf(it);
+                      const pack = selectedPackOf(it, c.packId);
+                      const src = checkSource(c);
+                      const have = stockOf(it);
+                      const isExpanded = expandedId === c.itemId;
+                      const isStockDone = src === 'stock';
+
+                      const metaParts: string[] = [];
+                      if (pack) {
+                        const packs = packsNeeded(c.qty, pack);
+                        const needText = unit ? `${fmtQty(c.qty)} ${unit}` : fmtQty(c.qty);
+                        metaParts.push(`買 ${packs} ${pack.unit}（需 ${needText}）`);
+                      } else {
+                        metaParts.push(`${fmtQty(c.qty)}${unit ? ` ${unit}` : ''}`);
+                      }
+                      if (have > 0) {
+                        metaParts.push(`冰箱有 ${fmtQty(have)}${unit ? ` ${unit}` : ''}`);
+                      }
+                      if (isStockDone) {
+                        metaParts.push('家裡有・不入庫');
+                      }
+
+                      return (
+                        <div key={c.itemId} className={`todo-row-wrap ${c.packed ? 'todo-row-done' : ''}`}>
+                          <div className="todo-row">
+                            <button
+                              type="button"
+                              className={`todo-circle-btn ${c.packed ? (isStockDone ? 'todo-circle-stock' : 'todo-circle-checked') : ''}`}
+                              aria-label={c.packed ? `取消勾選 ${it?.name ?? '項目'}` : `勾選 ${it?.name ?? '項目'}`}
+                              aria-pressed={c.packed}
+                              onClick={() => toggleCheck(c)}
+                            >
+                              <span className="todo-circle">{c.packed ? '✓' : ''}</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              className="todo-main-btn"
+                              onClick={() => setExpandedId((prev) => (prev === c.itemId ? null : c.itemId))}
+                            >
+                              <div className="row" style={{ gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
+                                {it && <ItemIcon src={iconForItem(it, domain.id)} size={18} />}
+                                <span className={`todo-title ${c.packed ? 'checked' : ''}`}>
+                                  {it?.name ?? '（已刪除的食材）'}
+                                </span>
+                              </div>
+                              <div className="todo-meta">{metaParts.join(' · ')}</div>
+                            </button>
+
+                            <button
+                              type="button"
+                              className={`todo-stock-btn ${isStockDone ? 'stock-active' : ''}`}
+                              title="標記家裡已經有（不入庫）"
+                              onClick={() => toggleSource(c, 'stock')}
+                            >
+                              {isStockDone ? '家裡有✓' : '家裡有'}
+                            </button>
+                          </div>
+
+                          {isExpanded && (
+                            <div className="todo-edit-drawer">
+                              {pack ? (
+                                <div className="row" style={{ gap: 8 }}>
+                                  {allPacks.length > 0 && (
+                                    <select
+                                      aria-label={`${it?.name ?? '食材'} 購買包裝`}
+                                      value={pack.id}
+                                      onChange={(e) => patch(c.itemId, { packId: e.target.value })}
+                                      style={{ flex: 1, minWidth: 140 }}
+                                    >
+                                      {allPacks.map((p) => (
+                                        <option key={p.id} value={p.id}>
+                                          {fmtPackLabel(p, unit)}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  )}
+                                  <span className="qty-stepper" aria-label={`${it?.name ?? '食材'} 包裝數量`}>
+                                    <button
+                                      type="button"
+                                      disabled={c.qty <= pack.size}
+                                      onClick={() =>
+                                        patch(c.itemId, {
+                                          qty: Math.max(pack.size, Math.round((c.qty - pack.size) * 10) / 10),
+                                        })
+                                      }
+                                    >
+                                      −
+                                    </button>
+                                    <span style={{ minWidth: '3.2em' }}>{packsNeeded(c.qty, pack)} {pack.unit}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        patch(c.itemId, {
+                                          qty: Math.round((c.qty + pack.size) * 10) / 10,
+                                        })
+                                      }
+                                    >
+                                      ＋
+                                    </button>
+                                  </span>
+                                </div>
+                              ) : (
+                                <div className="row" style={{ gap: 8 }}>
+                                  <span className="muted" style={{ fontSize: '.85rem' }}>數量</span>
+                                  <QtyStepper value={c.qty} min={0.5} step={1} onChange={(n) => patch(c.itemId, { qty: n })} />
+                                  {unit && <span className="muted">{unit}</span>}
+                                </div>
+                              )}
+                              <div className="row spread" style={{ marginTop: 8 }}>
+                                <span className="muted" style={{ fontSize: '.78rem' }}>
+                                  {c.packed ? (isStockDone ? '已標記為家裡有（完成時不入庫）' : '已打勾（完成時自動入庫）') : '點左側圓圈打勾'}
+                                </span>
+                                <button type="button" className="danger-link-btn" onClick={() => remove(c.itemId)}>
+                                  從清單移除
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            );
+          })
+        )}
+
+        {/* 最下方「＋ 新增項目」快速輸入列 */}
+        <form
+          className="todo-quick-add"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void quickAddItem();
+          }}
+        >
+          <span className="todo-quick-plus" aria-hidden="true">＋</span>
+          <input
+            ref={quickInputRef}
+            className="todo-quick-input"
+            placeholder="新增項目（輸入後按 Enter 連續加入）"
+            value={quickName}
+            onChange={(e) => setQuickName(e.target.value)}
+          />
+          {quickName.trim() && (
+            <button type="submit" className="primary" disabled={quickBusy}>
+              加入
+            </button>
+          )}
+        </form>
+      </div>
+
+      {(tripRecipes.length > 0 || neededGearNames.length > 0 || pantryNames.length > 0) && (
         <div className="card form">
           {tripRecipes.length > 0 && (
             <div>
@@ -374,169 +703,6 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
           )}
         </div>
       )}
-
-      <div className="card add-food">
-        <strong>加東西到清單</strong>
-        <div className="row">
-          <select
-            style={{ flex: 1 }}
-            value=""
-            onChange={(e) => {
-              const m = menus.find((x) => x.id === e.target.value);
-              if (m) void addRecipeWithPrompt(m);
-            }}
-          >
-            <option value="">＋ 加入一份食譜…</option>
-            {menus.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
-          <select
-            style={{ flex: 1 }}
-            value=""
-            onChange={(e) => {
-              const f = foods.find((x) => x.id === e.target.value);
-              if (f) add([{ itemId: f.id, qty: f.quantity || 1 }]);
-            }}
-          >
-            <option value="">＋ 從食材庫挑…</option>
-            {pickable.map((g) => (
-              <optgroup key={g.category} label={g.category}>
-                {g.rows.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        </div>
-        <QuickAddFood domain={domain} onAdd={(it) => add([{ itemId: it.id, qty: 1 }])} />
-      </div>
-
-      <div className="card">
-        <div className="row spread" style={{ marginBottom: 4 }}>
-          <span className="muted">{trip.checks.length === 0 ? '清單是空的，從上面加食譜或食材。' : '標記「已買」採買完成後自動入庫；「家裡有」不入庫'}</span>
-          {done > 0 && (
-            <label className="row muted" style={{ display: 'flex' }}>
-              <input type="checkbox" checked={hideBought} onChange={(e) => setHideBought(e.target.checked)} />
-              隱藏已處理
-            </label>
-          )}
-        </div>
-        {groups.map((g) => (
-          <CategorySection
-            key={g.category}
-            scope="checklist"
-            domainId={domain.id}
-            category={g.category}
-            summary={`已處理 ${g.rows.filter((c) => c.packed).length}／${g.rows.length}`}
-          >
-            <div className="checklist-group">
-              {g.rows.map((c) => {
-                const it = itemMap.get(c.itemId);
-                const unit = unitOf(it, domain.id);
-                const allPacks = packsOf(it);
-                const pack = selectedPackOf(it, c.packId);
-                const src = checkSource(c);
-                const have = stockOf(it);
-                const stockLabel = have > 0 ? `冰箱有 ${fmtQty(have)}${unit ? ` ${unit}` : ''}` : '';
-                const sourceButtons = (
-                  <span className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
-                    <button
-                      type="button"
-                      className={src === 'buy' ? 'chip-active' : ''}
-                      onClick={() => toggleSource(c, 'buy')}
-                    >
-                      {src === 'buy' ? '✓ 已買' : '已買'}
-                    </button>
-                    <button
-                      type="button"
-                      className={src === 'stock' ? 'stock-active' : ''}
-                      onClick={() => toggleSource(c, 'stock')}
-                    >
-                      {src === 'stock' ? '✓ 家裡有' : '家裡有'}
-                    </button>
-                  </span>
-                );
-                if (pack) {
-                  const packs = packsNeeded(c.qty, pack);
-                  const needText = unit ? `${fmtQty(c.qty)} ${unit}` : fmtQty(c.qty);
-                  const specText = fmtPackLabel(pack, unit);
-                  return (
-                    <div key={c.itemId} className="stock-check-row">
-                      <div className="row spread" style={{ gap: 8 }}>
-                        <div className={`row ${c.packed ? 'checked' : ''}`} style={{ flex: 1, minWidth: 150, gap: 6, flexWrap: 'nowrap' }}>
-                          {it && <ItemIcon src={iconForItem(it, domain.id)} size={24} />}
-                          <div style={{ minWidth: 0 }}>
-                            <strong>{it?.name ?? '（已刪除的食材）'}</strong>
-                            <span style={{ marginLeft: 8, fontWeight: 700 }}>買 {packs} {pack.unit}</span>
-                            <span className="muted" style={{ marginLeft: 6, fontSize: '.82rem' }}>
-                              需 {needText}（{specText}）
-                            </span>
-                            {stockLabel && (
-                              <span className="chip" style={{ marginLeft: 6 }}>{stockLabel}</span>
-                            )}
-                          </div>
-                        </div>
-                        {sourceButtons}
-                        <button type="button" title="從清單移除" onClick={() => remove(c.itemId)}>✕</button>
-                      </div>
-                      <div className="row" style={{ gap: 6, marginTop: 6 }}>
-                        {allPacks.length > 0 && (
-                          <select
-                            aria-label={`${it?.name ?? '食材'} 購買包裝`}
-                            value={pack.id}
-                            onChange={(e) => patch(c.itemId, { packId: e.target.value })}
-                            style={{ maxWidth: 200 }}
-                          >
-                            {allPacks.map((p) => (
-                              <option key={p.id} value={p.id}>
-                                {fmtPackLabel(p, unit)}
-                              </option>
-                            ))}
-                          </select>
-                        )}
-                        <span className="qty-stepper" aria-label={`${it?.name ?? '食材'} 包裝數量`}>
-                          <button
-                            type="button"
-                            disabled={c.qty <= pack.size}
-                            onClick={() => patch(c.itemId, { qty: Math.max(pack.size, Math.round((c.qty - pack.size) * 10) / 10) })}
-                          >
-                            −
-                          </button>
-                          <span style={{ minWidth: '3.2em' }}>{packs} {pack.unit}</span>
-                          <button
-                            type="button"
-                            onClick={() => patch(c.itemId, { qty: Math.round((c.qty + pack.size) * 10) / 10 })}
-                          >
-                            ＋
-                          </button>
-                        </span>
-                      </div>
-                    </div>
-                  );
-                }
-                return (
-                  <div key={c.itemId} className="stock-check-row">
-                    <div className="row spread" style={{ gap: 8 }}>
-                      <div className={`row ${c.packed ? 'checked' : ''}`} style={{ flex: 1, minWidth: 140, gap: 6, flexWrap: 'nowrap' }}>
-                        {it && <ItemIcon src={iconForItem(it, domain.id)} size={24} />}
-                        <div style={{ minWidth: 0 }}>
-                          <strong>{it?.name ?? '（已刪除的食材）'}</strong>
-                          {stockLabel && (
-                            <span className="chip" style={{ marginLeft: 6 }}>{stockLabel}</span>
-                          )}
-                        </div>
-                      </div>
-                      <span className="row" style={{ gap: 6 }}>
-                        <QtyStepper value={c.qty} min={0.5} step={1} onChange={(n) => patch(c.itemId, { qty: n })} />
-                        {unit && <span className="muted">{unit}</span>}
-                      </span>
-                      {sourceButtons}
-                      <button type="button" title="從清單移除" onClick={() => remove(c.itemId)}>✕</button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </CategorySection>
-        ))}
-      </div>
     </>
   );
 }

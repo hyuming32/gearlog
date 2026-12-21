@@ -11,6 +11,8 @@ import { recipeOf } from './recipe';
 import { RecipeView } from './RecipeView';
 import { RecipeEditor } from './RecipeEditor';
 import { RecipeIOPanel } from './RecipeIOPanel';
+import { TodayCravingPanel } from './TodayCravingPanel';
+import { WeekPlanPanel } from './WeekPlanPanel';
 
 /** 採買類領域的食譜頁：卡片列表、檢視模式、編輯模式、JSON 匯入匯出 */
 export function RecipePage({ domain }: { domain: DomainConfig }) {
@@ -44,6 +46,7 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
 
   const [selectedId, setSelectedId] = useState<string | undefined>(() => searchParams.get('recipe') ?? undefined);
   const [mode, setMode] = useState<'view' | 'edit'>('view');
+  const [activeTab, setActiveTab] = useState<'recipes' | 'craving' | 'weekplan'>('recipes');
   const [search, setSearch] = useState('');
   const [sceneFilter, setSceneFilter] = useState<string>('');
   const [showIO, setShowIO] = useState(false);
@@ -177,100 +180,156 @@ export function RecipePage({ domain }: { domain: DomainConfig }) {
     );
   }
 
+  const openIOFromTab = () => {
+    setActiveTab('recipes');
+    setShowIO(true);
+  };
+
   return (
     <>
-      <div className="card form">
-        <div className="row spread">
-          <strong style={{ fontSize: '1.1rem' }}>📖 食譜（{loadouts.length}）</strong>
-          <div className="row" style={{ gap: 6 }}>
-            <button type="button" onClick={() => setShowIO((v) => !v)}>
-              匯入 / 匯出
-            </button>
-            <button type="button" className="primary" onClick={createRecipe}>
-              ＋ 新食譜
-            </button>
-          </div>
+      <div className="card" style={{ padding: 8 }}>
+        <div className="segmented">
+          <button
+            type="button"
+            className={activeTab === 'recipes' ? 'on' : ''}
+            style={{ flex: 1 }}
+            onClick={() => setActiveTab('recipes')}
+          >
+            📖 食譜
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'craving' ? 'on' : ''}
+            style={{ flex: 1 }}
+            onClick={() => setActiveTab('craving')}
+          >
+            🍽 今天想吃
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'weekplan' ? 'on' : ''}
+            style={{ flex: 1 }}
+            onClick={() => setActiveTab('weekplan')}
+          >
+            📅 一週菜單
+          </button>
         </div>
-
-        <div className="row">
-          <input
-            style={{ flex: 1, minWidth: 160 }}
-            placeholder="搜尋食譜名稱…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          {sceneFilter && (
-            <button type="button" onClick={() => setSceneFilter('')}>清除場景</button>
-          )}
-        </div>
-
-        {allScenes.length > 0 && (
-          <div className="row" style={{ gap: 6 }}>
-            <button
-              type="button"
-              className={`chip ${sceneFilter === '' ? 'chip-active' : ''}`}
-              onClick={() => setSceneFilter('')}
-            >
-              全部
-            </button>
-            {allScenes.map((s) => (
-              <button
-                key={s}
-                type="button"
-                className={`chip ${sceneFilter === s ? 'chip-active' : ''}`}
-                onClick={() => setSceneFilter((prev) => (prev === s ? '' : s))}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
-      {showIO && (
-        <RecipeIOPanel
+      {activeTab === 'craving' ? (
+        <TodayCravingPanel
           domain={domain}
           loadouts={loadouts}
-          allItemsMap={allItemsMap}
-          onClose={() => setShowIO(false)}
+          foodMap={foodMap}
+          onOpenRecipe={(id) => openRecipe(id, 'view')}
+          onOpenIO={openIOFromTab}
         />
-      )}
-
-      {filtered.length === 0 ? (
-        <div className="card muted">
-          {loadouts.length === 0
-            ? '還沒有食譜，點右上角「＋ 新食譜」或用「匯入 / 匯出」匯入 JSON。'
-            : '找不到符合條件的食譜。'}
-        </div>
+      ) : activeTab === 'weekplan' ? (
+        <WeekPlanPanel
+          domain={domain}
+          loadouts={loadouts}
+          foods={foods}
+          foodMap={foodMap}
+          onOpenRecipe={(id) => openRecipe(id, 'view')}
+          onOpenIO={openIOFromTab}
+        />
       ) : (
-        <div className="recipe-grid">
-          {filtered.map((l) => {
-            const r = recipeOf(l);
-            const ingCount = l.entries.filter((e) => e.itemId).length;
-            return (
-              <button
-                key={l.id}
-                type="button"
-                className="card recipe-card"
-                onClick={() => openRecipe(l.id, 'view')}
-              >
-                <div className="recipe-card-title">{l.name}</div>
-                <div className="row" style={{ gap: 6, marginTop: 6 }}>
-                  <span className="chip">{r.servings} 人份</span>
-                  {r.timeMin !== undefined && <span className="chip">約 {r.timeMin} 分鐘</span>}
-                  <span className="chip">{ingCount} 項食材</span>
-                </div>
-                {(r.scenes ?? []).length > 0 && (
-                  <div className="row" style={{ gap: 4, marginTop: 6 }}>
-                    {(r.scenes ?? []).map((s) => (
-                      <span key={s} className="muted" style={{ fontSize: '.8rem' }}>#{s}</span>
-                    ))}
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        <>
+          <div className="card form">
+            <div className="row spread">
+              <strong style={{ fontSize: '1.1rem' }}>📖 食譜（{loadouts.length}）</strong>
+              <div className="row" style={{ gap: 6 }}>
+                <button type="button" onClick={() => setShowIO((v) => !v)}>
+                  匯入 / 匯出
+                </button>
+                <button type="button" className="primary" onClick={createRecipe}>
+                  ＋ 新食譜
+                </button>
+              </div>
+            </div>
+
+            <div className="row">
+              <input
+                style={{ flex: 1, minWidth: 160 }}
+                placeholder="搜尋食譜名稱…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {sceneFilter && (
+                <button type="button" onClick={() => setSceneFilter('')}>清除場景</button>
+              )}
+            </div>
+
+            {allScenes.length > 0 && (
+              <div className="row" style={{ gap: 6 }}>
+                <button
+                  type="button"
+                  className={`chip ${sceneFilter === '' ? 'chip-active' : ''}`}
+                  onClick={() => setSceneFilter('')}
+                >
+                  全部
+                </button>
+                {allScenes.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={`chip ${sceneFilter === s ? 'chip-active' : ''}`}
+                    onClick={() => setSceneFilter((prev) => (prev === s ? '' : s))}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {showIO && (
+            <RecipeIOPanel
+              domain={domain}
+              loadouts={loadouts}
+              allItemsMap={allItemsMap}
+              onClose={() => setShowIO(false)}
+            />
+          )}
+
+          {filtered.length === 0 ? (
+            <div className="card muted">
+              {loadouts.length === 0
+                ? '還沒有食譜，點右上角「＋ 新食譜」或用「匯入 / 匯出」匯入 JSON。'
+                : '找不到符合條件的食譜。'}
+            </div>
+          ) : (
+            <div className="recipe-grid">
+              {filtered.map((l) => {
+                const r = recipeOf(l);
+                const ingCount = l.entries.filter((e) => e.itemId).length;
+                return (
+                  <button
+                    key={l.id}
+                    type="button"
+                    className="card recipe-card"
+                    onClick={() => openRecipe(l.id, 'view')}
+                  >
+                    <div className="recipe-card-title">{l.name}</div>
+                    <div className="row" style={{ gap: 6, marginTop: 6 }}>
+                      <span className="chip">{r.servings} 人份</span>
+                      {r.timeMin !== undefined && <span className="chip">約 {r.timeMin} 分鐘</span>}
+                      {r.course && <span className="chip">{r.course}</span>}
+                      <span className="chip">{ingCount} 項食材</span>
+                    </div>
+                    {(r.scenes ?? []).length > 0 && (
+                      <div className="row" style={{ gap: 4, marginTop: 6 }}>
+                        {(r.scenes ?? []).map((s) => (
+                          <span key={s} className="muted" style={{ fontSize: '.8rem' }}>#{s}</span>
+                        ))}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </>
       )}
     </>
   );

@@ -165,11 +165,28 @@ export interface CookLog {
   consumed?: { itemId: ID; lotId: ID; qty: number }[];
 }
 
+export type MealTag = '蛋白質增肌' | '膳食纖維' | '碳水補體力' | '好下飯料理' | '清爽無負擔';
+export type Course = '主菜' | '配菜' | '湯品' | '主食' | '一鍋到底' | '早餐' | '點心' | '飲品';
+
+/** 每 1 人份含幾「份」（台灣每日飲食指南的份數，可為 0、0.5、1、1.5、2…） */
+export interface NutritionServings {
+  grains: number;
+  veg: number;
+  fruit: number;
+  protein: number;
+  dairy: number;
+  fat: number;
+}
+
 /** 食譜資訊（採買類領域的 Loadout 使用） */
 export interface RecipeInfo {
   servings: number; // 這份食譜的基準人數，預設 2
   timeMin?: number; // 大約時間（分鐘）
   scenes?: string[]; // 適合場景，例如 ['露營','日常']
+  tags?: MealTag[]; // 類型標籤（今天想吃篩選用）
+  course?: Course; // 菜色類別（一週菜單搭配用）
+  hotpot?: boolean; // true = 鍋物（一週菜單早餐開關「早餐可以排鍋物」用）
+  nutrition?: NutritionServings; // 每 1 人份的六大類營養份數
   steps: string[]; // 做法，一步一行
   gearItemIds: ID[]; // 需要的器具，指向非 shopping 領域的 Item
   gearNames?: string[]; // 找不到對應裝備的器具名稱（純文字，例如匯入時沒對上的）
