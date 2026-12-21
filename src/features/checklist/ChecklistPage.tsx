@@ -114,15 +114,18 @@ export function ChecklistPage() {
     const visible = (current === ALL_DOMAINS ? loadouts : loadouts.filter((l) => l.domain === current)).filter(
       (l) => !isShopDomain(l.domain),
     );
-    const shopDomains = domains.filter((d) => isShopping(d) && (current === ALL_DOMAINS || d.id === current));
+    const shopDomains = current === ALL_DOMAINS ? [] : domains.filter((d) => isShopping(d) && d.id === current);
     const showGear = current === ALL_DOMAINS || !isShopDomain(current);
-    const visibleTrips = current === ALL_DOMAINS ? trips : trips.filter((t) => t.domain === current);
+    const visibleTrips =
+      current === ALL_DOMAINS
+        ? trips.filter((t) => !isShopDomain(t.domain))
+        : trips.filter((t) => t.domain === current);
     const statusOf = (t: Trip) =>
       isShopDomain(t.domain) ? `已買 ${t.checks.filter((c) => c.packed).length}/${t.checks.length}` : t.phase === 'unpacking' ? '撤收中' : '打包中';
     return (
       <>
         <div className="card">
-          <strong>{showGear ? '進行中的出勤與採買' : '進行中的採買清單'}</strong>
+          <strong>{showGear ? '進行中的出勤' : '進行中的採買清單'}</strong>
           {visibleTrips.length === 0 && <p className="muted">目前沒有進行中的清單。</p>}
           {visibleTrips.map((t) => (
             <button key={t.id} className="big" style={{ marginTop: 8 }} onClick={() => nav(`/checklist/${t.id}`)}>

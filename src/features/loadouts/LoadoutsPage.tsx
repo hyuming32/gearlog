@@ -12,14 +12,15 @@ import { CategorySection } from '@/components/CategorySection';
 import { PriorityBadge } from '@/components/PriorityBadge';
 import { computeWeight } from './weight';
 import { QuickAddFood } from '@/components/QuickAddFood';
-import { isShopping, labelsFor } from '@/lib/domainKind';
+import { isShopping, isWishlistDomain, labelsFor } from '@/lib/domainKind';
 import { RecipePage } from '@/features/recipes/RecipePage';
 import { fmtQty } from '@/features/recipes/recipe';
 
 /** 2 組合包：範本、即時負重、分類重量 */
 export function LoadoutsPage() {
   const { current, domains, domainById } = useDomain();
-  const domainId = current === ALL_DOMAINS ? domains[0]?.id : current;
+  const defaultGearDomain = domains.find((d) => !isShopping(d) && !isWishlistDomain(d)) ?? domains[0];
+  const domainId = current === ALL_DOMAINS ? defaultGearDomain?.id : current;
   const domain = domainId ? domainById(domainId) : undefined;
   const shopping = isShopping(domain);
   const L = labelsFor(domain);

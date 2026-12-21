@@ -4,11 +4,12 @@ import { db } from '@/db/db';
 import { tripsRepo } from '@/db/repo';
 import { useDomain } from '@/app/DomainContext';
 import { ALL_DOMAINS } from '@/domains';
+import { isShopping } from '@/lib/domainKind';
 
 /** 4 紀錄與覆盤：冗餘裝備、缺漏筆記、現場照片 */
 export function LogsPage() {
   const { current, domainById } = useDomain();
-  const trips =
+  const rawTrips =
     useLiveQuery(
       () =>
         db.trips
@@ -18,6 +19,11 @@ export function LogsPage() {
           .toArray(),
       [current],
     ) ?? [];
+  // 「全部」模式下排除採買類領域的紀錄
+  const trips = useMemo(
+    () => (current === ALL_DOMAINS ? rawTrips.filter((t) => !isShopping(domainById(t.domain))) : rawTrips),
+    [rawTrips, current, domainById],
+  );
   const [openId, setOpenId] = useState<string>();
   const trip = trips.find((t) => t.id === openId);
   const items = useLiveQuery(() => (trip ? db.items.bulkGet(trip.checks.map((c) => c.itemId)) : []), [trip]) ?? [];
