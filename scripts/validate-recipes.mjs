@@ -94,8 +94,8 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 147) {
-  errors.push(`recipes.length 必須至少為 147（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 200) {
+  errors.push(`recipes.length 必須至少為 200（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
