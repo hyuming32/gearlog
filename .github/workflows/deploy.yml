@@ -26,8 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Google OAuth Client ID 不是機密，放在 repo 的 Actions variables
-          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          # Google OAuth Client ID 不是機密；可用 repo 的 Actions variable 覆蓋，未設定時用預設值
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID || '234940518311-vhuqts6o4skaqgmsr30q7i10b1g22va5.apps.googleusercontent.com' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
