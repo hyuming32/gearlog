@@ -1,6 +1,13 @@
 import type { SpaceId } from '@/db/types';
 
-export type SyncStatus = 'offline' | 'signed_out' | 'idle' | 'syncing' | 'error' | 'conflict';
+export type SyncStatus =
+  | 'offline'
+  | 'signed_out'
+  | 'needs_auth'
+  | 'idle'
+  | 'syncing'
+  | 'error'
+  | 'conflict';
 
 /** 雲端儲存抽象層：目前只實作 Google Drive，之後可換別的後端 */
 export interface RemoteStore {
@@ -8,11 +15,25 @@ export interface RemoteStore {
   ensureRoot(space: SpaceId): Promise<string>;
   ensureFolder(parentId: string, name: string): Promise<string>;
   listChildren(folderId: string): Promise<RemoteFile[]>;
+  /** 列出所有屬於本 App 且未刪除的檔案（用於第一次全量同步） */
+  listAllAppFiles(): Promise<RemoteFile[]>;
   /** 自上次 token 之後的變更（Drive changes API） */
   listChanges(pageToken?: string): Promise<{ changes: RemoteFile[]; nextPageToken: string }>;
   readJson<T>(fileId: string): Promise<T>;
-  writeJson(parentId: string, name: string, data: unknown, fileId?: string): Promise<RemoteFile>;
-  writeBlob(parentId: string, name: string, blob: Blob, fileId?: string): Promise<RemoteFile>;
+  writeJson(
+    parentId: string,
+    name: string,
+    data: unknown,
+    fileId?: string,
+    appProperties?: Record<string, string>,
+  ): Promise<RemoteFile>;
+  writeBlob(
+    parentId: string,
+    name: string,
+    blob: Blob,
+    fileId?: string,
+    appProperties?: Record<string, string>,
+  ): Promise<RemoteFile>;
   readBlob(fileId: string): Promise<Blob>;
   rename(fileId: string, name: string): Promise<void>;
   trash(fileId: string): Promise<void>;

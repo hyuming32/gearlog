@@ -1,6 +1,6 @@
 # 03 Google Drive 同步
 
-> v0.1 只定義介面（`src/sync/`），實作為 TODO。App 目前完全以本機模式運作。
+> 目前狀態：**個人空間同步已實作**（登入、全量與增量 Pull、Push、LWW 衝突紀錄、縮圖同步）；**團隊空間**（`shared/`、Google Picker）尚未實作。
 
 ## 1. 檔案結構
 
@@ -40,19 +40,30 @@ GearLog/                          ← 個人空間根目錄
 ## 3. 登入與權限
 
 - Google Identity Services（token model），scope 用 **`drive.file`**：App 只能看到自己建立的檔案或使用者用 Picker 選取的檔案，不會碰到使用者其他 Drive 資料。
-- Client ID 放在 `.env` 的 `VITE_GOOGLE_CLIENT_ID`。
-- 純前端，不需要後端伺服器。access token 約 1 小時過期，靜默重取。
+- Client ID 放在 `.env` 的 `VITE_GOOGLE_CLIENT_ID`，範例：
+  ```env
+  VITE_GOOGLE_CLIENT_ID=<你的用戶端 ID>.apps.googleusercontent.com
+  ```
+- 純前端，不需要後端伺服器。access token 約 1 小時過期，剩餘不到 5 分鐘時嘗試靜默重取；若瀏覽器阻擋非手勢彈窗，頂部狀態燈會切換為「請重新登入」。
 
 ## 4. 同步流程（per-file sync）
 
-觸發時機：App 開啟、回到前景、本機寫入後 debounce 5 秒、手動點同步燈號。
+觸發時機：App 開啟、登入成功、回到前景、恢復連線、本機寫入後 debounce 5 秒、手動點同步燈號。
 
-1. **Push**：找出 `dirty = 1` 的實體
-   - 寫入對應 JSON（新檔或更新），照片只傳縮圖
-   - `deleted = true` → 把遠端檔案丟到垃圾桶，成功後刪除本機紀錄
-   - 成功後 `dirty = 0`，在 `syncRecords` 記下 `driveFileId` 與 `syncedRev`
-2. **Pull**：用 Drive Changes API（`changes.list` + `startPageToken`）只取變更過的檔案，逐檔比對
-3. 個人空間與團隊空間各跑一次
+採用**先 Pull 再 Push**，避免本機在尚未得知遠端新版本的情況下盲目上傳、直接覆蓋另一台裝置剛寫入的資料；先 Pull 可以透過 `resolve()` 偵測衝突並先完成 LWW 判定，Push 階段再把本機勝出與新增／修改的內容寫回雲端。
+
+1. **Pull**
+   - 第一次同步（沒有 `sync.startPageToken`）：先呼叫 `changes.getStartPageToken` 記錄起點，再以 `listAllAppFiles()` 全量拉取所有 `appProperties.gearlogApp='1'` 的檔案。
+   - 後續同步：以 `changes.list` + `startPageToken` 只取變更過的檔案。
+   - 先處理 `domains`、`suggestions`、`items`、`loadouts`、`trips`，最後才處理 `photos`（下載縮圖，不含原圖）。
+   - 逐檔比對 `resolve(local, remote, syncRecord.syncedRev)`：遠端贏就覆蓋本機（`dirty=0`）；本機贏就維持 `dirty=1` 並更新 `syncedRev` 為遠端版本，等下一步 Push 覆蓋；輸掉的版本存進 `db.settings['sync.conflicts']`（最多 50 筆）。
+   - 遠端被刪除或丟到垃圾桶時：若本機非 `dirty` 就刪除本機紀錄（物品／出勤連帶刪除照片）；若本機 `dirty` 就保留本機並清掉遠端 ID，讓 Push 重建。
+2. **Push**
+   - 找出 `dirty = 1` 且 `space` 為 `'personal'`（或缺值）的實體，去掉 `dirty` 後寫入對應路徑；照片只傳縮圖到擁有者資料夾（擁有者尚未上傳就等下一輪）。
+   - 物品／出勤名稱改變時順便 rename 遠端資料夾。
+   - `deleted = true` → 把遠端檔案（或整個資料夾）丟到垃圾桶，成功後刪除本機紀錄。
+   - 成功後在 transaction 內確認 `rev` 未在上傳期間變動，才設 `dirty = 0` 並更新 `syncRecords`。
+3. 目前僅執行個人空間；團隊空間（`shared/`）待後續實作。
 
 ## 5. 衝突處理
 

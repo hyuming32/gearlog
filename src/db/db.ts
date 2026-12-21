@@ -7,6 +7,7 @@ export interface SyncRecord {
   key: string; // 例如 'items/abc123'、'photos/xyz'、'domains'
   driveFileId?: string;
   driveFolderId?: string;
+  folderName?: string;
   remoteModifiedTime?: string;
   syncedRev?: number;
 }

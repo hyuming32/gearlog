@@ -6,11 +6,13 @@ import { DomainProvider } from './app/DomainContext';
 import { requestPersistentStorage } from './db/db';
 import { groceryTemplate, wishlistTemplate } from './domains';
 import { ensureBuiltinDomain } from './domains/install';
+import { syncEngine } from './sync/syncEngine';
 import './app/styles.css';
 
 requestPersistentStorage();
 ensureBuiltinDomain(groceryTemplate).catch((e) => console.error('自動加入食材採購領域失敗', e));
 ensureBuiltinDomain(wishlistTemplate).catch((e) => console.error('自動加入想買還沒買領域失敗', e));
+syncEngine.start();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
