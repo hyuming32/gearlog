@@ -245,6 +245,17 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
   };
 }
 
+/** 讀取內建食譜包（附加時間戳並關閉快取，避免讀到舊版 JSON） */
+export async function fetchBuiltinRecipePack(): Promise<RecipeBundleJSON> {
+  const url = `${import.meta.env.BASE_URL}recipes/basic-100.json?v=${Date.now()}`;
+  const resp = await fetch(url, { cache: 'no-store' });
+  if (!resp.ok) {
+    throw new Error(`讀取內建食譜包失敗（HTTP ${resp.status}）。`);
+  }
+  const text = await resp.text();
+  return parseRecipeBundle(text);
+}
+
 /** 匯入食譜 JSON 到指定的 shopping 領域 */
 export async function importRecipesToDomain(
   domain: DomainConfig,

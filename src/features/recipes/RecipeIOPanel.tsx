@@ -3,6 +3,7 @@ import type { DomainConfig, Item, Loadout } from '@/db/types';
 import {
   backfillRecipeMetaToDomain,
   exportRecipesToJSON,
+  fetchBuiltinRecipePack,
   importRecipesToDomain,
   parseRecipeBundle,
 } from './recipeIO';
@@ -28,11 +29,10 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
 
   useEffect(() => {
     let alive = true;
-    fetch(`${import.meta.env.BASE_URL}recipes/basic-100.json`)
-      .then((resp) => (resp.ok ? resp.json() : null))
-      .then((data: { recipes?: unknown[] } | null) => {
-        if (!alive || !data || !Array.isArray(data.recipes)) return;
-        setBuiltinCount(data.recipes.length);
+    fetchBuiltinRecipePack()
+      .then((bundle) => {
+        if (!alive) return;
+        setBuiltinCount(bundle.recipes.length);
       })
       .catch(() => {
         // 靜默失敗，按鈕顯示「全部」
@@ -105,15 +105,10 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
 
     setBusy(true);
     try {
-      const resp = await fetch(`${import.meta.env.BASE_URL}recipes/basic-100.json`);
-      if (!resp.ok) {
-        throw new Error(`讀取內建食譜包失敗（HTTP ${resp.status}）。`);
-      }
-      const text = await resp.text();
-      const bundle = parseRecipeBundle(text);
+      const bundle = await fetchBuiltinRecipePack();
       setBuiltinCount(bundle.recipes.length);
       const res = await importRecipesToDomain(domain, bundle);
-      setMessage(formatImportMessage('內建食譜包匯入完成', res));
+      setMessage(formatImportMessage(`內建食譜包（${bundle.recipes.length} 道）匯入完成`, res));
     } catch (err) {
       setError(err instanceof Error ? `匯入失敗：${err.message}` : '匯入時發生未知錯誤。');
     } finally {
@@ -126,18 +121,13 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
     setMessage(null);
     setBusy(true);
     try {
-      const resp = await fetch(`${import.meta.env.BASE_URL}recipes/basic-100.json`);
-      if (!resp.ok) {
-        throw new Error(`讀取內建食譜包失敗（HTTP ${resp.status}）。`);
-      }
-      const text = await resp.text();
-      const bundle = parseRecipeBundle(text);
+      const bundle = await fetchBuiltinRecipePack();
       setBuiltinCount(bundle.recipes.length);
       const res = await backfillRecipeMetaToDomain(domain.id, bundle);
       if (res.updated > 0) {
-        setMessage(`已補上 ${res.updated} 道食譜的類型標籤、菜色類別與營養份數（比對到 ${res.matched} 道同名食譜，未修改食材、步驟與心得）。`);
+        setMessage(`內建包 ${bundle.recipes.length} 道，比對到 ${res.matched} 道同名食譜，已補上 ${res.updated} 道缺少的欄位（類型標籤、菜色類別、料理風格與營養份數；未修改食材、步驟與心得）。`);
       } else {
-        setMessage(`比對到 ${res.matched} 道同名食譜，沒有需要補上的缺少欄位。`);
+        setMessage(`內建包 ${bundle.recipes.length} 道，比對到 ${res.matched} 道同名食譜，沒有需要補上的缺少欄位。`);
       }
     } catch (err) {
       setError(err instanceof Error ? `補標籤失敗：${err.message}` : '補標籤時發生未知錯誤。');

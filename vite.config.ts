@@ -28,6 +28,15 @@ export default defineConfig({
       },
       workbox: {
         navigateFallbackDenylist: [/^\/privacy\.html$/, /^\/terms\.html$/],
+        runtimeCaching: [
+          {
+            urlPattern: /\/recipes\/.*\.json/,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'recipes-json',
+            },
+          },
+        ],
       },
       devOptions: { enabled: false },
     }),
