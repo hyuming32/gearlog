@@ -94,11 +94,14 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 200) {
-  errors.push(`recipes.length 必須至少為 200（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 300) {
+  errors.push(`recipes.length 必須至少為 300（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
+const approxRecipeNames = new Map();
+const normalizeApproxName = (name) =>
+  name.replace(/簡易|版|[的式風\s]/g, '').toLowerCase();
 const ingredientSpec = new Map();
 const sceneCounts = new Map();
 const tagCounts = new Map();
@@ -120,6 +123,14 @@ for (const [idx, r] of data.recipes.entries()) {
     errors.push(`食譜名稱重複：「${rName}」`);
   }
   recipeNames.add(normName);
+
+  const approxName = normalizeApproxName(rName);
+  const prevApprox = approxRecipeNames.get(approxName);
+  if (prevApprox && prevApprox.toLowerCase() !== normName) {
+    errors.push(`食譜名稱近似重複：「${prevApprox}」與「${rName}」`);
+  } else if (!prevApprox) {
+    approxRecipeNames.set(approxName, rName);
+  }
 
   if (typeof r.servings !== 'number' || !Number.isFinite(r.servings) || r.servings <= 0) {
     errors.push(`「${rName}」: servings 必須大於 0（目前為 ${r.servings}）`);
