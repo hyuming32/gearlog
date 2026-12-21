@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
 import { loadoutsRepo } from '@/db/repo';
-import type { DomainConfig, Item, Loadout, TripCheck } from '@/db/types';
+import type { DietaryTag, DomainConfig, Item, Loadout, TripCheck } from '@/db/types';
 import { stockOf } from '@/features/stock/stock';
+import { DIETARY_TAGS } from './nutrition';
 import { fmtQty, recipeAdds, recipeOf } from './recipe';
 import { unitOf } from './pack';
 import {
+  computeChineseStyleCounts,
   computeIngredientGroupStats,
   computeMedStyleCounts,
+  computeSeaStyleCounts,
   computeWesternStyleCounts,
   CUISINE_FILTER_CHIPS,
   displayCuisineLabel,
@@ -18,8 +21,10 @@ import {
   groupRecipesByCourse,
   hasActiveBrowseFilter,
   type BrowseCourseKey,
+  type ChineseStyleFilter,
   type CuisineFilter,
   type MedStyleFilter,
+  type SeaStyleFilter,
   type WesternStyleFilter,
 } from './recipeBrowse';
 
@@ -95,8 +100,11 @@ export function RecipeBrowser({
 }: RecipeBrowserProps) {
   const [search, setSearch] = useState('');
   const [cuisineFilter, setCuisineFilter] = useState<CuisineFilter>('全部');
+  const [chineseStyleFilter, setChineseStyleFilter] = useState<ChineseStyleFilter>('全部中式');
   const [westernStyleFilter, setWesternStyleFilter] = useState<WesternStyleFilter>('全部西式');
   const [medStyleFilter, setMedStyleFilter] = useState<MedStyleFilter>('全部地中海');
+  const [seaStyleFilter, setSeaStyleFilter] = useState<SeaStyleFilter>('全部東南亞');
+  const [dietaryFilters, setDietaryFilters] = useState<DietaryTag[]>([]);
   const [groupFilter, setGroupFilter] = useState<string>(initialGroupFilter);
   const [ingredientFilter, setIngredientFilter] = useState<string>(initialIngredientFilter);
   const [openCourses, setOpenCourses] = useState<Set<BrowseCourseKey>>(() => readOpenCourses());
@@ -111,6 +119,7 @@ export function RecipeBrowser({
   const isFiltering = hasActiveBrowseFilter({
     search,
     cuisineFilter,
+    dietaryFilters,
     groupFilter,
     ingredientFilter,
   });
@@ -121,12 +130,20 @@ export function RecipeBrowser({
   );
   const activeSubItems = groupFilter ? (groupStats.subItemsByGroup.get(groupFilter) ?? []) : [];
 
+  const chineseStyleCounts = useMemo(
+    () => computeChineseStyleCounts(loadouts),
+    [loadouts],
+  );
   const westernStyleCounts = useMemo(
     () => computeWesternStyleCounts(loadouts),
     [loadouts],
   );
   const medStyleCounts = useMemo(
     () => computeMedStyleCounts(loadouts),
+    [loadouts],
+  );
+  const seaStyleCounts = useMemo(
+    () => computeSeaStyleCounts(loadouts),
     [loadouts],
   );
 
@@ -138,12 +155,28 @@ export function RecipeBrowser({
         domainId: domain.id,
         search,
         cuisineFilter,
+        chineseStyleFilter,
         westernStyleFilter,
         medStyleFilter,
+        seaStyleFilter,
+        dietaryFilters,
         groupFilter,
         ingredientFilter,
       }),
-    [loadouts, foodMap, domain.id, search, cuisineFilter, westernStyleFilter, medStyleFilter, groupFilter, ingredientFilter],
+    [
+      loadouts,
+      foodMap,
+      domain.id,
+      search,
+      cuisineFilter,
+      chineseStyleFilter,
+      westernStyleFilter,
+      medStyleFilter,
+      seaStyleFilter,
+      dietaryFilters,
+      groupFilter,
+      ingredientFilter,
+    ],
   );
 
   const courseSections = useMemo(() => groupRecipesByCourse(filtered), [filtered]);
@@ -217,11 +250,20 @@ export function RecipeBrowser({
     setServingsMap((prev) => ({ ...prev, [id]: Math.max(1, n) }));
   };
 
+  const toggleDietaryFilter = (tag: DietaryTag) => {
+    setDietaryFilters((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
+    );
+  };
+
   const clearAllFilters = () => {
     setSearch('');
     setCuisineFilter('全部');
+    setChineseStyleFilter('全部中式');
     setWesternStyleFilter('全部西式');
     setMedStyleFilter('全部地中海');
+    setSeaStyleFilter('全部東南亞');
+    setDietaryFilters([]);
     setGroupFilter('');
     setIngredientFilter('');
     onClearExternalFilter?.();
@@ -315,14 +357,41 @@ export function RecipeBrowser({
               onClick={() => {
                 const next: CuisineFilter = cuisineFilter === c && c !== '全部' ? '全部' : c;
                 setCuisineFilter(next);
+                if (next !== '中式') setChineseStyleFilter('全部中式');
                 if (next !== '西式') setWesternStyleFilter('全部西式');
                 if (next !== '地中海') setMedStyleFilter('全部地中海');
+                if (next !== '東南亞') setSeaStyleFilter('全部東南亞');
               }}
             >
               {c}
             </button>
           ))}
         </div>
+
+        {/* 點選「中式」時顯示第二排細分 chip */}
+        {cuisineFilter === '中式' && chineseStyleCounts.length > 0 && (
+          <div className="chip-scroll-row" role="group" aria-label="中式細分篩選">
+            <button
+              type="button"
+              className={`chip chip-sub ${chineseStyleFilter === '全部中式' ? 'chip-active' : ''}`}
+              onClick={() => setChineseStyleFilter('全部中式')}
+            >
+              全部中式
+            </button>
+            {chineseStyleCounts.map(({ style, count }) => (
+              <button
+                key={style}
+                type="button"
+                className={`chip chip-sub ${chineseStyleFilter === style ? 'chip-active' : ''}`}
+                onClick={() =>
+                  setChineseStyleFilter((prev) => (prev === style ? '全部中式' : style))
+                }
+              >
+                {style} {count}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* 點選「西式」時顯示第二排細分 chip */}
         {cuisineFilter === '西式' && westernStyleCounts.length > 0 && (
@@ -373,6 +442,52 @@ export function RecipeBrowser({
             ))}
           </div>
         )}
+
+        {/* 點選「東南亞」時顯示第二排細分 chip */}
+        {cuisineFilter === '東南亞' && seaStyleCounts.length > 0 && (
+          <div className="chip-scroll-row" role="group" aria-label="東南亞細分篩選">
+            <button
+              type="button"
+              className={`chip chip-sub ${seaStyleFilter === '全部東南亞' ? 'chip-active' : ''}`}
+              onClick={() => setSeaStyleFilter('全部東南亞')}
+            >
+              全部東南亞
+            </button>
+            {seaStyleCounts.map(({ style, count }) => (
+              <button
+                key={style}
+                type="button"
+                className={`chip chip-sub ${seaStyleFilter === style ? 'chip-active' : ''}`}
+                onClick={() =>
+                  setSeaStyleFilter((prev) => (prev === style ? '全部東南亞' : style))
+                }
+              >
+                {style} {count}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* 飲食需求：獨立一排可複選 chip（放在「依食材」上方） */}
+        <div className="chip-scroll-row" role="group" aria-label="飲食需求篩選">
+          <span className="muted" style={{ fontSize: '.8rem', whiteSpace: 'nowrap', alignSelf: 'center' }}>
+            飲食需求
+          </span>
+          {DIETARY_TAGS.map((tag) => {
+            const active = dietaryFilters.includes(tag);
+            return (
+              <button
+                key={tag}
+                type="button"
+                className={`chip ${active ? 'chip-active' : ''}`}
+                aria-pressed={active}
+                onClick={() => toggleDietaryFilter(tag)}
+              >
+                {tag}
+              </button>
+            );
+          })}
+        </div>
 
         {/* 第二排：依食材（保留既有群組與細分） */}
         {groupStats.groups.length > 0 && (

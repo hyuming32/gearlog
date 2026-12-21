@@ -1,9 +1,37 @@
 import { db } from '@/db/db';
 import { domainsRepo, itemsRepo, loadoutsRepo } from '@/db/repo';
-import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, MedStyle, NutritionServings, PackOption, PackOptionJSON, PackSpec, RecipeInfo, WesternStyle } from '@/db/types';
+import type {
+  ChineseStyle,
+  Course,
+  Cuisine,
+  DietaryTag,
+  DomainConfig,
+  Item,
+  Loadout,
+  LoadoutEntry,
+  MealTag,
+  MedStyle,
+  NutritionServings,
+  PackOption,
+  PackOptionJSON,
+  PackSpec,
+  RecipeInfo,
+  SeaStyle,
+  WesternStyle,
+} from '@/db/types';
 import { isShopping, isWishlist } from '@/lib/domainKind';
 import { newId } from '@/lib/id';
-import { sanitizeCourse, sanitizeCuisine, sanitizeMealTags, sanitizeMedStyle, sanitizeNutrition, sanitizeWesternStyle } from './nutrition';
+import {
+  sanitizeChineseStyle,
+  sanitizeCourse,
+  sanitizeCuisine,
+  sanitizeDietaryTags,
+  sanitizeMealTags,
+  sanitizeMedStyle,
+  sanitizeNutrition,
+  sanitizeSeaStyle,
+  sanitizeWesternStyle,
+} from './nutrition';
 import { defaultPackOf, packIdentityKey, packsOf } from './pack';
 import { recipeOf } from './recipe';
 
@@ -32,9 +60,12 @@ export interface RecipeEntryJSON {
   tags?: MealTag[];
   course?: Course;
   cuisine?: Cuisine;
+  chineseStyle?: ChineseStyle;
   westernStyle?: WesternStyle;
   medStyle?: MedStyle;
+  seaStyle?: SeaStyle;
   mediterranean?: boolean;
+  dietary?: DietaryTag[];
   hotpot?: boolean;
   nutrition?: NutritionServings;
   gear?: string[];
@@ -168,9 +199,12 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
     const tags = sanitizeMealTags(r.tags);
     const course = sanitizeCourse(r.course);
     const cuisine = sanitizeCuisine(r.cuisine);
+    const chineseStyle = cuisine === '中式' ? sanitizeChineseStyle(r.chineseStyle) : undefined;
     const westernStyle = cuisine === '西式' ? sanitizeWesternStyle(r.westernStyle) : undefined;
     const medStyle = cuisine === '地中海' ? sanitizeMedStyle(r.medStyle) : undefined;
+    const seaStyle = cuisine === '東南亞' ? sanitizeSeaStyle(r.seaStyle) : undefined;
     const mediterranean = r.mediterranean === true ? true : undefined;
+    const dietary = sanitizeDietaryTags(r.dietary);
     const hotpot = r.hotpot === true ? true : undefined;
     const nutrition = sanitizeNutrition(r.nutrition);
     const gear =
@@ -232,9 +266,12 @@ export function parseRecipeBundle(raw: string): RecipeBundleJSON {
       ...(tags && tags.length > 0 ? { tags } : {}),
       ...(course ? { course } : {}),
       ...(cuisine ? { cuisine } : {}),
+      ...(chineseStyle ? { chineseStyle } : {}),
       ...(westernStyle ? { westernStyle } : {}),
       ...(medStyle ? { medStyle } : {}),
+      ...(seaStyle ? { seaStyle } : {}),
       ...(mediterranean ? { mediterranean: true } : {}),
+      ...(dietary && dietary.length > 0 ? { dietary } : {}),
       ...(hotpot ? { hotpot: true } : {}),
       ...(nutrition ? { nutrition } : {}),
       ...(gear && gear.length > 0 ? { gear } : {}),
@@ -421,9 +458,12 @@ export async function importRecipesToDomain(
       ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
       ...(r.course ? { course: r.course } : {}),
       ...(r.cuisine ? { cuisine: r.cuisine } : {}),
+      ...(r.cuisine === '中式' && r.chineseStyle ? { chineseStyle: r.chineseStyle } : {}),
       ...(r.cuisine === '西式' && r.westernStyle ? { westernStyle: r.westernStyle } : {}),
       ...(r.cuisine === '地中海' && r.medStyle ? { medStyle: r.medStyle } : {}),
+      ...(r.cuisine === '東南亞' && r.seaStyle ? { seaStyle: r.seaStyle } : {}),
       ...(r.mediterranean === true ? { mediterranean: true } : {}),
+      ...(r.dietary && r.dietary.length > 0 ? { dietary: r.dietary } : {}),
       ...(prevRecipe?.favorite === true ? { favorite: true } : {}),
       ...(r.hotpot === true ? { hotpot: true } : {}),
       ...(r.nutrition ? { nutrition: r.nutrition } : {}),
@@ -515,9 +555,12 @@ export function exportRecipesToJSON(
         ...(r.tags && r.tags.length > 0 ? { tags: r.tags } : {}),
         ...(r.course ? { course: r.course } : {}),
         ...(r.cuisine ? { cuisine: r.cuisine } : {}),
+        ...(r.cuisine === '中式' && r.chineseStyle ? { chineseStyle: r.chineseStyle } : {}),
         ...(r.cuisine === '西式' && r.westernStyle ? { westernStyle: r.westernStyle } : {}),
         ...(r.cuisine === '地中海' && r.medStyle ? { medStyle: r.medStyle } : {}),
+        ...(r.cuisine === '東南亞' && r.seaStyle ? { seaStyle: r.seaStyle } : {}),
         ...(r.mediterranean === true ? { mediterranean: true } : {}),
+        ...(r.dietary && r.dietary.length > 0 ? { dietary: r.dietary } : {}),
         ...(r.hotpot === true ? { hotpot: true } : {}),
         ...(r.nutrition ? { nutrition: r.nutrition } : {}),
         ...(gear.length > 0 ? { gear } : {}),
@@ -569,6 +612,10 @@ export async function backfillRecipeMetaToDomain(
       next.cuisine = src.cuisine;
       changed = true;
     }
+    if (!cur.chineseStyle && next.cuisine === '中式' && src.chineseStyle) {
+      next.chineseStyle = src.chineseStyle;
+      changed = true;
+    }
     if (!cur.westernStyle && (next.cuisine === '西式') && src.westernStyle) {
       next.westernStyle = src.westernStyle;
       changed = true;
@@ -577,8 +624,16 @@ export async function backfillRecipeMetaToDomain(
       next.medStyle = src.medStyle;
       changed = true;
     }
+    if (!cur.seaStyle && next.cuisine === '東南亞' && src.seaStyle) {
+      next.seaStyle = src.seaStyle;
+      changed = true;
+    }
     if (!cur.mediterranean && src.mediterranean === true) {
       next.mediterranean = true;
+      changed = true;
+    }
+    if ((!cur.dietary || cur.dietary.length === 0) && src.dietary && src.dietary.length > 0) {
+      next.dietary = src.dietary;
       changed = true;
     }
     if (!cur.hotpot && src.hotpot === true) {

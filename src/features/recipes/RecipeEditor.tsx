@@ -1,10 +1,36 @@
 import { useMemo, useState } from 'react';
 import { loadoutsRepo } from '@/db/repo';
-import type { Course, Cuisine, DomainConfig, Item, Loadout, LoadoutEntry, MealTag, MedStyle, NutritionServings, WesternStyle } from '@/db/types';
+import type {
+  ChineseStyle,
+  Course,
+  Cuisine,
+  DietaryTag,
+  DomainConfig,
+  Item,
+  Loadout,
+  LoadoutEntry,
+  MealTag,
+  MedStyle,
+  NutritionServings,
+  SeaStyle,
+  WesternStyle,
+} from '@/db/types';
 import { groupByCategory } from '@/lib/grouping';
 import { CategorySection } from '@/components/CategorySection';
 import { QuickAddFood } from '@/components/QuickAddFood';
-import { COURSES, CUISINES, emptyNutrition, MEAL_TAG_META, MEAL_TAGS, MED_STYLES, SIX_GROUPS, WESTERN_STYLES } from './nutrition';
+import {
+  CHINESE_STYLES,
+  COURSES,
+  CUISINES,
+  DIETARY_TAGS,
+  emptyNutrition,
+  MEAL_TAG_META,
+  MEAL_TAGS,
+  MED_STYLES,
+  SEA_STYLES,
+  SIX_GROUPS,
+  WESTERN_STYLES,
+} from './nutrition';
 import { DEFAULT_SCENES, recipeOf } from './recipe';
 
 interface RecipeEditorProps {
@@ -64,6 +90,12 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
     const cur = recipe.tags ?? [];
     const next = cur.includes(tag) ? cur.filter((t) => t !== tag) : [...cur, tag];
     updateRecipe({ tags: next.length > 0 ? next : undefined });
+  };
+
+  const toggleDietary = (tag: DietaryTag) => {
+    const cur = recipe.dietary ?? [];
+    const next = cur.includes(tag) ? cur.filter((t) => t !== tag) : [...cur, tag];
+    updateRecipe({ dietary: next.length > 0 ? next : undefined });
   };
 
   const updateNutritionField = (key: keyof NutritionServings, rawValue: string) => {
@@ -238,8 +270,10 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
                 const nextCuisine = e.target.value ? (e.target.value as Cuisine) : undefined;
                 updateRecipe({
                   cuisine: nextCuisine,
+                  ...(nextCuisine !== '中式' ? { chineseStyle: undefined } : {}),
                   ...(nextCuisine !== '西式' ? { westernStyle: undefined } : {}),
                   ...(nextCuisine !== '地中海' ? { medStyle: undefined } : {}),
+                  ...(nextCuisine !== '東南亞' ? { seaStyle: undefined } : {}),
                 });
               }}
             >
@@ -249,6 +283,24 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
               ))}
             </select>
           </label>
+          {recipe.cuisine === '中式' && (
+            <label style={{ flex: 1, minWidth: 120 }}>
+              中式細分
+              <select
+                value={recipe.chineseStyle ?? ''}
+                onChange={(e) =>
+                  updateRecipe({
+                    chineseStyle: e.target.value ? (e.target.value as ChineseStyle) : undefined,
+                  })
+                }
+              >
+                <option value="">未指定</option>
+                {CHINESE_STYLES.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {recipe.cuisine === '西式' && (
             <label style={{ flex: 1, minWidth: 120 }}>
               西式細分
@@ -285,6 +337,24 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
               </select>
             </label>
           )}
+          {recipe.cuisine === '東南亞' && (
+            <label style={{ flex: 1, minWidth: 120 }}>
+              東南亞細分
+              <select
+                value={recipe.seaStyle ?? ''}
+                onChange={(e) =>
+                  updateRecipe({
+                    seaStyle: e.target.value ? (e.target.value as SeaStyle) : undefined,
+                  })
+                }
+              >
+                <option value="">未指定</option>
+                {SEA_STYLES.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {recipe.cuisine !== '地中海' && (
             <label className="row" style={{ gap: 6, paddingBottom: 6, cursor: 'pointer', whiteSpace: 'nowrap' }}>
               <input
@@ -305,6 +375,25 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
             />
             鍋物
           </label>
+        </div>
+
+        <div>
+          <div className="muted" style={{ marginBottom: 6 }}>飲食需求（可複選）</div>
+          <div className="row" style={{ gap: 6 }}>
+            {DIETARY_TAGS.map((tag) => {
+              const active = (recipe.dietary ?? []).includes(tag);
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  className={`chip ${active ? 'chip-active' : ''}`}
+                  onClick={() => toggleDietary(tag)}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div>

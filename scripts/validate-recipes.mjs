@@ -27,12 +27,22 @@ const ALLOWED_COURSES = new Set([
 
 const ALLOWED_CUISINES = new Set([
   '台式',
+  '中式',
   '日式',
   '韓式',
   '西式',
   '地中海',
   '東南亞',
+  '印度',
+  '墨西哥',
   '其他',
+]);
+
+const ALLOWED_CHINESE_STYLES = new Set([
+  '川菜',
+  '粵港',
+  '江浙',
+  '客家',
 ]);
 
 const ALLOWED_WESTERN_STYLES = new Set([
@@ -49,6 +59,24 @@ const ALLOWED_MED_STYLES = new Set([
   '中東',
   '北非',
   '土耳其',
+]);
+
+const ALLOWED_SEA_STYLES = new Set([
+  '泰式',
+  '越式',
+  '星馬',
+  '印尼',
+]);
+
+const ALLOWED_DIETARY_TAGS = new Set([
+  '全素',
+  '蛋奶素',
+  '五辛素',
+  '低醣',
+  '兒童友善',
+  '便當菜',
+  '一人料理',
+  '宴客菜',
 ]);
 
 const NUTRITION_KEYS = ['grains', 'veg', 'fruit', 'protein', 'dairy', 'fat'];
@@ -120,21 +148,24 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 318) {
-  errors.push(`recipes.length 必須至少為 318（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 364) {
+  errors.push(`recipes.length 必須至少為 364（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
 const approxRecipeNames = new Map();
 const normalizeApproxName = (name) =>
-  name.replace(/簡易|版|[的式風\s]/g, '').toLowerCase();
+  name.replace(/簡易|風味|家常|川味|版|[的式風\s]/g, '').toLowerCase();
 const ingredientSpec = new Map();
 const sceneCounts = new Map();
 const tagCounts = new Map();
 const courseCounts = new Map();
 const cuisineCounts = new Map();
+const chineseStyleCounts = new Map();
 const westernStyleCounts = new Map();
 const medStyleCounts = new Map();
+const seaStyleCounts = new Map();
+const dietaryCounts = new Map();
 let mediterraneanFlagCount = 0;
 
 for (const [idx, r] of data.recipes.entries()) {
@@ -208,6 +239,17 @@ for (const [idx, r] of data.recipes.entries()) {
     cuisineCounts.set(r.cuisine, (cuisineCounts.get(r.cuisine) ?? 0) + 1);
   }
 
+  // 檢查 chineseStyle（若存在，僅允許出現在 cuisine='中式' 且值必須合法）
+  if (r.chineseStyle !== undefined) {
+    if (r.cuisine !== '中式') {
+      errors.push(`「${rName}」: chineseStyle 只允許出現在 cuisine="中式" 的食譜（目前 cuisine=${r.cuisine}）`);
+    } else if (typeof r.chineseStyle !== 'string' || !ALLOWED_CHINESE_STYLES.has(r.chineseStyle)) {
+      errors.push(`「${rName}」: chineseStyle「${r.chineseStyle}」不在允許清單`);
+    } else {
+      chineseStyleCounts.set(r.chineseStyle, (chineseStyleCounts.get(r.chineseStyle) ?? 0) + 1);
+    }
+  }
+
   // 檢查 westernStyle（若存在，僅允許出現在 cuisine='西式' 且值必須合法）
   if (r.westernStyle !== undefined) {
     if (r.cuisine !== '西式') {
@@ -230,12 +272,42 @@ for (const [idx, r] of data.recipes.entries()) {
     }
   }
 
+  // 檢查 seaStyle（若存在，僅允許出現在 cuisine='東南亞' 且值必須合法）
+  if (r.seaStyle !== undefined) {
+    if (r.cuisine !== '東南亞') {
+      errors.push(`「${rName}」: seaStyle 只允許出現在 cuisine="東南亞" 的食譜（目前 cuisine=${r.cuisine}）`);
+    } else if (typeof r.seaStyle !== 'string' || !ALLOWED_SEA_STYLES.has(r.seaStyle)) {
+      errors.push(`「${rName}」: seaStyle「${r.seaStyle}」不在允許清單`);
+    } else {
+      seaStyleCounts.set(r.seaStyle, (seaStyleCounts.get(r.seaStyle) ?? 0) + 1);
+    }
+  }
+
   // 檢查 mediterranean（若存在必須為 boolean）
   if (r.mediterranean !== undefined) {
     if (typeof r.mediterranean !== 'boolean') {
       errors.push(`「${rName}」: mediterranean 若存在必須為布林值（目前為 ${JSON.stringify(r.mediterranean)}）`);
     } else if (r.mediterranean === true) {
       mediterraneanFlagCount += 1;
+    }
+  }
+
+  // 檢查 dietary（若存在必須為合法且不重複的陣列）
+  if (r.dietary !== undefined) {
+    if (!Array.isArray(r.dietary)) {
+      errors.push(`「${rName}」: dietary 必須為陣列`);
+    } else {
+      const seenDiet = new Set();
+      for (const d of r.dietary) {
+        if (typeof d !== 'string' || !ALLOWED_DIETARY_TAGS.has(d)) {
+          errors.push(`「${rName}」: dietary「${d}」不在允許清單`);
+        } else if (seenDiet.has(d)) {
+          errors.push(`「${rName}」: dietary「${d}」重複`);
+        } else {
+          seenDiet.add(d);
+          dietaryCounts.set(d, (dietaryCounts.get(d) ?? 0) + 1);
+        }
+      }
     }
   }
 
@@ -422,6 +494,10 @@ console.log('各 cuisine 數量：');
 for (const [cuisine, count] of [...cuisineCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${cuisine}: ${count}`);
 }
+console.log('各 chineseStyle 數量：');
+for (const [cs, count] of [...chineseStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${cs}: ${count}`);
+}
 console.log('各 westernStyle 數量：');
 for (const [ws, count] of [...westernStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${ws}: ${count}`);
@@ -430,7 +506,15 @@ console.log('各 medStyle 數量：');
 for (const [ms, count] of [...medStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${ms}: ${count}`);
 }
+console.log('各 seaStyle 數量：');
+for (const [ss, count] of [...seaStyleCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${ss}: ${count}`);
+}
 console.log(`mediterranean=true 標記數：${mediterraneanFlagCount}`);
+console.log('各 dietary 數量：');
+for (const [dt, count] of [...dietaryCounts.entries()].sort((a, b) => b[1] - a[1])) {
+  console.log(`  ${dt}: ${count}`);
+}
 console.log('各場景數量：');
 for (const [scene, count] of [...sceneCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${scene}: ${count}`);

@@ -1,4 +1,14 @@
-import type { Course, Cuisine, MealTag, MedStyle, NutritionServings, WesternStyle } from '@/db/types';
+import type {
+  ChineseStyle,
+  Course,
+  Cuisine,
+  DietaryTag,
+  MealTag,
+  MedStyle,
+  NutritionServings,
+  SeaStyle,
+  WesternStyle,
+} from '@/db/types';
 
 export const MEAL_TAGS: readonly MealTag[] = [
   '蛋白質增肌',
@@ -21,12 +31,22 @@ export const COURSES: readonly Course[] = [
 
 export const CUISINES: readonly Cuisine[] = [
   '台式',
+  '中式',
   '日式',
   '韓式',
   '西式',
   '地中海',
   '東南亞',
+  '印度',
+  '墨西哥',
   '其他',
+] as const;
+
+export const CHINESE_STYLES: readonly ChineseStyle[] = [
+  '川菜',
+  '粵港',
+  '江浙',
+  '客家',
 ] as const;
 
 export const WESTERN_STYLES: readonly WesternStyle[] = [
@@ -43,6 +63,24 @@ export const MED_STYLES: readonly MedStyle[] = [
   '中東',
   '北非',
   '土耳其',
+] as const;
+
+export const SEA_STYLES: readonly SeaStyle[] = [
+  '泰式',
+  '越式',
+  '星馬',
+  '印尼',
+] as const;
+
+export const DIETARY_TAGS: readonly DietaryTag[] = [
+  '全素',
+  '蛋奶素',
+  '五辛素',
+  '低醣',
+  '兒童友善',
+  '便當菜',
+  '一人料理',
+  '宴客菜',
 ] as const;
 
 /** 標籤顯示設定（圖示與配色） */
@@ -95,8 +133,11 @@ export const MEAL_TARGETS = {
 const MEAL_TAG_SET = new Set<string>(MEAL_TAGS);
 const COURSE_SET = new Set<string>(COURSES);
 const CUISINE_SET = new Set<string>(CUISINES);
+const CHINESE_STYLE_SET = new Set<string>(CHINESE_STYLES);
 const WESTERN_STYLE_SET = new Set<string>(WESTERN_STYLES);
 const MED_STYLE_SET = new Set<string>(MED_STYLES);
+const SEA_STYLE_SET = new Set<string>(SEA_STYLES);
+const DIETARY_TAG_SET = new Set<string>(DIETARY_TAGS);
 
 export function isMealTag(value: unknown): value is MealTag {
   return typeof value === 'string' && MEAL_TAG_SET.has(value);
@@ -110,12 +151,24 @@ export function isCuisine(value: unknown): value is Cuisine {
   return typeof value === 'string' && CUISINE_SET.has(value);
 }
 
+export function isChineseStyle(value: unknown): value is ChineseStyle {
+  return typeof value === 'string' && CHINESE_STYLE_SET.has(value);
+}
+
 export function isWesternStyle(value: unknown): value is WesternStyle {
   return typeof value === 'string' && WESTERN_STYLE_SET.has(value);
 }
 
 export function isMedStyle(value: unknown): value is MedStyle {
   return typeof value === 'string' && MED_STYLE_SET.has(value);
+}
+
+export function isSeaStyle(value: unknown): value is SeaStyle {
+  return typeof value === 'string' && SEA_STYLE_SET.has(value);
+}
+
+export function isDietaryTag(value: unknown): value is DietaryTag {
+  return typeof value === 'string' && DIETARY_TAG_SET.has(value);
 }
 
 /** 清理並驗證標籤陣列（丟掉未知標籤並去重複） */
@@ -138,6 +191,11 @@ export function sanitizeCuisine(raw: unknown): Cuisine | undefined {
   return isCuisine(raw) ? raw : undefined;
 }
 
+/** 清理並驗證中式子風格 */
+export function sanitizeChineseStyle(raw: unknown): ChineseStyle | undefined {
+  return isChineseStyle(raw) ? raw : undefined;
+}
+
 /** 清理並驗證西式子風格 */
 export function sanitizeWesternStyle(raw: unknown): WesternStyle | undefined {
   return isWesternStyle(raw) ? raw : undefined;
@@ -146,6 +204,21 @@ export function sanitizeWesternStyle(raw: unknown): WesternStyle | undefined {
 /** 清理並驗證地中海子風格 */
 export function sanitizeMedStyle(raw: unknown): MedStyle | undefined {
   return isMedStyle(raw) ? raw : undefined;
+}
+
+/** 清理並驗證東南亞子風格 */
+export function sanitizeSeaStyle(raw: unknown): SeaStyle | undefined {
+  return isSeaStyle(raw) ? raw : undefined;
+}
+
+/** 清理並驗證飲食需求標籤陣列（丟掉未知標籤並去重複） */
+export function sanitizeDietaryTags(raw: unknown): DietaryTag[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const seen = new Set<DietaryTag>();
+  for (const item of raw) {
+    if (isDietaryTag(item)) seen.add(item);
+  }
+  return seen.size > 0 ? [...seen] : undefined;
 }
 
 /** 清理並驗證六大類營養份數（數字非負；若傳入非物件則回傳 undefined） */
