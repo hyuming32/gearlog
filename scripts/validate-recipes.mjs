@@ -35,6 +35,7 @@ const ALLOWED_CUISINES = new Set([
   '東南亞',
   '印度',
   '墨西哥',
+  '南美',
   '其他',
 ]);
 
@@ -43,6 +44,9 @@ const ALLOWED_CHINESE_STYLES = new Set([
   '粵港',
   '江浙',
   '客家',
+  '北方麵食',
+  '魯菜',
+  '湘菜',
 ]);
 
 const ALLOWED_WESTERN_STYLES = new Set([
@@ -52,6 +56,9 @@ const ALLOWED_WESTERN_STYLES = new Set([
   '義式',
   '法式',
   '西班牙',
+  '夏威夷',
+  '東歐',
+  '北歐',
 ]);
 
 const ALLOWED_MED_STYLES = new Set([
@@ -77,6 +84,9 @@ const ALLOWED_DIETARY_TAGS = new Set([
   '便當菜',
   '一人料理',
   '宴客菜',
+  '夜市小吃',
+  '宵夜',
+  '下酒菜',
 ]);
 
 const NUTRITION_KEYS = ['grains', 'veg', 'fruit', 'protein', 'dairy', 'fat'];
@@ -148,8 +158,8 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 364) {
-  errors.push(`recipes.length 必須至少為 364（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 466) {
+  errors.push(`recipes.length 必須至少為 466（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();

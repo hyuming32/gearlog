@@ -39,6 +39,7 @@ export const CUISINES: readonly Cuisine[] = [
   '東南亞',
   '印度',
   '墨西哥',
+  '南美',
   '其他',
 ] as const;
 
@@ -47,6 +48,9 @@ export const CHINESE_STYLES: readonly ChineseStyle[] = [
   '粵港',
   '江浙',
   '客家',
+  '北方麵食',
+  '魯菜',
+  '湘菜',
 ] as const;
 
 export const WESTERN_STYLES: readonly WesternStyle[] = [
@@ -56,6 +60,9 @@ export const WESTERN_STYLES: readonly WesternStyle[] = [
   '義式',
   '法式',
   '西班牙',
+  '夏威夷',
+  '東歐',
+  '北歐',
 ] as const;
 
 export const MED_STYLES: readonly MedStyle[] = [
@@ -81,6 +88,9 @@ export const DIETARY_TAGS: readonly DietaryTag[] = [
   '便當菜',
   '一人料理',
   '宴客菜',
+  '夜市小吃',
+  '宵夜',
+  '下酒菜',
 ] as const;
 
 /** 標籤顯示設定（圖示與配色） */

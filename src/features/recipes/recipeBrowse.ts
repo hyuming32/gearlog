@@ -54,6 +54,7 @@ export type BreakfastStyleKey =
   | '東南亞'
   | '印度'
   | '墨西哥'
+  | '南美'
   | '其他西式'
   | '其他';
 
@@ -71,6 +72,7 @@ export const BREAKFAST_STYLE_ORDER: readonly BreakfastStyleKey[] = [
   '東南亞',
   '印度',
   '墨西哥',
+  '南美',
   '其他西式',
   '其他',
 ] as const;
@@ -86,6 +88,7 @@ export const CUISINE_FILTER_CHIPS: readonly CuisineFilter[] = [
   '東南亞',
   '印度',
   '墨西哥',
+  '南美',
   '露營',
 ] as const;
 
@@ -192,7 +195,8 @@ export function groupBreakfastByStyle(
       r.cuisine === '地中海' ||
       r.cuisine === '東南亞' ||
       r.cuisine === '印度' ||
-      r.cuisine === '墨西哥'
+      r.cuisine === '墨西哥' ||
+      r.cuisine === '南美'
     ) {
       key = r.cuisine;
     } else if (r.cuisine === '西式') {

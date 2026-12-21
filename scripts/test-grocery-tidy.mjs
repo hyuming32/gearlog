@@ -335,6 +335,15 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
     mk('c1', '麻婆豆腐', { course: '主菜', cuisine: '中式', chineseStyle: '川菜', dietary: ['便當菜', '低醣'] }),
     mk('c2', '干炒牛河', { course: '一鍋到底', cuisine: '中式', chineseStyle: '粵港', dietary: ['便當菜', '一人料理'] }),
     mk('c3', '西紅柿炒蛋撈麵', { course: '早餐', cuisine: '中式', chineseStyle: '粵港', dietary: ['蛋奶素', '一人料理'] }),
+    mk('c4', '老北京炸醬麵', { course: '一鍋到底', cuisine: '中式', chineseStyle: '北方麵食', dietary: ['一人料理'] }),
+    mk('c5', '九轉大腸', { course: '主菜', cuisine: '中式', chineseStyle: '魯菜', dietary: ['下酒菜'] }),
+    mk('c6', '剁椒魚片', { course: '主菜', cuisine: '中式', chineseStyle: '湘菜', dietary: ['低醣'] }),
+    mk('w-hi', '夏威夷波奇飯', { course: '一鍋到底', cuisine: '西式', westernStyle: '夏威夷', dietary: ['一人料理'] }),
+    mk('w-ee', '匈牙利燉牛肉', { course: '一鍋到底', cuisine: '西式', westernStyle: '東歐', dietary: ['宴客菜'] }),
+    mk('w-ne', '瑞典肉丸', { course: '主菜', cuisine: '西式', westernStyle: '北歐', dietary: ['便當菜'] }),
+    mk('sa1', '哥倫比亞玉米餅', { course: '早餐', cuisine: '南美', dietary: ['蛋奶素'] }),
+    mk('nm1', '蚵仔煎', { course: '一鍋到底', cuisine: '台式', dietary: ['夜市小吃', '宵夜'] }),
+    mk('nm2', '鹽酥蝦', { course: '主菜', cuisine: '台式', dietary: ['下酒菜', '宵夜'] }),
     mk('s1', '打拋豬', { course: '主菜', cuisine: '東南亞', seaStyle: '泰式', dietary: ['便當菜', '低醣'] }),
     mk('s2', '越式法國麵包', { course: '早餐', cuisine: '東南亞', seaStyle: '越式', dietary: ['一人料理'] }),
     mk('i1', '印度鷹嘴豆咖哩', { course: '主菜', cuisine: '印度', dietary: ['全素', '便當菜'] }),
@@ -345,11 +354,35 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
 
   assert.deepEqual(
     computeChineseStyleCounts(extLoadouts).map((x) => [x.style, x.count]),
-    [['川菜', 1], ['粵港', 2]],
+    [['川菜', 1], ['粵港', 2], ['北方麵食', 1], ['魯菜', 1], ['湘菜', 1]],
   );
   assert.deepEqual(
-    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', cuisineFilter: '中式', chineseStyleFilter: '川菜' }).map((x) => x.loadout.id),
-    ['c1'],
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', cuisineFilter: '中式', chineseStyleFilter: '湘菜' }).map((x) => x.loadout.id),
+    ['c6'],
+  );
+  assert.deepEqual(
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', cuisineFilter: '西式', westernStyleFilter: '夏威夷' }).map((x) => x.loadout.id),
+    ['w-hi'],
+  );
+  assert.deepEqual(
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', cuisineFilter: '西式', westernStyleFilter: '東歐' }).map((x) => x.loadout.id),
+    ['w-ee'],
+  );
+  assert.deepEqual(
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', cuisineFilter: '西式', westernStyleFilter: '北歐' }).map((x) => x.loadout.id),
+    ['w-ne'],
+  );
+  assert.deepEqual(
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', cuisineFilter: '南美' }).map((x) => x.loadout.id),
+    ['sa1'],
+  );
+  assert.deepEqual(
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', dietaryFilters: ['夜市小吃', '宵夜'] }).map((x) => x.loadout.id),
+    ['nm1'],
+  );
+  assert.deepEqual(
+    filterRecipes({ loadouts: extLoadouts, foodMap, domainId: 'grocery', dietaryFilters: ['下酒菜'] }).map((x) => x.loadout.id).sort(),
+    ['c5', 'nm2'],
   );
 
   assert.deepEqual(
@@ -372,13 +405,13 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
   );
   assert.equal(hasActiveBrowseFilter({ dietaryFilters: ['全素'] }), true);
 
-  // 早餐分區排序含 中式、東南亞、印度、墨西哥
+  // 早餐分區排序含 中式、東南亞、印度、墨西哥、南美
   const extBfGroups = groupBreakfastByStyle(
     extLoadouts.filter((l) => l.recipe.course === '早餐').map((loadout) => ({ loadout, inStock: false })),
   );
   assert.deepEqual(
     extBfGroups.map((g) => g.style),
-    ['中式', '東南亞', '印度', '墨西哥'],
+    ['中式', '東南亞', '印度', '墨西哥', '南美'],
   );
 
   console.log('OK: recipeBrowse filter/group/pinned tests passed');
@@ -393,7 +426,7 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
 
   assert.equal(sanitizeWesternStyle('義式'), '義式');
   assert.equal(sanitizeWesternStyle('西班牙'), '西班牙');
-  assert.equal(sanitizeWesternStyle('北歐'), undefined);
+  assert.equal(sanitizeWesternStyle('南極'), undefined);
 
   assert.equal(sanitizeMedStyle('希臘'), '希臘');
   assert.equal(sanitizeMedStyle('中東'), '中東');
@@ -402,10 +435,17 @@ const { recipeOf } = await import('../src/features/recipes/recipe.ts');
   assert.equal(sanitizeMedStyle('火星'), undefined);
 
   assert.equal(sanitizeChineseStyle('川菜'), '川菜');
+  assert.equal(sanitizeChineseStyle('北方麵食'), '北方麵食');
+  assert.equal(sanitizeChineseStyle('魯菜'), '魯菜');
+  assert.equal(sanitizeChineseStyle('湘菜'), '湘菜');
   assert.equal(sanitizeChineseStyle('東北'), undefined);
+  assert.equal(sanitizeWesternStyle('夏威夷'), '夏威夷');
+  assert.equal(sanitizeWesternStyle('東歐'), '東歐');
+  assert.equal(sanitizeWesternStyle('北歐'), '北歐');
+  assert.equal(sanitizeCuisine('南美'), '南美');
   assert.equal(sanitizeSeaStyle('越式'), '越式');
   assert.equal(sanitizeSeaStyle('菲律賓'), undefined);
-  assert.deepEqual(sanitizeDietaryTags(['全素', '五辛素', '假標籤', '低醣', '全素']), ['全素', '五辛素', '低醣']);
+  assert.deepEqual(sanitizeDietaryTags(['全素', '五辛素', '夜市小吃', '宵夜', '下酒菜', '假標籤', '低醣', '全素']), ['全素', '五辛素', '夜市小吃', '宵夜', '下酒菜', '低醣']);
   assert.equal(sanitizeDietaryTags(['亂填']), undefined);
 
   const rCn = recipeOf({

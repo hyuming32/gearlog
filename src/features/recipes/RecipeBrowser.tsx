@@ -468,10 +468,10 @@ export function RecipeBrowser({
           </div>
         )}
 
-        {/* 飲食需求：獨立一排可複選 chip（放在「依食材」上方） */}
-        <div className="chip-scroll-row" role="group" aria-label="飲食需求篩選">
+        {/* 用途／飲食：獨立一排可複選 chip（放在「依食材」上方） */}
+        <div className="chip-scroll-row" role="group" aria-label="用途／飲食篩選">
           <span className="muted" style={{ fontSize: '.8rem', whiteSpace: 'nowrap', alignSelf: 'center' }}>
-            飲食需求
+            用途／飲食
           </span>
           {DIETARY_TAGS.map((tag) => {
             const active = dietaryFilters.includes(tag);

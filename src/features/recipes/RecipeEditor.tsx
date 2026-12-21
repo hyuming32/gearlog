@@ -378,7 +378,7 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
         </div>
 
         <div>
-          <div className="muted" style={{ marginBottom: 6 }}>飲食需求（可複選）</div>
+          <div className="muted" style={{ marginBottom: 6 }}>用途／飲食（可複選）</div>
           <div className="row" style={{ gap: 6 }}>
             {DIETARY_TAGS.map((tag) => {
               const active = (recipe.dietary ?? []).includes(tag);

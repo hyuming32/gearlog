@@ -169,12 +169,23 @@ export interface CookLog {
 
 export type MealTag = '蛋白質增肌' | '膳食纖維' | '碳水補體力' | '好下飯料理' | '清爽無負擔';
 export type Course = '主菜' | '配菜' | '湯品' | '主食' | '一鍋到底' | '早餐' | '點心' | '飲品';
-export type Cuisine = '台式' | '中式' | '日式' | '韓式' | '西式' | '地中海' | '東南亞' | '印度' | '墨西哥' | '其他';
-export type ChineseStyle = '川菜' | '粵港' | '江浙' | '客家';
-export type WesternStyle = '英式' | '美式' | '德式' | '義式' | '法式' | '西班牙';
+export type Cuisine = '台式' | '中式' | '日式' | '韓式' | '西式' | '地中海' | '東南亞' | '印度' | '墨西哥' | '南美' | '其他';
+export type ChineseStyle = '川菜' | '粵港' | '江浙' | '客家' | '北方麵食' | '魯菜' | '湘菜';
+export type WesternStyle = '英式' | '美式' | '德式' | '義式' | '法式' | '西班牙' | '夏威夷' | '東歐' | '北歐';
 export type MedStyle = '希臘' | '中東' | '北非' | '土耳其';
 export type SeaStyle = '泰式' | '越式' | '星馬' | '印尼';
-export type DietaryTag = '全素' | '蛋奶素' | '五辛素' | '低醣' | '兒童友善' | '便當菜' | '一人料理' | '宴客菜';
+export type DietaryTag =
+  | '全素'
+  | '蛋奶素'
+  | '五辛素'
+  | '低醣'
+  | '兒童友善'
+  | '便當菜'
+  | '一人料理'
+  | '宴客菜'
+  | '夜市小吃'
+  | '宵夜'
+  | '下酒菜';
 
 /** 每 1 人份含幾「份」（台灣每日飲食指南的份數，可為 0、0.5、1、1.5、2…） */
 export interface NutritionServings {
