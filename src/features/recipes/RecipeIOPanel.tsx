@@ -124,10 +124,13 @@ export function RecipeIOPanel({ domain, loadouts, allItemsMap, onClose }: Recipe
       const bundle = await fetchBuiltinRecipePack();
       setBuiltinCount(bundle.recipes.length);
       const res = await backfillRecipeMetaToDomain(domain.id, bundle);
+      const ingMsg = res.ingredientsUpdated > 0
+        ? `，補上 ${res.ingredientsUpdated} 項食材的單位與包裝。`
+        : '。';
       if (res.updated > 0) {
-        setMessage(`內建包 ${bundle.recipes.length} 道，比對到 ${res.matched} 道同名食譜，已補上 ${res.updated} 道缺少的欄位（類型標籤、菜色類別、料理風格與營養份數；未修改食材、步驟與心得）。`);
+        setMessage(`內建包 ${bundle.recipes.length} 道，比對到 ${res.matched} 道同名食譜，已補上 ${res.updated} 道缺少的欄位（類型標籤、菜色類別、料理風格與營養份數；未修改食材、步驟與心得）${ingMsg}`);
       } else {
-        setMessage(`內建包 ${bundle.recipes.length} 道，比對到 ${res.matched} 道同名食譜，沒有需要補上的缺少欄位。`);
+        setMessage(`內建包 ${bundle.recipes.length} 道，比對到 ${res.matched} 道同名食譜，沒有需要補上的缺少食譜欄位${ingMsg}`);
       }
     } catch (err) {
       setError(err instanceof Error ? `補標籤失敗：${err.message}` : '補標籤時發生未知錯誤。');

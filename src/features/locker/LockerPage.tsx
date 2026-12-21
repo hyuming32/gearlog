@@ -451,6 +451,9 @@ export function LockerPage() {
       ) : (
         <div className="row" style={{ marginBottom: 12 }}>
           <button className="primary" onClick={() => setAdding('item')}>＋ 新增{shopping ? '食材' : '裝備'}</button>
+          {shopping && (
+            <button type="button" onClick={() => nav('/locker/units')}>⚖️ 單位與包裝</button>
+          )}
           {!shopping && <button onClick={() => setAdding('wishlist')}>🛍 考慮購入</button>}
         </div>
       )}

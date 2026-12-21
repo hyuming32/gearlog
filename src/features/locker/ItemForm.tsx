@@ -3,51 +3,18 @@ import { useBlocker } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
 import { itemsRepo } from '@/db/repo';
-import type { DomainConfig, FieldValue, Item, ItemStatus, Ownership, PackOption, Photo, Priority, WishInfo } from '@/db/types';
-import { defaultPackOf, packsOf } from '@/features/recipes/pack';
+import type { DomainConfig, FieldValue, Item, ItemStatus, Ownership, Photo, Priority, WishInfo } from '@/db/types';
 import { isShopping, isWishlistDomain, todayStr } from '@/lib/domainKind';
 import { PRIORITY_META, PRIORITY_ORDER } from '@/lib/grouping';
 import { useDomain } from '@/app/DomainContext';
 import { ALL_DOMAINS } from '@/domains';
 import { findSimilar } from './duplicate';
+import { PackListEditor, materializePackDrafts, seedPackDrafts, type PackDraft } from './PackListEditor';
+import { ALLOWED_UNITS } from './units';
 import { makeThumbnail } from '@/sync/thumbnail';
 import { newId, nowIso } from '@/lib/id';
 import { LEVELS } from '@/components/LevelDot';
 import { PhotoThumb } from '@/components/PhotoThumb';
-
-interface PackDraft {
-  id: string;
-  unit: string;
-  size: string;
-  brand: string;
-  label: string;
-  store: string;
-  price: string;
-}
-
-function seedPackDrafts(seed?: Pick<Item, 'pack' | 'packs' | 'defaultPackId'>): {
-  drafts: PackDraft[];
-  defaultId: string;
-} {
-  const existing = packsOf(seed);
-  if (existing.length === 0) return { drafts: [], defaultId: '' };
-  const def = defaultPackOf(seed);
-  let defaultId = '';
-  const drafts = existing.map((p) => {
-    const id = p.id === 'legacy' ? newId() : p.id;
-    if (def && p.id === def.id) defaultId = id;
-    return {
-      id,
-      unit: p.unit,
-      size: String(p.size),
-      brand: p.brand ?? '',
-      label: p.label ?? '',
-      store: p.store ?? '',
-      price: p.price !== undefined ? String(p.price) : '',
-    };
-  });
-  return { drafts, defaultId: defaultId || drafts[0].id };
-}
 
 export const STATUS_LABEL: Record<ItemStatus, string> = {
   ok: '正常',
@@ -277,31 +244,9 @@ export function ItemForm({ onDone, item, initial, onSaved, wishlist, convert }: 
               addedAt: item?.wish?.addedAt ?? todayStr(),
             }
           : undefined;
-      const packs: PackOption[] = isFood
-        ? packDrafts.flatMap((d) => {
-            const unit = d.unit.trim();
-            const size = d.size.trim() !== '' ? Number(d.size) : NaN;
-            if (!unit || !Number.isFinite(size) || size <= 0) return [];
-            const priceNum = d.price.trim() !== '' ? Number(d.price) : NaN;
-            return [
-              {
-                id: d.id || newId(),
-                size,
-                unit,
-                ...(d.brand.trim() ? { brand: d.brand.trim() } : {}),
-                ...(d.label.trim() ? { label: d.label.trim() } : {}),
-                ...(d.store.trim() ? { store: d.store.trim() } : {}),
-                ...(Number.isFinite(priceNum) && priceNum > 0 ? { price: priceNum } : {}),
-              },
-            ];
-          })
-        : [];
-      const nextDefaultPackId =
-        packs.length > 0
-          ? packs.some((p) => p.id === defaultPackId)
-            ? defaultPackId
-            : packs[0].id
-          : undefined;
+      const { packs, defaultPackId: nextDefaultPackId } = isFood
+        ? materializePackDrafts(packDrafts, defaultPackId)
+        : { packs: [], defaultPackId: undefined };
       const basePatch = {
         ownership: isWish ? ('wishlist' as const) : undefined,
         wish,
@@ -559,121 +504,18 @@ function DomainSection(props: {
   const unitKey = `${domain.id}.unit`;
   const unitField = domain.fields.find((f) => f.key === unitKey);
   const currentUnit = typeof fields[unitKey] === 'string' ? (fields[unitKey] as string) : '';
-  const unitOptions = unitField?.options ?? ['個', '顆', '包', '盒', '袋', '瓶', '罐', '條', '把', '片', '斤', '公斤', '公克', '公升', '打', '箱'];
-  const updateDraft = (id: string, patch: Partial<PackDraft>) => {
-    onPackDrafts?.(packDrafts.map((d) => (d.id === id ? { ...d, ...patch } : d)));
-  };
-  const addDraft = () => {
-    const id = newId();
-    const next = [...packDrafts, { id, unit: '包', size: '', brand: '', label: '', store: '', price: '' }];
-    onPackDrafts?.(next);
-    if (!defaultPackId || !packDrafts.some((d) => d.id === defaultPackId)) {
-      onDefaultPackId?.(id);
-    }
-  };
-  const removeDraft = (id: string) => {
-    const next = packDrafts.filter((d) => d.id !== id);
-    onPackDrafts?.(next);
-    if (defaultPackId === id) {
-      onDefaultPackId?.(next[0]?.id ?? '');
-    }
-  };
+  const unitOptions = unitField?.options ?? [...ALLOWED_UNITS];
   const packRow =
     showPack && onPackDrafts && onDefaultPackId ? (
-      <div className="form" style={{ gap: 8 }}>
-        <div className="row spread" style={{ alignItems: 'center' }}>
-          <span className="muted" style={{ fontSize: '.9rem' }}>購買包裝（可設多個品牌／規格）</span>
-          <button type="button" onClick={addDraft}>＋ 新增包裝</button>
-        </div>
-        {packDrafts.length === 0 && (
-          <div className="muted" style={{ fontSize: '.85rem' }}>尚未設定包裝，採買清單會直接以計量單位計算。</div>
-        )}
-        {packDrafts.map((d, idx) => (
-          <div
-            key={d.id}
-            className="form"
-            style={{
-              gap: 6,
-              padding: 8,
-              border: '1px solid var(--border, #d8d8d8)',
-              borderRadius: 8,
-            }}
-          >
-            <div className="row spread" style={{ alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <label className="row" style={{ display: 'flex', gap: 4, fontSize: '.85rem' }}>
-                <input
-                  type="radio"
-                  name={`default-pack-${domain.id}`}
-                  checked={defaultPackId === d.id || (!defaultPackId && idx === 0)}
-                  onChange={() => onDefaultPackId(d.id)}
-                />
-                設為預設
-              </label>
-              <button type="button" onClick={() => removeDraft(d.id)}>✕ 刪除</button>
-            </div>
-            <div className="row" style={{ alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <span className="muted" style={{ fontSize: '.85rem' }}>1</span>
-              <select
-                aria-label="包裝單位"
-                value={d.unit}
-                onChange={(e) => updateDraft(d.id, { unit: e.target.value })}
-              >
-                <option value="">選擇單位</option>
-                {unitOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-              </select>
-              <span>=</span>
-              <input
-                type="number"
-                inputMode="decimal"
-                min={0.1}
-                step="any"
-                aria-label="每包裝含量"
-                placeholder="數量"
-                style={{ width: 90 }}
-                value={d.size}
-                onChange={(e) => updateDraft(d.id, { size: e.target.value })}
-              />
-              <span className="muted" style={{ fontSize: '.85rem' }}>{currentUnit || '計量單位'}</span>
-            </div>
-            <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-              <input
-                style={{ flex: 1, minWidth: 100 }}
-                aria-label="品牌"
-                placeholder="品牌（例：黑橋牌）"
-                value={d.brand}
-                onChange={(e) => updateDraft(d.id, { brand: e.target.value })}
-              />
-              <input
-                style={{ flex: 1, minWidth: 100 }}
-                aria-label="規格"
-                placeholder="規格（例：原味、家庭號）"
-                value={d.label}
-                onChange={(e) => updateDraft(d.id, { label: e.target.value })}
-              />
-            </div>
-            <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-              <input
-                style={{ flex: 1, minWidth: 100 }}
-                aria-label="常買地點"
-                placeholder="地點（例：全聯）"
-                value={d.store}
-                onChange={(e) => updateDraft(d.id, { store: e.target.value })}
-              />
-              <input
-                type="number"
-                inputMode="decimal"
-                min={0}
-                step="any"
-                style={{ width: 110 }}
-                aria-label="參考價格"
-                placeholder="價格（元）"
-                value={d.price}
-                onChange={(e) => updateDraft(d.id, { price: e.target.value })}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
+      <PackListEditor
+        namePrefix={domain.id}
+        measureUnit={currentUnit}
+        unitOptions={unitOptions}
+        drafts={packDrafts}
+        defaultPackId={defaultPackId}
+        onDrafts={onPackDrafts}
+        onDefaultPackId={onDefaultPackId}
+      />
     ) : null;
   const hasUnitField = visible.some((f) => f.key === unitKey);
   return (

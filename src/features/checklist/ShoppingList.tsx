@@ -16,6 +16,7 @@ import { RecipeBrowser, type RecipeBrowserSelection } from '@/features/recipes/R
 import type { WeekPlanState } from '@/features/recipes/weekPlan';
 import { createWeekPlanShoppingList } from '@/features/recipes/weekPlanShopping';
 import { fmtPackLabel, packsNeeded, packsOf, selectedPackOf, unitOf } from '@/features/recipes/pack';
+import { fmtShoppingConversion } from '@/features/locker/units';
 import { addLot, buyInQty, stockOf } from '@/features/stock/stock';
 import { tripToText } from './exportText';
 
@@ -575,19 +576,13 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
                       const isExpanded = expandedId === c.itemId;
                       const isStockDone = src === 'stock';
 
-                      const metaParts: string[] = [];
-                      if (pack) {
-                        const packs = packsNeeded(c.qty, pack);
-                        const needText = unit ? `${fmtQty(c.qty)} ${unit}` : fmtQty(c.qty);
-                        metaParts.push(`買 ${packs} ${pack.unit}（需 ${needText}）`);
-                      } else {
-                        metaParts.push(`${fmtQty(c.qty)}${unit ? ` ${unit}` : ''}`);
-                      }
+                      const conversion = fmtShoppingConversion(c.qty, unit, pack);
+                      const extraParts: string[] = [];
                       if (have > 0) {
-                        metaParts.push(`冰箱有 ${fmtQty(have)}${unit ? ` ${unit}` : ''}`);
+                        extraParts.push(`冰箱有 ${fmtQty(have)}${unit ? ` ${unit}` : ''}`);
                       }
                       if (isStockDone) {
-                        metaParts.push('家裡有・不入庫');
+                        extraParts.push('家裡有・不入庫');
                       }
 
                       return (
@@ -614,7 +609,33 @@ export function ShoppingTripView({ trip, domain }: { trip: Trip; domain: DomainC
                                   {it?.name ?? '（已刪除的食材）'}
                                 </span>
                               </div>
-                              <div className="todo-meta">{metaParts.join(' · ')}</div>
+                              <div className="todo-meta">
+                                {conversion.text}
+                                {conversion.needsPack && it && (
+                                  <>
+                                    {' · '}
+                                    <span
+                                      role="link"
+                                      tabIndex={0}
+                                      className="shopping-pack-link"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        nav(`/locker/units?q=${encodeURIComponent(it.name)}`);
+                                      }}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          e.stopPropagation();
+                                          nav(`/locker/units?q=${encodeURIComponent(it.name)}`);
+                                        }
+                                      }}
+                                    >
+                                      設定包裝
+                                    </span>
+                                  </>
+                                )}
+                                {extraParts.length > 0 && ` · ${extraParts.join(' · ')}`}
+                              </div>
                             </button>
 
                             <button

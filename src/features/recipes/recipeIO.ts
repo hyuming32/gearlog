@@ -34,6 +34,7 @@ import {
 } from './nutrition';
 import { defaultPackOf, packIdentityKey, packsOf } from './pack';
 import { recipeOf } from './recipe';
+import { compareWithBuiltin, extractBuiltinSuggestions, normIngredientName } from '@/features/locker/units';
 
 export const RECIPE_FORMAT = 'gearlog-recipes' as const;
 export const RECIPE_FORMAT_VERSION = 1 as const;
@@ -574,11 +575,11 @@ export function exportRecipesToJSON(
   return JSON.stringify(bundle, null, 2);
 }
 
-/** 補上內建食譜缺少的類型標籤、類別與營養份數（依名稱完全相同比對，不覆蓋食材、步驟、心得） */
+/** 補上內建食譜缺少的類型標籤、類別與營養份數，並補上食材缺少的單位與包裝（只補空的，不覆蓋已設定的值） */
 export async function backfillRecipeMetaToDomain(
   domainId: string,
   bundle: RecipeBundleJSON,
-): Promise<{ updated: number; matched: number }> {
+): Promise<{ updated: number; matched: number; ingredientsUpdated: number }> {
   const byExactName = new Map<string, RecipeEntryJSON>();
   for (const r of bundle.recipes) {
     byExactName.set(r.name, r);
@@ -651,5 +652,36 @@ export async function backfillRecipeMetaToDomain(
     }
   }
 
-  return { updated, matched };
+  // 同時補上食材庫中缺少的計量單位與預設包裝（只補空的，不覆蓋已設定的值）
+  const suggestions = extractBuiltinSuggestions(bundle.recipes);
+  const domainItems = await db.items
+    .where('domains')
+    .equals(domainId)
+    .filter((i) => !i.deleted && i.ownership !== 'wishlist')
+    .toArray();
+  const unitKey = `${domainId}.unit`;
+  let ingredientsUpdated = 0;
+
+  for (const item of domainItems) {
+    const sug = suggestions.get(normIngredientName(item.name));
+    if (!sug) continue;
+    const cmp = compareWithBuiltin(item, domainId, sug);
+    if (!cmp.needsFill) continue;
+    const patch: Partial<Pick<Item, 'fields' | 'pack' | 'packs' | 'defaultPackId'>> = {};
+    if (cmp.fillPatch.unit) {
+      patch.fields = { ...item.fields, [unitKey]: cmp.fillPatch.unit };
+    }
+    if (cmp.fillPatch.packs && cmp.fillPatch.packs.length > 0) {
+      const { packs, defaultPackId } = materializePacks(cmp.fillPatch.packs);
+      patch.pack = undefined;
+      patch.packs = packs;
+      patch.defaultPackId = defaultPackId;
+    }
+    if (Object.keys(patch).length > 0) {
+      await itemsRepo.update(item.id, patch);
+      ingredientsUpdated += 1;
+    }
+  }
+
+  return { updated, matched, ingredientsUpdated };
 }

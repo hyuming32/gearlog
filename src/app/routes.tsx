@@ -2,6 +2,7 @@ import { createHashRouter, Navigate } from 'react-router-dom';
 import { Layout } from './Layout';
 import { WelcomePage } from '@/features/onboarding/WelcomePage';
 import { LockerPage } from '@/features/locker/LockerPage';
+import { UnitsPage } from '@/features/locker/UnitsPage';
 import { ItemDetailPage } from '@/features/locker/ItemDetailPage';
 import { LoadoutsPage } from '@/features/loadouts/LoadoutsPage';
 import { ChecklistPage } from '@/features/checklist/ChecklistPage';
@@ -20,6 +21,7 @@ export const router = createHashRouter([
       { index: true, element: <Navigate to="/locker" replace /> },
       { path: 'welcome', element: <WelcomePage /> },
       { path: 'locker', element: <LockerPage /> },
+      { path: 'locker/units', element: <UnitsPage /> },
       { path: 'locker/item/:id', element: <ItemDetailPage /> },
       { path: 'loadouts', element: <LoadoutsPage /> },
       { path: 'checklist', element: <ChecklistPage /> },

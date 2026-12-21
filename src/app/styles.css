@@ -232,3 +232,35 @@ button.cancel-btn:hover { background: #dcd8cb; }
 .new-list-btn:hover { border-color: var(--accent); background: #f4f8f6; }
 .new-list-btn-title { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
 .new-list-btn-desc { font-size: .84rem; line-height: 1.35; }
+
+/* 單位與包裝設定頁 */
+.units-status-bar { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .88rem; }
+.units-toast { color: var(--ok); font-weight: 600; }
+.units-list-card { padding: 4px 12px; }
+.units-table-head { display: none; }
+.units-row-wrap { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.units-row-wrap:last-child { border-bottom: none; }
+.units-row-warn { border-left: 3px solid var(--mid); padding-left: 8px; }
+.units-row { display: grid; gap: 6px; }
+.units-warn-text { font-size: .78rem; color: #8a5a00; margin-top: 2px; }
+.units-col-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.units-suggest-btn { font-size: .8rem; background: #fff9ea; border-color: var(--mid); color: #6e4800; }
+.units-expand-panel { margin-top: 10px; padding: 10px; background: #faf9f6; border: 1px dashed var(--line); border-radius: 8px; }
+.shopping-pack-link { border: none; background: transparent; padding: 0; color: var(--accent); text-decoration: underline; font-size: inherit; cursor: pointer; }
+
+@media (min-width: 780px) {
+  .units-table-head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.7fr 0.85fr 1.65fr 1.2fr 1.3fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .82rem;
+    font-weight: 600;
+  }
+  .units-row {
+    grid-template-columns: 1.2fr 0.7fr 0.85fr 1.65fr 1.2fr 1.3fr;
+    gap: 8px;
+    align-items: center;
+  }
+}
