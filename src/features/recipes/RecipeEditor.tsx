@@ -240,7 +240,8 @@ export function RecipeEditor({ loadout, domain, foods, allGear, gearMap }: Recip
 
         <label>
           整體備註（選填）
-          <input
+          <textarea
+            rows={4}
             placeholder="例如：露營前一天先在家切好料"
             value={loadout.notes ?? ''}
             onChange={(e) => loadoutsRepo.update(loadout.id, { notes: e.target.value || undefined })}

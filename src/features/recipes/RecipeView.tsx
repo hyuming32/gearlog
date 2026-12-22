@@ -17,6 +17,21 @@ interface RecipeViewProps {
   gearMap: Map<string, Item>;
 }
 
+const URL_PATTERN = /(https?:\/\/[^\s，。、）」]+)/g;
+
+/** 將純文字備註中的 http(s) 網址轉為可點擊連結，其餘維持純文字 */
+function renderNoteWithLinks(text: string) {
+  return text.split(URL_PATTERN).map((part, idx) =>
+    idx % 2 === 1 ? (
+      <a key={idx} href={part} target="_blank" rel="noopener noreferrer">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** 食譜檢視模式（現場照做用，大字、即時換算人數、可劃掉步驟、紀錄心得） */
 export function RecipeView({ loadout, domain, itemMap, gearMap }: RecipeViewProps) {
   const recipe = recipeOf(loadout);
@@ -194,7 +209,11 @@ export function RecipeView({ loadout, domain, itemMap, gearMap }: RecipeViewProp
             )}
           </div>
         </div>
-        {loadout.notes && <p className="muted" style={{ margin: '10px 0 0' }}>{loadout.notes}</p>}
+        {loadout.notes && (
+          <p className="muted" style={{ margin: '10px 0 0', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+            {renderNoteWithLinks(loadout.notes)}
+          </p>
+        )}
       </div>
 
       {/* 人數調整器 */}

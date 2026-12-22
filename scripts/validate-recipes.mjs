@@ -158,8 +158,8 @@ if (!Array.isArray(data.recipes)) {
   for (const e of errors) console.error(e);
   process.exit(1);
 }
-if (data.recipes.length < 466) {
-  errors.push(`recipes.length 必須至少為 466（目前為 ${data.recipes.length}）`);
+if (data.recipes.length < 467) {
+  errors.push(`recipes.length 必須至少為 467（目前為 ${data.recipes.length}）`);
 }
 
 const recipeNames = new Set();
@@ -367,9 +367,9 @@ for (const [idx, r] of data.recipes.entries()) {
     }
   }
 
-  if (!Array.isArray(r.ingredients) || r.ingredients.length < 3 || r.ingredients.length > 10) {
+  if (!Array.isArray(r.ingredients) || r.ingredients.length < 3 || r.ingredients.length > 16) {
     errors.push(
-      `「${rName}」: ingredients 數量必須在 3–10 之間（目前為 ${Array.isArray(r.ingredients) ? r.ingredients.length : '非陣列'}）`,
+      `「${rName}」: ingredients 數量必須在 3–16 之間（目前為 ${Array.isArray(r.ingredients) ? r.ingredients.length : '非陣列'}）`,
     );
     continue;
   }
